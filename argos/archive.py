@@ -2,6 +2,7 @@
 
 No-ops cleanly when CLOUDFLARE_D1_DATABASE_ID, CLOUDFLARE_ACCOUNT_ID, or CLOUDFLARE_API_TOKEN is not set.
 """
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -10,17 +11,20 @@ import urllib.request
 
 from .export import SITE_DATA
 
-BATCH_SIZE = 50
+BATCH_SIZE = 5          # 5 rows x 19 columns = 95 params (<= Cloudflare D1 100-param limit)
+MAX_WORKERS = 8
 MAX_SOURCES_ARCHIVED = 8
 MAX_EXCERPTS_ARCHIVED = 3
 
-UPSERT_SQL = (
+UPSERT_PREFIX = (
     "INSERT INTO archived_story ("
     "story_key, country, story_date, first_seen, last_seen, category, title, en_title, url, "
     "source_name, language, independent_sources, articles, evidence, official_primary, state_share, "
     "themes_json, excerpts_json, sources_json"
-    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
-    "ON CONFLICT(story_key) DO UPDATE SET "
+    ") VALUES "
+)
+UPSERT_SUFFIX = (
+    " ON CONFLICT(story_key) DO UPDATE SET "
     "last_seen=MAX(archived_story.last_seen, excluded.last_seen), "
     "story_date=MAX(archived_story.story_date, excluded.story_date), "
     "en_title=COALESCE(excluded.en_title, archived_story.en_title), "
@@ -33,6 +37,13 @@ UPSERT_SQL = (
     "excerpts_json=CASE WHEN length(excluded.excerpts_json) > 2 THEN excluded.excerpts_json ELSE archived_story.excerpts_json END, "
     "sources_json=excluded.sources_json"
 )
+_ROW_PH = "(" + ",".join("?" * 19) + ")"
+
+
+def build_batch_sql(batch):
+    sql = UPSERT_PREFIX + ",".join(_ROW_PH for _ in batch) + UPSERT_SUFFIX
+    params = [v for row in batch for v in row]
+    return sql, params
 
 
 def make_story_key(country, story):
@@ -156,18 +167,28 @@ def run(db=None):
         print("archive: no exported stories found to sync")
         return 0
 
+    batches = [rows[i:i + BATCH_SIZE] for i in range(0, len(rows), BATCH_SIZE)]
     synced = 0
     errors = 0
-    for row in rows:
-        try:
-            _d1_query(account_id, db_id, token, UPSERT_SQL, row)
-            synced += 1
-        except (urllib.error.URLError, RuntimeError, TimeoutError) as e:
-            errors += 1
-            if errors <= 5:
-                print(f"archive: row {row[0]} failed: {e}")
-            if errors >= 20:
-                print("archive: aborting after 20 D1 errors")
-                break
-    print(f"archive: synced {synced}/{len(rows)} stories to Cloudflare D1 ({errors} errors)")
+
+    def _send(batch):
+        sql, params = build_batch_sql(batch)
+        _d1_query(account_id, db_id, token, sql, params)
+        return len(batch)
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futs = [pool.submit(_send, b) for b in batches]
+        for fut in as_completed(futs):
+            try:
+                synced += fut.result()
+            except (urllib.error.URLError, RuntimeError, TimeoutError) as e:
+                errors += 1
+                if errors <= 5:
+                    print(f"archive: batch failed: {e}")
+                if errors >= 20:
+                    print("archive: aborting after 20 D1 batch errors")
+                    for rem in futs:
+                        rem.cancel()
+                    break
+    print(f"archive: synced {synced}/{len(rows)} stories to Cloudflare D1 ({len(batches)} batches, {errors} errors)")
     return synced

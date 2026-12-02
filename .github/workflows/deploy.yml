@@ -41,7 +41,7 @@ jobs:
         run: |
           pip install pyyaml feedparser trafilatura numpy scikit-learn
           mkdir -p site/data
-          python run.py crisis archive watch || true
+          python run.py crisis watch || true
           python run.py gate
           python -c "from argos.export import _stamp_html_versions; from datetime import datetime, timezone; _stamp_html_versions(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))"
 
