@@ -171,15 +171,12 @@ jobs:
           key: argos-meta-${{ github.run_id }}
           restore-keys: argos-meta-
 
-      - name: Merge shards, enforce sanity gate, sync D1 archive, and update global crisis data
+      - name: Merge shards, enforce sanity gate, and update global crisis data
         env:
           ARGOS_SHARDS_DIR: .shards
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
         run: |
           mkdir -p site/data
-          python run.py merge gate archive crisis watch
+          python run.py merge gate crisis watch
 
       - name: Save crisis advisory state DB
         uses: actions/cache/save@v4
@@ -203,3 +200,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Sync D1 archive (non-blocking)
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+        run: python run.py archive

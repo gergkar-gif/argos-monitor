@@ -116,9 +116,11 @@ def story_to_row(country, s):
 
 
 def collect_rows(site_data_dir=SITE_DATA):
-    """Collect deduplicated story rows from exported 7d (and 24h) country JSON files."""
+    """Collect deduplicated story rows from exported 24h JSON files (or 7d+24h when ARGOS_ARCHIVE_FULL=1)."""
+    # shortcut: 6-hour cadence only needs 24h window to avoid 20k+ D1 REST calls per run; set ARGOS_ARCHIVE_FULL=1 for 7d backfill
+    patterns = ("*-7d.json", "*-24h.json") if os.environ.get("ARGOS_ARCHIVE_FULL") == "1" else ("*-24h.json",)
     by_key = {}
-    for pattern in ("*-7d.json", "*-24h.json"):
+    for pattern in patterns:
         for f in sorted(site_data_dir.glob(pattern)):
             try:
                 d = json.loads(f.read_text(encoding="utf-8"))
