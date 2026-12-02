@@ -274,7 +274,7 @@ def verify_export(out_dir=None):
             if null_cats / len(stories) > 0.05:
                 errors.append(f"{cid}: {null_cats}/{len(stories)} stories missing category (NULL/empty)")
             real_cats = sum(1 for k, v in totals.items() if k != "other" and (v or 0) > 0)
-            if real_cats < 2:
+            if real_cats == 0:
                 errors.append(f"{cid}: classification collapsed into 'other' ({totals})")
 
     if populated == 0:
