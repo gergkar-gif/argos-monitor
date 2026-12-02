@@ -2,7 +2,7 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
-from argos import excerpts, extract, ingest, packs, ratings, reddit, textutil
+from argos import excerpts, extract, ingest, packs, ratings, textutil
 from argos.db import SCHEMA
 
 
@@ -34,16 +34,6 @@ class TestPipelineGuards(unittest.TestCase):
 
         db.execute("UPDATE excerpt SET text='Tampered text' WHERE id=1")
         self.assertFalse(excerpts.verify(db))
-
-    def test_reddit_post_strips_emojis_and_normalises(self):
-        post = reddit._post({
-            "title": "🚨 Breaking Ha\u0300 No\u0302\u0323i news",
-            "summary": "<p>Update 🔥</p> submitted by /u/test",
-            "link": "https://www.reddit.com/r/VietNam/comments/abc/test/",
-        })
-        self.assertEqual(post["title"], "Breaking Hà Nội news")
-        self.assertEqual(post["body"], "Update")
-        self.assertEqual(post["sub"], "VietNam")
 
     def test_robots_for_fails_closed_on_transient_errors(self):
         extract._robots.clear()

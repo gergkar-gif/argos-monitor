@@ -1,10 +1,10 @@
 """Run the pipeline. `python run.py` runs every stage; `python run.py extract` runs one
-(ingest | normalise | relevance | embed | cluster | classify | policy | rank | extract | excerpts | verify | translate | export | crisis | trends | reddit | watch | prune | report | top | sample)."""
+(ingest | normalise | relevance | embed | cluster | classify | policy | rank | extract | excerpts | verify | translate | export | merge | health | gate | archive | crisis | watch | prune | report | top | sample)."""
 import faulthandler
 import gc
 import sys
 
-from argos import archive, classify, cluster, db as dbmod, embed, crisis, excerpts, export, extract, health, ingest, normalise, policy, prune, rank, relevance, translate, trends, reddit, social, watch
+from argos import archive, classify, cluster, db as dbmod, embed, crisis, excerpts, export, extract, health, ingest, normalise, policy, prune, rank, relevance, translate, watch
 
 
 def report(db):
@@ -59,14 +59,14 @@ def sample(db, k=30):
 
 STAGES = {"ingest": ingest.run, "extract": extract.run, "normalise": normalise.run, "relevance": relevance.run,
           "embed": embed.run, "cluster": cluster.run, "classify": classify.run, "policy": policy.run, "rank": rank.run,
-          "translate": translate.run, "excerpts": excerpts.run, "verify": excerpts.verify, "export": export.run, "merge": lambda _db: export.merge_shards(), "health": health.run, "gate": lambda _db: health.verify_export(), "archive": archive.run, "crisis": crisis.run, "trends": trends.run, "reddit": reddit.run, "social": social.run, "watch": watch.run, "prune": prune.run,
+          "translate": translate.run, "excerpts": excerpts.run, "verify": excerpts.verify, "export": export.run, "merge": lambda _db: export.merge_shards(), "health": health.run, "gate": lambda _db: health.verify_export(), "archive": archive.run, "crisis": crisis.run, "watch": watch.run, "prune": prune.run,
           "report": report, "top": top, "sample": sample}
 
 if __name__ == "__main__":
     faulthandler.enable()
     sys.stdout.reconfigure(encoding="utf-8")
     db = dbmod.connect()
-    for name in sys.argv[1:] or ["ingest", "normalise", "relevance", "embed", "cluster", "classify", "policy", "rank", "extract", "normalise", "excerpts", "verify", "translate", "export", "health", "archive", "crisis", "trends", "reddit", "social", "watch", "prune", "report"]:
+    for name in sys.argv[1:] or ["ingest", "normalise", "relevance", "embed", "cluster", "classify", "policy", "rank", "extract", "normalise", "excerpts", "verify", "translate", "export", "health", "gate", "archive", "crisis", "watch", "prune", "report"]:
         print(f"\n== {name}")
         try:
             res = STAGES[name](db)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         except Exception as e:
             import traceback
             traceback.print_exc()
-            if name in ("translate", "health", "archive", "crisis", "trends", "reddit", "social", "watch", "prune", "report"):
+            if name in ("translate", "health", "archive", "crisis", "watch", "prune", "report"):
                 print(f"WARNING: auxiliary stage '{name}' failed ({e}), continuing pipeline...")
             else:
                 raise

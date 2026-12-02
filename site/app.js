@@ -960,78 +960,6 @@
   ].join(' '));
   const matchStory = (s, q) => storyText(s).includes(fold(q));
 
-  function trends() {
-    const tr = (window.ARGOS_TRENDS && (window.ARGOS_TRENDS.countries || (window.ARGOS_TRENDS.trends || {}).countries) || {})[country.value];
-    if (!tr || !tr.length) return null;
-    const cLang = (index.countries.find((c) => c.id === country.value) || {}).language || 'en';
-    return h('section', { class: 'alerts', 'aria-label': 'Trending searches' },
-      h('h2', { text: 'Trending searches' }),
-      h('ul', { class: 'trend-list' }, tr.map((x) => {
-        const n = current.stories.filter((s) => matchStory(s, x.term)).length;
-        const termEl = h('span', { class: 'term', lang: cLang, text: x.term });
-        const origEl = h('span', { class: 'orig', hidden: true });
-        track(termEl, x.term, cLang, origEl);
-        let newsRow = null;
-        if (x.news) {
-          const newsEl = x.url
-            ? h('a', { href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', lang: cLang, text: x.news })
-            : h('span', { lang: cLang, text: x.news });
-          const newsOrig = h('span', { class: 'orig', hidden: true });
-          track(newsEl, x.news, cLang, newsOrig);
-          newsRow = h('div', { class: 'trend-news' }, newsEl, newsOrig, x.source && h('span', { class: 'meta', text: ` · ${x.source}` }));
-        }
-        return h('li', null,
-          termEl, origEl,
-          x.traffic && h('span', { class: 'meta', text: x.traffic }),
-          n > 0 && h('button', { type: 'button', class: 'desk-link', text: `${plural(n, 'story', 'stories')} →`,
-            onclick: () => { $('#q').value = x.term; setHash(hashFor(openTopic)); render(false); results.scrollIntoView({ block: 'start' }); } }),
-          newsRow);
-      })),
-      h('p', { class: 'byline', text: 'Google Trends right now (sports & spam filtered).' }));
-  }
-
-  function reddit() {
-    const r = (window.ARGOS_REDDIT && (window.ARGOS_REDDIT.countries || (window.ARGOS_REDDIT.reddit || {}).countries) || {})[country.value];
-    if (!r || !r.posts.length) return null;
-    const cLang = (index.countries.find((c) => c.id === country.value) || {}).language || 'en';
-    return h('section', { class: 'alerts', 'aria-label': 'On Reddit' },
-      h('h2', { text: 'On Reddit' }),
-      h('ul', null, r.posts.map((x) => {
-        const a = h('a', { href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', lang: cLang, text: x.title });
-        const origEl = h('span', { class: 'orig', hidden: true });
-        track(a, x.title, cLang, origEl);
-        const dt = x.published && !Number.isNaN(Date.parse(x.published)) ? fmtTime.format(new Date(x.published)) : '';
-        return h('li', null,
-          x.sub && h('span', { class: 'stamp indigo', text: `r/${x.sub}` }),
-          x.tag && h('span', { class: 'stamp', text: x.tag }),
-          dt && h('span', { class: 'meta', text: dt }),
-          a, origEl);
-      })),
-      h('p', { class: 'byline', text: `Desk-relevant posts across ${r.subreddit}. Unverified.` }));
-  }
-
-  function social() {
-    const raw = (window.ARGOS_SOCIAL && (window.ARGOS_SOCIAL.countries || (window.ARGOS_SOCIAL.social || {}).countries) || {})[country.value];
-    const sData = (raw || []).filter((x) => !x.platform || x.platform === 'telegram');
-    if (!sData.length) return null;
-    const cLang = (index.countries.find((c) => c.id === country.value) || {}).language || 'en';
-    return h('section', { class: 'alerts', 'aria-label': 'Telegram Signals' },
-      h('h2', { text: 'Telegram signals' }),
-      h('ul', null, sData.map((x) => {
-        const a = h('a', { href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', lang: cLang, text: x.text });
-        const origEl = h('span', { class: 'orig', hidden: true });
-        track(a, x.text, cLang, origEl);
-        const dt = x.published && !Number.isNaN(Date.parse(x.published)) ? fmtTime.format(new Date(x.published)) : '';
-        return h('li', null,
-          h('span', { class: 'meta' },
-            h('span', { class: 'stamp indigo', text: `[TG: ${x.author}]` }),
-            dt && h('span', { text: dt })
-          ),
-          a, origEl);
-      })),
-      h('p', { class: 'byline', text: 'Original Telegram posts from the last 7 days. Unverified desk signals.' }));
-  }
-
   const watched = () => { try { return JSON.parse(localStorage.getItem('argos.watch') || '[]'); } catch { return []; } };
   function setWatched(list) {
     try { localStorage.setItem('argos.watch', JSON.stringify(list)); } catch { /* storage not available: ignore */ }
@@ -2652,18 +2580,14 @@
         onclick: () => { monitorCountry = country.value; monitorPeriod = '7d'; openCountry('alerts'); }
       }));
 
-    // Quiet Auxiliary Footer Section: Coverage balance + collapsible unverified chatter
+    // Quiet Auxiliary Footer Section: Coverage balance & regional desk links
     const balanceItems = d.agenda_delta
       ? Object.entries(d.agenda_delta)
           .map(([cat, info]) => ({ cat, name: topicName(cat), ...info }))
           .filter((x) => x.curr > 0)
           .sort((a, b) => (a.cat === 'other') - (b.cat === 'other') || b.curr - a.curr)
       : [];
-    const trEl = !isReg ? trends() : null;
-    const rdEl = !isReg ? reddit() : null;
-    const tgEl = !isReg ? social() : null;
-    const hasUnverified = Boolean(trEl || rdEl || tgEl);
-    const auxBlock = (balanceItems.length > 0 || hasUnverified || isReg) && h('section', { class: 'aux-section', 'aria-label': 'Additional context' },
+    const auxBlock = (balanceItems.length > 0 || isReg) && h('section', { class: 'aux-section', 'aria-label': 'Additional context' },
       balanceItems.length > 0 && h('div', null,
         h('div', { class: 'aux-title', text: `Coverage Balance (${periodLabel})` }),
         h('div', { class: 'aux-balance-list' }, balanceItems.map((it) => {
@@ -2676,18 +2600,10 @@
             onclick: () => choose(it.cat),
           }, `${it.name} `, h('strong', { text: `${pct}%${shift}` }));
         }))),
-      isReg
-        ? h('div', null,
-            h('div', { class: 'aux-title', text: `Desks in ${regName} (${countryObj.desks.length})` }),
-            h('div', { class: 'region-desks-list' }, countryObj.desks.map((c) =>
-              h('button', { type: 'button', class: 'stamp country-tag', text: c.name, onclick: () => openCountry(c.id) }))))
-        : (hasUnverified && h('div', { class: 'aux-unverified' },
-            h('details', null,
-              h('summary', { text: 'Public search trends & social chatter (unverified)' }),
-              h('div', { class: 'aux-unverified-body' },
-                trEl && h('div', null, h('h3', { text: 'Google Trends' }), trEl.querySelector('ul')),
-                rdEl && h('div', null, h('h3', { text: 'Reddit' }), rdEl.querySelector('ul')),
-                tgEl && h('div', null, h('h3', { text: 'Telegram' }), tgEl.querySelector('ul')))))));
+      isReg && h('div', null,
+        h('div', { class: 'aux-title', text: `Desks in ${regName} (${countryObj.desks.length})` }),
+        h('div', { class: 'region-desks-list' }, countryObj.desks.map((c) =>
+          h('button', { type: 'button', class: 'stamp country-tag', text: c.name, onclick: () => openCountry(c.id) })))));
 
     const filterParts = [
       openTopic !== 'all' ? topicName(openTopic) : null,

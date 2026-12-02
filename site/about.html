@@ -231,29 +231,25 @@
     </details>
 
     <details class="fold" id="crisis-methodology">
-      <summary>Crisis, conflict &amp; auxiliary signals</summary>
+      <summary>Crisis, conflict &amp; official advisories</summary>
       <div class="fold-body">
         <div class="pipeline">
           <div class="step">
-            <b>2-hourly live alerts, sanctions &amp; advisory diffs</b>
-            <span>Refreshes around the clock from <strong>GDELT</strong> conflict events, <strong>UN Peace &amp; Security</strong>, <strong>Crisis Group</strong>, <strong>HRW</strong>, <strong>LWJ</strong>, and <strong>MSF</strong> field reports, <strong>US OFAC / EU Council / UK OFSI</strong> sanctions notices, <strong>US State Dept / UK FCDO</strong> travel advisories (with automated level-change diff tracking), and <strong>GDACS / USGS / NASA EONET</strong> hazard feeds.</span>
+            <b>Hourly live alerts, sanctions &amp; advisory diffs</b>
+            <span>Refreshes every hour around the clock from <strong>GDELT</strong> conflict events, <strong>UN Peace &amp; Security</strong>, <strong>Crisis Group</strong>, <strong>HRW</strong>, <strong>LWJ</strong>, and <strong>MSF</strong> field reports, <strong>US OFAC / EU Council / UK OFSI</strong> sanctions notices, <strong>US State Dept / UK FCDO</strong> travel advisories (with automated level-change diff tracking), and <strong>GDACS / USGS / NASA EONET</strong> hazard feeds.</span>
           </div>
           <div class="step">
             <b>Conflict &amp; religious sensitivity tracks</b>
             <span>Separates active violence into <strong>Armed Clash &amp; Strike</strong>, <strong>Insurgency &amp; Terror</strong>, and <strong>Civil Unrest &amp; Crackdown</strong>. Tags <span class="stamp stamp-sectarian">Religious sensitivity</span> only when a faith community or sacred site co-occurs with active violence or coercion.</span>
-          </div>
-          <div class="step">
-            <b>Auxiliary context (unverified)</b>
-            <span>Public Telegram channel previews, regional Reddit discussions, and Google Trends surges appear in a separate drawer clearly marked unverified and never mix into verified story clusters or outlet counts.</span>
           </div>
         </div>
       </div>
     </details>
 
     <details class="fold" id="feed-integrity">
-      <summary>Automated feed integrity &amp; desk coverage health</summary>
+      <summary>Automated feed integrity &amp; publish sanity gate</summary>
       <div class="fold-body">
-        <p>Every digest evaluates all non-aggregator feeds as <strong>live</strong>, <strong>zombie</strong> (HTTP 200 but zero new articles for 14+ days), or <strong>failing</strong> (3+ consecutive fetch errors or persistent 403/404/410). Desks below 70% live feeds are flagged <strong>degraded</strong>; desks below 40% or with zero articles in 72 hours are flagged <strong>critical</strong> so analysts never mistake a feed outage for a quiet country.</p>
+        <p>Every 6-hourly sharded digest evaluates all non-aggregator feeds as <strong>live</strong>, <strong>zombie</strong> (HTTP 200 but zero new articles for 14+ days), or <strong>failing</strong> (3+ consecutive fetch errors or persistent 403/404/410). Desks below 70% live feeds are flagged <strong>degraded</strong>; desks below 40% or with zero articles in 72 hours are flagged <strong>critical</strong> so analysts never mistake a feed outage for a quiet country. Before deployment, an automated pre-publish sanity gate blocks publication if any active desk drops to zero stories or if topic classification collapses.</p>
         <div id="health-status" style="margin-top: 0.75rem;"><p class="fine">Feed integrity telemetry loads automatically when available.</p></div>
       </div>
     </details>
@@ -264,7 +260,7 @@
         <div class="pipeline">
           <div class="step">
             <b>Offline headline translation (15 languages)</b>
-            <span>During twice-daily digests, top non-English headlines in 15 languages (Arabic, Croatian, Czech, French, German, Hungarian, Indonesian, Italian, Polish, Russian, Slovak, Slovenian, Spanish, Ukrainian, and Vietnamese) are pre-translated offline using open-source models and entity glossaries for personal and place names.</span>
+            <span>During 6-hourly sharded digests, top non-English headlines in 15 languages (Arabic, Croatian, Czech, French, German, Hungarian, Indonesian, Italian, Polish, Russian, Slovak, Slovenian, Spanish, Ukrainian, and Vietnamese) are pre-translated offline using open-source models and entity glossaries for personal and place names.</span>
           </div>
           <div class="step">
             <b>Browser translation &amp; originals</b>
