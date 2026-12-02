@@ -3,7 +3,7 @@ name: Fast Site Deploy
 on:
   push:
     branches: [main]
-    paths: ["site/**", "argos/export.py", "argos/crisis.py", "argos/social.py", "themes.yaml", "countries/**/themes.yaml", ".github/workflows/deploy.yml", ".github/workflows/alerts.yml"]
+    paths: ["site/**", "functions/**", "argos/export.py", "argos/health.py", "argos/archive.py", "argos/crisis.py", "argos/social.py", "themes.yaml", "countries/**/themes.yaml", ".github/workflows/deploy.yml", ".github/workflows/alerts.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -43,11 +43,15 @@ jobs:
           restore-keys: argos-db-
 
       - name: Refresh exported site data from database
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
         run: |
           pip install pyyaml feedparser trafilatura numpy scikit-learn
           mkdir -p site/data
           if [ -f .argos-data/argos.db ] || [ ! -f site/data/index.json ]; then
-            python run.py export watch || true
+            python run.py export health archive watch || true
           fi
           python run.py crisis social || true
           if [ ! -f site/data/trends.json ]; then
