@@ -110,6 +110,56 @@ class TestHealth(unittest.TestCase):
         self.assertIn("[CRITICAL] Beta", md)
         self.assertIn("HTTP 403", md)
 
+    def test_verify_export_gate(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        now_iso = self.now.isoformat(timespec="seconds")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "index.json").write_text(json.dumps({"countries": [{"id": "vietnam"}, {"id": "france"}]}), encoding="utf-8")
+            (p / "health.json").write_text(json.dumps({"summary": {}}), encoding="utf-8")
+            (p / "sources.json").write_text(json.dumps({
+                "generated_at": now_iso,
+                "telemetry": {
+                    "vietnam": {"articles_indexed": 2000, "last_fetched": now_iso},
+                    "france": {"articles_indexed": 2000, "last_fetched": now_iso},
+                },
+            }), encoding="utf-8")
+            good_stories = [{"id": i, "category": "economics" if i % 2 else "foreign_policy"} for i in range(25)]
+            good_payload = {"stories": good_stories, "totals": {"economics": 12, "foreign_policy": 13, "other": 0}}
+            (p / "vietnam-7d.json").write_text(json.dumps(good_payload), encoding="utf-8")
+            (p / "france-7d.json").write_text(json.dumps(good_payload), encoding="utf-8")
+            self.assertTrue(health.verify_export(p))
+
+            # Wiped active desk must fail gate
+            (p / "vietnam-7d.json").write_text(json.dumps({"stories": [], "totals": {"other": 0}}), encoding="utf-8")
+            with self.assertRaises(RuntimeError) as ctx:
+                health.verify_export(p)
+            self.assertIn("vietnam: 0 stories", str(ctx.exception))
+
+            # NULL / 100% other classification must fail gate
+            (p / "vietnam-7d.json").write_text(json.dumps(good_payload), encoding="utf-8")
+            bad_cat = {"stories": [{"id": i, "category": None} for i in range(25)], "totals": {"economics": 0, "other": 25}}
+            (p / "france-7d.json").write_text(json.dumps(bad_cat), encoding="utf-8")
+            with self.assertRaises(RuntimeError) as ctx:
+                health.verify_export(p)
+            self.assertIn("france", str(ctx.exception))
+
+    def test_cluster_clear_window_is_isolated(self):
+        from argos import cluster
+        self.db.execute("INSERT INTO story (id, country, window_days, category) VALUES (1, 'vietnam', 7, 'economics')")
+        self.db.execute("INSERT INTO story (id, country, window_days, category) VALUES (2, 'vietnam', 1, 'economics')")
+        self.db.execute("INSERT INTO story (id, country, window_days, category) VALUES (3, 'ukraine', 7, 'foreign_policy')")
+        self.db.commit()
+
+        cluster._clear_window(self.db, "vietnam", 7)
+        self.db.commit()
+
+        remaining = {(r["country"], r["window_days"]) for r in self.db.execute("SELECT country, window_days FROM story").fetchall()}
+        self.assertEqual(remaining, {("vietnam", 1), ("ukraine", 7)})
+
 
 if __name__ == "__main__":
     unittest.main()

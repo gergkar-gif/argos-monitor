@@ -4,11 +4,13 @@ Classifies every active non-aggregator feed into live, zombie (200 OK but zero n
 failing (persistent HTTP/network errors), or pending (never fetched yet). Aggregates per-desk status
 (healthy, degraded, critical) so desk officers can distinguish a quiet country from a blind desk.
 """
+import json
 import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from . import packs
-from .export import _write
+from .export import SITE_DATA, _write
 
 STALE_FETCH_HOURS = 48
 ZOMBIE_DAYS = 14
@@ -211,3 +213,77 @@ def run(db):
         f"feeds {s['live_feeds']} live, {s['failing_feeds']} failing, {s['zombie_feeds']} zombie"
     )
     return data
+
+
+def verify_export(out_dir=None):
+    """Hard pre-publish sanity gate for site/data/.
+
+    Blocks Cloudflare Pages deploy if active desks were wiped to 0 stories,
+    if story classification collapsed to NULL/'other', or if core telemetry files
+    are missing.
+    """
+    base = Path(out_dir) if out_dir is not None else SITE_DATA
+    errors = []
+
+    for req in ("index.json", "sources.json", "health.json"):
+        p = base / req
+        if not p.exists() or p.stat().st_size == 0:
+            errors.append(f"missing or empty required file: {req}")
+    if errors:
+        raise RuntimeError("gate: FAIL\n  - " + "\n  - ".join(errors))
+
+    index = json.loads((base / "index.json").read_text(encoding="utf-8"))
+    sources = json.loads((base / "sources.json").read_text(encoding="utf-8"))
+    json.loads((base / "health.json").read_text(encoding="utf-8"))
+
+    countries = index.get("countries") or []
+    if not countries:
+        raise RuntimeError("gate: FAIL — index.json lists 0 countries")
+
+    telemetry = sources.get("telemetry") or {}
+    gen_at = sources.get("generated_at") or ""
+    try:
+        ref_now = datetime.fromisoformat(gen_at.replace("Z", "+00:00")) if gen_at else datetime.now(timezone.utc)
+    except ValueError:
+        ref_now = datetime.now(timezone.utc)
+    fresh_cutoff = (ref_now - timedelta(hours=DEAD_DESK_HOURS)).isoformat(timespec="seconds")
+
+    populated = 0
+    for c in countries:
+        cid = c.get("id")
+        if not cid:
+            continue
+        p7 = base / f"{cid}-7d.json"
+        if not p7.exists():
+            errors.append(f"{cid}: missing {cid}-7d.json")
+            continue
+        d7 = json.loads(p7.read_text(encoding="utf-8"))
+        stories = d7.get("stories") or []
+        totals = d7.get("totals") or {}
+        if stories:
+            populated += 1
+
+        tel = telemetry.get(cid) or {}
+        indexed = int(tel.get("articles_indexed") or 0)
+        last_fetched = tel.get("last_fetched") or ""
+        if indexed >= 500 and last_fetched >= fresh_cutoff and len(stories) == 0:
+            errors.append(f"{cid}: 0 stories in 7d export despite {indexed} indexed articles (last_fetched={last_fetched})")
+
+        if len(stories) >= 20:
+            null_cats = sum(1 for s in stories if not s.get("category"))
+            if null_cats / len(stories) > 0.05:
+                errors.append(f"{cid}: {null_cats}/{len(stories)} stories missing category (NULL/empty)")
+            real_cats = sum(1 for k, v in totals.items() if k != "other" and (v or 0) > 0)
+            if real_cats < 2:
+                errors.append(f"{cid}: classification collapsed into 'other' ({totals})")
+
+    if populated == 0:
+        errors.append("all desks have 0 stories in 7d exports")
+
+    if errors:
+        preview = "\n  - ".join(errors[:20])
+        more = f"\n  ... and {len(errors) - 20} more" if len(errors) > 20 else ""
+        raise RuntimeError(f"gate: FAIL ({len(errors)} issue(s)):\n  - {preview}{more}")
+
+    print(f"gate: PASS — {populated}/{len(countries)} desks populated, classification and core telemetry verified")
+    return True

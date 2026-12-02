@@ -152,6 +152,8 @@ def _cluster_window(db, country, days, similarity):
     ).fetchall()
     n = len(rows)
     if n == 0:
+        _clear_window(db, country, days)
+        db.commit()
         print(f"cluster {country} {days}d: no articles")
         return
     resolved_scopes = [
@@ -216,6 +218,7 @@ def _cluster_window(db, country, days, similarity):
     single = {l for l in active_labels if sizes[l] == 1 and l not in absorbers}
     loose = np.array([m for l in single for m in np.where(labels == l)[0]], dtype=int)
     best = {}   # article index -> (raw similarity, story label)
+    _clear_window(db, country, days)
     sa_rows = []
     for l in active_labels:
         core_m = np.where(labels == l)[0]
@@ -263,11 +266,25 @@ def _cluster_window(db, country, days, similarity):
     print(f"cluster {country} {days}d: {n} articles -> {len(active_labels)} stories ({len(absorbed)} absorbed in 85-93% band)")
 
 
+def _clear_window(db, country, days):
+    """Replace only this (country, window_days) atomically so an interrupted run never wipes other desks."""
+    sub = "SELECT id FROM story WHERE country=? AND window_days=?"
+    db.execute(f"DELETE FROM excerpt WHERE story_id IN ({sub})", (country, days))
+    db.execute(f"DELETE FROM story_related WHERE story_id IN ({sub}) OR related_id IN ({sub})", (country, days, country, days))
+    db.execute(f"DELETE FROM story_article WHERE story_id IN ({sub})", (country, days))
+    db.execute("DELETE FROM story WHERE country=? AND window_days=?", (country, days))
+
+
 def run(db, similarity=SIMILARITY):
-    db.execute("DELETE FROM excerpt")
-    db.execute("DELETE FROM story_related")
-    db.execute("DELETE FROM story_article")
-    db.execute("DELETE FROM story")
-    for country in packs.pack_ids():
+    active = list(packs.pack_ids())
+    for country in active:
         for days in WINDOWS:
             _cluster_window(db, country, days, similarity)
+    if active:
+        ph = ",".join("?" * len(active))
+        sub = f"SELECT id FROM story WHERE country NOT IN ({ph})"
+        db.execute(f"DELETE FROM excerpt WHERE story_id IN ({sub})", active)
+        db.execute(f"DELETE FROM story_related WHERE story_id IN ({sub}) OR related_id IN ({sub})", active + active)
+        db.execute(f"DELETE FROM story_article WHERE story_id IN ({sub})", active)
+        db.execute(f"DELETE FROM story WHERE country NOT IN ({ph})", active)
+        db.commit()

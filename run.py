@@ -59,7 +59,7 @@ def sample(db, k=30):
 
 STAGES = {"ingest": ingest.run, "extract": extract.run, "normalise": normalise.run, "relevance": relevance.run,
           "embed": embed.run, "cluster": cluster.run, "classify": classify.run, "policy": policy.run, "rank": rank.run,
-          "translate": translate.run, "excerpts": excerpts.run, "verify": excerpts.verify, "export": export.run, "health": health.run, "archive": archive.run, "crisis": crisis.run, "trends": trends.run, "reddit": reddit.run, "social": social.run, "watch": watch.run, "prune": prune.run,
+          "translate": translate.run, "excerpts": excerpts.run, "verify": excerpts.verify, "export": export.run, "health": health.run, "gate": lambda _db: health.verify_export(), "archive": archive.run, "crisis": crisis.run, "trends": trends.run, "reddit": reddit.run, "social": social.run, "watch": watch.run, "prune": prune.run,
           "report": report, "top": top, "sample": sample}
 
 if __name__ == "__main__":
