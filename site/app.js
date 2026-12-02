@@ -2683,6 +2683,14 @@
             text: isPinned(country.value) ? 'Pinned' : (isReg ? '+ Pin region' : '+ Pin desk'),
             onclick: () => togglePin(country.value)
           }),
+          !isReg && h('a', {
+            class: 'ctrl-btn',
+            href: `feeds/${encodeURIComponent(country.value)}.xml`,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            title: 'Subscribe to this country desk in any RSS reader',
+            text: 'RSS',
+          }),
           exportedCount > 0 && h('button', {
             type: 'button',
             class: 'ctrl-btn',

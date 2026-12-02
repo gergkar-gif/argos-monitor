@@ -212,6 +212,37 @@ class TestHealth(unittest.TestCase):
             self.assertEqual(merged_health["summary"]["live_feeds"], 10)
             self.assertTrue((out / "home.json").exists())
 
+    def test_write_desk_feeds_generates_valid_rss(self):
+        import json
+        import tempfile
+        import xml.etree.ElementTree as ET
+        from pathlib import Path
+        from argos import watch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "data"
+            data_dir.mkdir()
+            (data_dir / "vietnam-7d.json").write_text(json.dumps({
+                "country": "vietnam",
+                "stories": [{
+                    "category": "foreign_policy",
+                    "last_seen": "2026-12-02T03:00:00+00:00",
+                    "independent_sources": 4,
+                    "articles": 6,
+                    "headline": {"title": "Hanoi & Tokyo sign pact", "url": "https://example.com/a?x=1&y=2"},
+                    "excerpts": [{"text": "Official joint statement released today."}],
+                }],
+            }), encoding="utf-8")
+            n = watch.write_desk_feeds(data_dir)
+            self.assertEqual(n, 1)
+            xml_path = Path(tmp) / "feeds" / "vietnam.xml"
+            self.assertTrue(xml_path.exists())
+            root = ET.fromstring(xml_path.read_text(encoding="utf-8"))
+            items = root.findall("./channel/item")
+            self.assertEqual(len(items), 1)
+            self.assertIn("4 independent outlets", items[0].findtext("description"))
+            self.assertIn("Official joint statement", items[0].findtext("description"))
+
 
 if __name__ == "__main__":
     unittest.main()
