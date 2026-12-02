@@ -3,6 +3,7 @@
     sources.yaml  outlets and feeds
     themes.yaml   the country's additions to the shared themes.yaml
 """
+import os
 import re
 import unicodedata
 from functools import lru_cache
@@ -32,8 +33,19 @@ def _read(path):
     return yaml.safe_load(path.read_text(encoding="utf8")) or {}
 
 
-def pack_ids():
+def all_pack_ids():
     return sorted(p.name for p in COUNTRIES_DIR.iterdir() if (p / "pack.yaml").exists())
+
+
+def pack_ids():
+    ids = all_pack_ids()
+    spec = os.environ.get("ARGOS_SHARD", "").strip()
+    if spec and "/" in spec:
+        idx_s, total_s = spec.split("/", 1)
+        idx, total = int(idx_s), int(total_s)
+        if total > 1:
+            return ids[idx::total]
+    return ids
 
 
 @lru_cache(maxsize=None)

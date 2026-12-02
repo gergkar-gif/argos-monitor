@@ -6,10 +6,13 @@ no full article text ever leaves the local database.
 import hashlib
 import json
 import math
+import os
 import re
+import shutil
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -753,3 +756,85 @@ def run(db):
     for pat in ("*-14d.json", "*-14d.js", "*-30d.json", "*-30d.js"):
         for old in SITE_DATA.glob(pat):
             old.unlink(missing_ok=True)
+
+
+def _write_to(base, name, data, var):
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    (base / f"{name}.json").write_text(raw, encoding="utf8")
+    (base / f"{name}.js").write_text(f"window.{var}={raw};\n", encoding="utf8")
+
+
+def merge_shards(shards_root=None, out_dir=None):
+    """Merge per-shard site/data artifacts into one complete 121-desk site/data directory."""
+    global SITE_DATA
+    src_root = Path(shards_root or os.environ.get("ARGOS_SHARDS_DIR", ".shards"))
+    dest = Path(out_dir) if out_dir is not None else SITE_DATA
+    dest.mkdir(parents=True, exist_ok=True)
+
+    shard_dirs = sorted(p for p in src_root.iterdir() if p.is_dir()) if src_root.exists() else []
+    if not shard_dirs:
+        raise RuntimeError(f"merge: no shard directories found under {src_root}")
+
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds")
+
+    countries_by_id = {}
+    telemetry = {}
+    sources_by_country = {}
+    health_countries = {}
+    health_issues = []
+
+    for sd in shard_dirs:
+        for pat in ("*-24h.json", "*-24h.js", "*-7d.json", "*-7d.js"):
+            for f in sd.glob(pat):
+                shutil.copy2(f, dest / f.name)
+        idx_p = sd / "index.json"
+        if idx_p.exists():
+            idx = json.loads(idx_p.read_text(encoding="utf8"))
+            for c in idx.get("countries") or []:
+                if c.get("id"):
+                    countries_by_id[c["id"]] = c
+        src_p = sd / "sources.json"
+        if src_p.exists():
+            src = json.loads(src_p.read_text(encoding="utf8"))
+            telemetry.update(src.get("telemetry") or {})
+            sources_by_country.update(src.get("sources") or {})
+        hlth_p = sd / "health.json"
+        if hlth_p.exists():
+            hlth = json.loads(hlth_p.read_text(encoding="utf8"))
+            health_countries.update(hlth.get("countries") or {})
+            health_issues.extend(hlth.get("issues") or [])
+
+    merged_countries = [countries_by_id[k] for k in sorted(countries_by_id)]
+    merged_telemetry = {k: telemetry[k] for k in sorted(telemetry)}
+    merged_sources = {k: sources_by_country[k] for k in sorted(sources_by_country)}
+    merged_health_countries = {k: health_countries[k] for k in sorted(health_countries)}
+
+    summary = {
+        "desks": len(merged_health_countries),
+        "healthy": sum(1 for v in merged_health_countries.values() if v.get("status") == "healthy"),
+        "degraded": sum(1 for v in merged_health_countries.values() if v.get("status") == "degraded"),
+        "critical": sum(1 for v in merged_health_countries.values() if v.get("status") == "critical"),
+        "live_feeds": sum(int(v.get("live") or 0) for v in merged_health_countries.values()),
+        "failing_feeds": sum(int(v.get("failing") or 0) for v in merged_health_countries.values()),
+        "zombie_feeds": sum(int(v.get("zombie") or 0) for v in merged_health_countries.values()),
+        "pending_feeds": sum(int(v.get("pending") or 0) for v in merged_health_countries.values()),
+    }
+    health_issues.sort(key=lambda x: (0 if x.get("status") == "critical" else (1 if x.get("status") == "degraded" else 2), x.get("country", "")))
+
+    _write_to(dest, "sources", {"generated_at": now, "telemetry": merged_telemetry, "sources": merged_sources}, "ARGOS_SOURCES")
+    _write_to(dest, "index", {"generated_at": now, "countries": merged_countries}, "ARGOS_INDEX")
+    _write_to(dest, "health", {"generated_at": now, "summary": summary, "countries": merged_health_countries, "issues": health_issues}, "ARGOS_HEALTH")
+
+    prev_site_data = SITE_DATA
+    try:
+        SITE_DATA = dest
+        _write_to(dest, "home", _home(now, merged_countries), "ARGOS_HOME")
+    finally:
+        SITE_DATA = prev_site_data
+
+    if dest.resolve() == SITE_DATA.resolve():
+        _stamp_html_versions(now_dt.strftime("%Y%m%dT%H%M%SZ"))
+
+    print(f"merge: combined {len(shard_dirs)} shards -> {len(merged_countries)} desks in {dest}")
+    return len(merged_countries)

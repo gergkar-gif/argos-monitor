@@ -1,10 +1,10 @@
 name: Live Alerts (0-24h)
 
-# Lightweight 0-24h alert updater: runs only `python run.py crisis` every 2 hours around the clock
+# Lightweight 0-24h alert updater: runs `python run.py crisis` hourly around the clock
 # (no SQLite database or ML models required, finishes in <45 seconds) and deploys updated alerts to Cloudflare Pages.
 on:
   schedule:
-    - cron: "12 */2 * * *"
+    - cron: "12 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -41,6 +41,7 @@ jobs:
             python run.py export watch || true
           fi
           python run.py crisis
+          python run.py gate
 
       - name: Save updated site data cache
         uses: actions/cache/save@v4

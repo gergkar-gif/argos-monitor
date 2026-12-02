@@ -1,10 +1,11 @@
 name: Daily digest
 
-# Collects the news for every country pack and publishes the site to Cloudflare Pages, every 12 hours (09:17 and 21:17 UTC).
-# 21:17 UTC (04:17 GMT+7 / 22:17 CET) prepares the morning review by 07:00; 09:17 UTC (16:17 GMT+7 / 10:17 CET) refreshes mid-day.
+# Collects news across all 121 country desks every 6 hours (03:17, 09:17, 15:17, 21:17 UTC)
+# using 4 parallel shards, persists shard databases to Cloudflare R2 (with Actions cache fallback),
+# merges all desks, enforces the pre-publish sanity gate, syncs Cloudflare D1 archive, and deploys.
 on:
   schedule:
-    - cron: "17 9,21 * * *"
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,14 +18,21 @@ concurrency:
 env:
   ARGOS_DATA_DIR: ${{ github.workspace }}/.argos-data
   ARGOS_EXTRACT_STORY_ONLY: "1"
-  ARGOS_EXTRACT_LIMIT: "400"
+  ARGOS_EXTRACT_LIMIT: "120"
   PYTHONFAULTHANDLER: "1"
   TOKENIZERS_PARALLELISM: "false"
+  R2_BUCKET: ${{ vars.R2_BUCKET || 'argos-state' }}
 
 jobs:
-  build:
+  shard:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      ARGOS_SHARD: ${{ matrix.shard }}/4
     steps:
       - uses: actions/checkout@v4
 
@@ -35,24 +43,55 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # The database is kept between runs, so each run only reads what is new.
-      - name: Restore database
+      - name: Restore shard database from Cloudflare R2
+        id: r2-restore
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          mkdir -p .argos-data
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            if npx --yes wrangler@4 r2 object get "${R2_BUCKET}/argos-shard-${{ matrix.shard }}.db.gz" \
+                --file=".argos-data/argos-shard-${{ matrix.shard }}.db.gz" --remote 2>/dev/null; then
+              gunzip -f ".argos-data/argos-shard-${{ matrix.shard }}.db.gz"
+              echo "hit=true" >> "$GITHUB_OUTPUT"
+              echo "Restored shard ${{ matrix.shard }} DB from R2 (${R2_BUCKET})"
+            else
+              echo "hit=false" >> "$GITHUB_OUTPUT"
+              echo "R2 object not found or bucket not configured yet; falling back to Actions cache"
+            fi
+          else
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore shard database from Actions cache (fallback)
+        if: steps.r2-restore.outputs.hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .argos-data/argos-shard-${{ matrix.shard }}.db
+          key: argos-shard-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: argos-shard-${{ matrix.shard }}-
+
+      # One-time cold-start migration: seed shard DB from legacy monolithic argos.db if shard DB does not exist yet
+      - name: Seed shard database from legacy monolithic cache (first run only)
+        if: steps.r2-restore.outputs.hit != 'true'
         uses: actions/cache/restore@v4
         with:
           path: .argos-data/argos.db
-          key: argos-db-${{ github.run_id }}
+          key: argos-db-seed-${{ github.run_id }}
           restore-keys: argos-db-
 
-      - name: Restore site data cache
-        uses: actions/cache/restore@v4
-        with:
-          path: site/data
-          key: site-data-${{ github.run_id }}
-          restore-keys: site-data-
+      - name: Finalise shard DB path
+        run: |
+          mkdir -p .argos-data
+          if [ ! -f ".argos-data/argos-shard-${{ matrix.shard }}.db" ] && [ -f ".argos-data/argos.db" ]; then
+            cp ".argos-data/argos.db" ".argos-data/argos-shard-${{ matrix.shard }}.db"
+            echo "Seeded shard ${{ matrix.shard }} from legacy argos.db"
+          fi
 
       - name: Restore embedding model
         id: model
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .argos-data/models
           key: e5-small-onnx-v1
@@ -66,46 +105,98 @@ jobs:
           curl -fL --retry 3 --retry-all-errors -o .argos-data/models/multilingual-e5-small/tokenizer.json "$base/tokenizer.json"
 
       - name: Cache Hugging Face models
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/huggingface/hub
           key: hf-marian-models-v2
           restore-keys: hf-marian-models-
 
-      - name: Collect, analyse and export
-        run: python run.py ingest normalise relevance embed cluster classify policy rank extract normalise excerpts verify translate export health gate archive crisis trends reddit social watch prune report
+      - name: Collect, analyse, export and health-check shard
+        run: |
+          mkdir -p site/data
+          python run.py ingest normalise relevance embed cluster classify policy rank extract normalise excerpts verify translate export health prune
+
+      - name: Save shard database to Cloudflare R2
+        if: success()
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -f ".argos-data/argos-shard-${{ matrix.shard }}.db" ]; then
+            gzip -c ".argos-data/argos-shard-${{ matrix.shard }}.db" > ".argos-data/argos-shard-${{ matrix.shard }}.db.gz"
+            npx --yes wrangler@4 r2 object put "${R2_BUCKET}/argos-shard-${{ matrix.shard }}.db.gz" \
+              --file=".argos-data/argos-shard-${{ matrix.shard }}.db.gz" --remote || \
+              echo "WARNING: R2 upload skipped (create bucket '${R2_BUCKET}' or grant R2 Write permission to enable durable state)"
+            rm -f ".argos-data/argos-shard-${{ matrix.shard }}.db.gz"
+          fi
 
-      - name: Save database
+      - name: Save shard database to Actions cache
+        uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: .argos-data/argos-shard-${{ matrix.shard }}.db
+          key: argos-shard-${{ matrix.shard }}-${{ github.run_id }}
+
+      - name: Upload shard site/data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-shard-${{ matrix.shard }}
+          path: site/data
+          retention-days: 1
+
+  publish:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install pyyaml feedparser trafilatura numpy scikit-learn
+
+      - name: Download all 4 shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: site-shard-*
+          path: .shards
+
+      - name: Restore crisis advisory state DB
+        uses: actions/cache/restore@v4
+        with:
+          path: .argos-data/argos.db
+          key: argos-meta-${{ github.run_id }}
+          restore-keys: argos-meta-
+
+      - name: Merge shards, enforce sanity gate, sync D1 archive, and update global crisis data
+        env:
+          ARGOS_SHARDS_DIR: .shards
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+        run: |
+          mkdir -p site/data
+          python run.py merge gate archive crisis watch
+
+      - name: Save crisis advisory state DB
         uses: actions/cache/save@v4
         if: success()
         with:
           path: .argos-data/argos.db
-          key: argos-db-${{ github.run_id }}
+          key: argos-meta-${{ github.run_id }}
 
-      - name: Save site data cache
+      - name: Save merged site data cache
         uses: actions/cache/save@v4
         if: success()
         with:
           path: site/data
           key: site-data-${{ github.run_id }}
 
-      # Needs two repository secrets (Settings > Secrets and variables > Actions):
-      # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
-      - name: Create the Pages project (first run only; harmless if it exists)
-        run: npx --yes wrangler@4 pages project create argos-monitor --production-branch=main || true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
       - name: Publish to Cloudflare Pages
         run: |
-          git fetch origin main
-          git checkout origin/main -- site
-          python -c "from argos.export import _stamp_html_versions; from datetime import datetime, timezone; _stamp_html_versions(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))"
           npx --yes wrangler@4 pages deploy site --project-name=argos-monitor --branch=main || \
             (sleep 10 && npx --yes wrangler@4 pages deploy site --project-name=argos-monitor --branch=main) || \
             (sleep 20 && npx --yes wrangler@4 pages deploy site --project-name=argos-monitor --branch=main)

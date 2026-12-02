@@ -160,6 +160,58 @@ class TestHealth(unittest.TestCase):
         remaining = {(r["country"], r["window_days"]) for r in self.db.execute("SELECT country, window_days FROM story").fetchall()}
         self.assertEqual(remaining, {("vietnam", 1), ("ukraine", 7)})
 
+    def test_sharding_partitions_all_desks_and_merges_cleanly(self):
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        from argos import export, packs
+
+        all_ids = packs.all_pack_ids()
+        seen = []
+        for i in range(4):
+            with patch.dict(os.environ, {"ARGOS_SHARD": f"{i}/4"}):
+                seen.extend(packs.pack_ids())
+        self.assertEqual(sorted(seen), all_ids)
+        self.assertEqual(len(seen), len(set(seen)))
+
+        now_iso = self.now.isoformat(timespec="seconds")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            s0 = root / "shards" / "site-shard-0"
+            s1 = root / "shards" / "site-shard-1"
+            out = root / "out"
+            s0.mkdir(parents=True)
+            s1.mkdir(parents=True)
+
+            stories = [{"id": i, "category": "economics" if i % 2 else "foreign_policy",
+                        "score": 5.0, "headline": {"title": f"Story {i}", "url": f"https://ex/{i}", "source": "S", "language": "en"},
+                        "sources": [], "themes": [], "independent_sources": 2} for i in range(24)]
+            payload = {"stories": stories, "totals": {"economics": 12, "foreign_policy": 12, "other": 0}}
+            for sd, cid, name in ((s0, "vietnam", "Vietnam"), (s1, "france", "France")):
+                (sd / f"{cid}-7d.json").write_text(json.dumps(payload), encoding="utf-8")
+                (sd / f"{cid}-24h.json").write_text(json.dumps(payload), encoding="utf-8")
+                (sd / "index.json").write_text(json.dumps({"countries": [{"id": cid, "name": name, "region": "Test"}]}), encoding="utf-8")
+                (sd / "sources.json").write_text(json.dumps({
+                    "generated_at": now_iso,
+                    "telemetry": {cid: {"articles_indexed": 1000, "last_fetched": now_iso}},
+                    "sources": {cid: []},
+                }), encoding="utf-8")
+                (sd / "health.json").write_text(json.dumps({
+                    "generated_at": now_iso,
+                    "summary": {"desks": 1, "healthy": 1, "degraded": 0, "critical": 0, "live_feeds": 5, "failing_feeds": 0, "zombie_feeds": 0, "pending_feeds": 0},
+                    "countries": {cid: {"status": "healthy", "live": 5, "total": 5, "failing": 0, "zombie": 0, "pending": 0}},
+                    "issues": [],
+                }), encoding="utf-8")
+
+            count = export.merge_shards(root / "shards", out_dir=out)
+            self.assertEqual(count, 2)
+            self.assertTrue(health.verify_export(out))
+            merged_health = json.loads((out / "health.json").read_text(encoding="utf-8"))
+            self.assertEqual(merged_health["summary"]["desks"], 2)
+            self.assertEqual(merged_health["summary"]["live_feeds"], 10)
+            self.assertTrue((out / "home.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
