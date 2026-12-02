@@ -15,6 +15,8 @@ BATCH_SIZE = 5          # 5 rows x 19 columns = 95 params (<= Cloudflare D1 100-
 MAX_WORKERS = 8
 MAX_SOURCES_ARCHIVED = 8
 MAX_EXCERPTS_ARCHIVED = 3
+MAX_STORIES_PER_DESK = 40   # keep daily D1 writes well below the 100k/day free-tier cap (FTS5 multiplies writes ~5-8x)
+MIN_STORIES_PER_DESK = 10   # backfill thin desks that have few corroborated stories
 
 UPSERT_PREFIX = (
     "INSERT INTO archived_story ("
@@ -35,7 +37,9 @@ UPSERT_SUFFIX = (
     "state_share=excluded.state_share, "
     "themes_json=excluded.themes_json, "
     "excerpts_json=CASE WHEN length(excluded.excerpts_json) > 2 THEN excluded.excerpts_json ELSE archived_story.excerpts_json END, "
-    "sources_json=excluded.sources_json"
+    "sources_json=excluded.sources_json "
+    "WHERE excluded.independent_sources > archived_story.independent_sources "
+    "OR (excluded.evidence = 'OFFICIAL' AND archived_story.evidence != 'OFFICIAL')"
 )
 _ROW_PH = "(" + ",".join("?" * 19) + ")"
 
@@ -115,9 +119,24 @@ def story_to_row(country, s):
     )
 
 
+def _select_desk_stories(stories):
+    """Select notable stories per desk: corroborated/official first (up to MAX), backfilled to MIN for thin desks."""
+    notable = [s for s in stories if (s.get("independent_sources") or 1) >= 2 or s.get("official_primary")]
+    picked = notable[:MAX_STORIES_PER_DESK]
+    if len(picked) < MIN_STORIES_PER_DESK:
+        seen = {id(s) for s in picked}
+        for s in stories:
+            if id(s) not in seen:
+                picked.append(s)
+                seen.add(id(s))
+                if len(picked) >= MIN_STORIES_PER_DESK:
+                    break
+    return picked
+
+
 def collect_rows(site_data_dir=SITE_DATA):
-    """Collect deduplicated story rows from exported 24h JSON files (or 7d+24h when ARGOS_ARCHIVE_FULL=1)."""
-    # shortcut: 6-hour cadence only needs 24h window to avoid 20k+ D1 REST calls per run; set ARGOS_ARCHIVE_FULL=1 for 7d backfill
+    """Collect deduplicated notable story rows from exported 24h JSON files (or 7d+24h when ARGOS_ARCHIVE_FULL=1)."""
+    # shortcut: 6-hour cadence only needs 24h notable stories to stay well under D1's 100k rows/day free tier; set ARGOS_ARCHIVE_FULL=1 for 7d backfill
     patterns = ("*-7d.json", "*-24h.json") if os.environ.get("ARGOS_ARCHIVE_FULL") == "1" else ("*-24h.json",)
     by_key = {}
     for pattern in patterns:
@@ -129,7 +148,7 @@ def collect_rows(site_data_dir=SITE_DATA):
             cid = d.get("country")
             if not cid:
                 continue
-            for s in d.get("stories") or []:
+            for s in _select_desk_stories(d.get("stories") or []):
                 row = story_to_row(cid, s)
                 if row and row[0] not in by_key:
                     by_key[row[0]] = row

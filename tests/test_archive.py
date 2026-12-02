@@ -57,6 +57,20 @@ class TestArchive(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0][0], "k1")
 
+    def test_select_desk_stories_caps_and_backfills(self):
+        # Rich desk: 60 corroborated + 20 single-source -> capped at MAX_STORIES_PER_DESK corroborated
+        rich = [{"independent_sources": 3} for _ in range(60)] + [{"independent_sources": 1} for _ in range(20)]
+        picked_rich = archive._select_desk_stories(rich)
+        self.assertEqual(len(picked_rich), archive.MAX_STORIES_PER_DESK)
+        self.assertTrue(all(s["independent_sources"] == 3 for s in picked_rich))
+        # Thin desk: 2 corroborated + 15 single-source -> backfilled to MIN_STORIES_PER_DESK
+        thin = [{"independent_sources": 2} for _ in range(2)] + [{"independent_sources": 1} for _ in range(15)]
+        picked_thin = archive._select_desk_stories(thin)
+        self.assertEqual(len(picked_thin), archive.MIN_STORIES_PER_DESK)
+        # Upsert SQL skips no-op updates so FTS5 triggers don't burn D1 write quota
+        sql, _ = archive.build_batch_sql([(i,) * 19 for i in range(1)])
+        self.assertIn("WHERE excluded.independent_sources > archived_story.independent_sources", sql)
+
     def test_run_noops_without_credentials(self):
         self.assertEqual(archive.run(None), 0)
 
