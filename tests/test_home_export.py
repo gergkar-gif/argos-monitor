@@ -407,7 +407,7 @@ class HomeExportTests(unittest.TestCase):
             by_id = {sec["id"]: sec["ids"] for sec in home["themes"]}
             self.assertEqual(
                 list(by_id.keys()),
-                ["elections", "violent_events", "diplomacy", "domestic_politics", "defence_industry", "trade", "economy_investment", "energy_infra"],
+                ["elections", "domestic_politics", "diplomacy", "economy_investment", "violent_events", "energy_infra", "defence_industry", "trade"],
             )
             self.assertEqual(by_id["elections"], ["el1"])
             self.assertEqual(by_id["violent_events"], ["viol_big"])

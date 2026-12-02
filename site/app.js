@@ -2209,8 +2209,14 @@
     let totalThemeStories = 0;
     let electionsList = [], growingList = [], mostReportedList = [];
     if (hasThemes) {
+      const HOME_THEME_ORDER = ['elections', 'domestic_politics', 'diplomacy', 'economy_investment', 'violent_events', 'energy_infra', 'defence_industry', 'trade'];
+      const orderedThemes = [...hm.themes].sort((a, b) => {
+        const ia = HOME_THEME_ORDER.indexOf(a.id);
+        const ib = HOME_THEME_ORDER.indexOf(b.id);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      });
       const seenPreviewIds = new Set();
-      for (const sec of hm.themes) {
+      for (const sec of orderedThemes) {
         const full = (sec.ids || [])
           .map((sid) => bank[sid])
           .filter((s) => s && inReg(s) && (!q || matchStory(s, q)));
