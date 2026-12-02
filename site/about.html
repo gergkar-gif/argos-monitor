@@ -42,7 +42,7 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=6.3">
+<link rel="stylesheet" href="style.css?v=6.4">
 <style>
   .doc { max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; overflow-wrap: anywhere; }
   @media (max-width: 45.99rem) { .doc { padding: 1.25rem 1rem 3rem; gap: 1.75rem; } }
@@ -185,16 +185,20 @@
             <span>Leaning (<strong>Left</strong> to <strong>Right</strong>, or <strong>State-aligned</strong> in state-directed systems) and factuality (<strong>Very High</strong> to <strong>Mixed</strong>) are calibrated against Media Bias/Fact Check, AllSides, and Reuters Institute benchmarks.</span>
           </div>
           <div class="step">
-            <b>Story corroboration labels</b>
-            <span>Story cards flag state-dominated coverage so readers can tell official messaging from independent reporting at a glance:</span>
+            <b>Coverage triangulation &amp; blindspots</b>
+            <span>Every country brief and story card splits syndication-stripped independent outlets into four buckets &mdash; <strong>Domestic State</strong>, <strong>Domestic Independent</strong>, <strong>Exile / Diaspora</strong>, and <strong>International</strong> &mdash; and shows how many syndicated reprints were collapsed. Stories with coverage confined to one sphere are flagged as blindspots (<strong>State-only</strong>, <strong>Exile-only</strong>, <strong>External-only</strong>, or <strong>Domestic-only</strong>) and can be filtered directly on each country brief. Multi-bucket stories include a <strong>Side-by-Side Headline Framing</strong> grid inside the story investigation sheet comparing verbatim headlines across source buckets.</span>
             <div class="step-tags">
               <div class="step-tag-row">
                 <span class="stamp red">Official source</span>
                 <span>At least one statutory government or state-wire outlet covers the story</span>
               </div>
               <div class="step-tag-row">
-                <span class="stamp orange">Mostly state media</span>
-                <span>70% or more of corroborating coverage comes from state-controlled or pro-government outlets</span>
+                <span class="stamp tri-bs tri-bs-state">State-only</span>
+                <span>Covered by 2+ domestic state/official outlets with no independent, exile, or international pickup</span>
+              </div>
+              <div class="step-tag-row">
+                <span class="stamp tri-bs tri-bs-external">External-only</span>
+                <span>Reported by 2+ exile or international outlets with no domestic coverage detected</span>
               </div>
             </div>
           </div>

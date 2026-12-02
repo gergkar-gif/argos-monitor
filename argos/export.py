@@ -157,6 +157,86 @@ def _filter_strict_themes(country, raw_themes, core_rows):
     return out
 
 
+_STATE_ALIGNMENTS = {"state_controlled", "pro_government", "pro_fidesz"}
+_TRI_BUCKETS = ("domestic_state", "domestic_independent", "exile", "international")
+
+
+def _tri_bucket(r, scope):
+    if scope == "abroad_local":
+        return "exile"
+    if scope == "international":
+        return "international"
+    al = r["alignment"] or "unrated"
+    if al in _STATE_ALIGNMENTS or r["kind"] in ("official", "official_primary"):
+        return "domestic_state"
+    return "domestic_independent"
+
+
+def _triangulation(db, core_rows, r_scope):
+    """Syndication-stripped 4-bucket coverage split, blindspot detection, and verbatim framing headlines."""
+    non_syn = [r for r in core_rows if r["syndicated_of"] is None]
+    reprints = len(core_rows) - len(non_syn)
+    pool = non_syn or core_rows
+
+    bucket_sources = {b: set() for b in _TRI_BUCKETS}
+    bucket_rep = {}
+    for r in pool:
+        b = _tri_bucket(r, r_scope(r))
+        bucket_sources[b].add(r["source_id"])
+        if b not in bucket_rep:
+            bucket_rep[b] = r
+
+    counts = {b: len(bucket_sources[b]) for b in _TRI_BUCKETS}
+    ds, di, ex, intl = counts["domestic_state"], counts["domestic_independent"], counts["exile"], counts["international"]
+    dom, ext = ds + di, ex + intl
+    active_buckets = sum(1 for v in counts.values() if v > 0)
+
+    blindspot = None
+    if ds >= 2 and di == 0 and ext == 0:
+        blindspot = "state_only"
+    elif ex >= 2 and dom == 0 and intl == 0:
+        blindspot = "exile_only"
+    elif ext >= 2 and dom == 0:
+        blindspot = "external_only"
+    elif dom >= 3 and ext == 0:
+        blindspot = "domestic_only"
+
+    framing = []
+    if active_buckets >= 2:
+        rep_ids = [bucket_rep[b]["id"] for b in _TRI_BUCKETS if b in bucket_rep]
+        placeholders = ",".join("?" for _ in rep_ids)
+        tr_map = {
+            row["article_id"]: row["text_en"]
+            for row in db.execute(
+                f"SELECT article_id, text_en FROM translation WHERE article_id IN ({placeholders})",
+                rep_ids,
+            ).fetchall()
+            if row["text_en"]
+        }
+        for b in _TRI_BUCKETS:
+            r = bucket_rep.get(b)
+            if not r:
+                continue
+            item = {
+                "bucket": b,
+                "source": r["source"],
+                "title": r["title"],
+                "url": r["url"],
+                "language": r["language"],
+                "alignment": r["alignment"] or "unrated",
+            }
+            if r["id"] in tr_map:
+                item["en_title"] = tr_map[r["id"]]
+            framing.append(item)
+
+    return {
+        "counts": counts,
+        "reprints": reprints,
+        "blindspot": blindspot,
+        "framing": framing,
+    }
+
+
 def _story(db, s, now_iso=None, days=None, prev_matches=None):
     rows = db.execute(
         "SELECT a.id, a.title, a.lead, a.url, a.language, a.published_at, a.fetched_at, a.syndicated_of, COALESCE(sa.similarity, 1.0) AS similarity, "
@@ -169,7 +249,13 @@ def _story(db, s, now_iso=None, days=None, prev_matches=None):
     r_scope = lambda r: packs.resolve_scope(cid, r["source_id"], r["source"], r["scope"], r["feed_scope"] if "feed_scope" in r.keys() else None)
     core_rows = [r for r in rows if r["similarity"] >= 0.93] or rows
     independent = {r["source_id"] for r in core_rows if r["syndicated_of"] is None}
-    by_scope = {sc: sum(r_scope(r) == sc for r in core_rows) for sc in ("domestic", "abroad_local", "international")}
+    triangulation = _triangulation(db, core_rows, r_scope)
+    tc = triangulation["counts"]
+    by_scope = {
+        "domestic": tc["domestic_state"] + tc["domestic_independent"],
+        "abroad_local": tc["exile"],
+        "international": tc["international"],
+    }
 
     align_counts, bias_counts = {}, {}
     state_count, total_rated = 0, 0
@@ -297,6 +383,7 @@ def _story(db, s, now_iso=None, days=None, prev_matches=None):
         "evidence": "OFFICIAL" if any(r["kind"] in ("official", "official_primary") for r in core_rows) else "REPORTED",
         "official_primary": has_official_primary,
         "perspectives": perspectives,
+        "triangulation": triangulation,
         "delta": delta,
         "abroad_only": False,
         "related": [{"title": r["title"], "url": r["url"], "source": r["source"], "articles": r["n"]} for r in related[:2]],   # possibly the same event

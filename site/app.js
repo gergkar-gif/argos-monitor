@@ -99,6 +99,7 @@
   let deskFilter = '';
   let openSubType = 'all';
   let defenceSubFilter = 'all';
+  let blindspotFilter = 'all';
   let exportOpen = false;
   let extra = {};   // extra stories revealed per topic in the overview ("Show more")
   const isDefenceIndustry = (s) => (s.themes || []).includes('Defence industry and procurement');
@@ -576,6 +577,7 @@
     }
     fillPeriods();
     defenceSubFilter = 'all';
+    blindspotFilter = 'all';
     exportOpen = false;
     research();
     scrollTo({ top: 0, behavior: 'smooth' });
@@ -597,6 +599,95 @@
     return `${location.origin}${location.pathname}#${cid}/${per}/all?story=${encodeURIComponent(key)}`;
   }
 
+  const TRI_BUCKETS = [
+    { id: 'domestic_state', label: 'Domestic State', short: 'State', cls: 'tri-state' },
+    { id: 'domestic_independent', label: 'Domestic Indep.', short: 'Indep.', cls: 'tri-indep' },
+    { id: 'exile', label: 'Exile / Diaspora', short: 'Exile', cls: 'tri-exile' },
+    { id: 'international', label: 'International', short: 'Intl', cls: 'tri-intl' },
+  ];
+  const BLINDSPOT_META = {
+    state_only: { label: 'State-only', cls: 'tri-bs-state', desc: 'Covered only by domestic state or official outlets; no independent, exile, or international pickup.' },
+    exile_only: { label: 'Exile-only', cls: 'tri-bs-exile', desc: 'Reported only by diaspora or exile outlets; no domestic or international pickup.' },
+    external_only: { label: 'External-only', cls: 'tri-bs-external', desc: 'Reported only by exile or international outlets; no domestic coverage detected.' },
+    domestic_only: { label: 'Domestic-only', cls: 'tri-bs-domestic', desc: 'Covered domestically by multiple outlets with no exile or international pickup.' },
+  };
+  const STATE_ALIGNMENTS = new Set(['state_controlled', 'pro_government', 'pro_fidesz']);
+
+  function storyTriangulation(s) {
+    if (s && s.triangulation && s.triangulation.counts) return s.triangulation;
+    // Fallback for cached JSONs written before triangulation export existed.
+    const counts = { domestic_state: 0, domestic_independent: 0, exile: 0, international: 0 };
+    const seen = { domestic_state: new Set(), domestic_independent: new Set(), exile: new Set(), international: new Set() };
+    const reps = {};
+    let reprints = 0;
+    const srcs = (s && s.sources) || [];
+    for (const r of srcs) {
+      if ((r.sim ?? 100) < 93) continue;
+      if (r.copy) { reprints++; continue; }
+      const b = r.scope === 'abroad_local' ? 'exile'
+        : r.scope === 'international' ? 'international'
+        : (STATE_ALIGNMENTS.has(r.alignment) || r.kind === 'official' || r.kind === 'official_primary') ? 'domestic_state'
+        : 'domestic_independent';
+      seen[b].add(r.source);
+      if (!reps[b]) reps[b] = r;
+    }
+    for (const { id } of TRI_BUCKETS) counts[id] = seen[id].size;
+    const total = counts.domestic_state + counts.domestic_independent + counts.exile + counts.international;
+    if (total === 0 && s && s.by_scope) {
+      const dom = s.by_scope.domestic || 0;
+      const stShare = (s.perspectives && s.perspectives.state_share) || 0;
+      counts.domestic_state = Math.round(dom * stShare);
+      counts.domestic_independent = Math.max(0, dom - counts.domestic_state);
+      counts.exile = s.by_scope.abroad_local || 0;
+      counts.international = s.by_scope.international || 0;
+    }
+    const ds = counts.domestic_state, di = counts.domestic_independent, ex = counts.exile, intl = counts.international;
+    const dom = ds + di, ext = ex + intl;
+    let blindspot = null;
+    if (ds >= 2 && di === 0 && ext === 0) blindspot = 'state_only';
+    else if (ex >= 2 && dom === 0 && intl === 0) blindspot = 'exile_only';
+    else if (ext >= 2 && dom === 0) blindspot = 'external_only';
+    else if (dom >= 3 && ext === 0) blindspot = 'domestic_only';
+    const active = TRI_BUCKETS.filter(({ id }) => counts[id] > 0);
+    const framing = active.length >= 2
+      ? active.map(({ id }) => reps[id] && ({
+          bucket: id, source: reps[id].source, title: reps[id].title, url: reps[id].url,
+          language: reps[id].language, alignment: reps[id].alignment || 'unrated',
+          ...(reps[id].en_title ? { en_title: reps[id].en_title } : {}),
+        })).filter(Boolean)
+      : [];
+    return { counts, reprints, blindspot, framing };
+  }
+
+  function isTriangulatedStory(s) {
+    const c = storyTriangulation(s).counts;
+    return TRI_BUCKETS.filter(({ id }) => (c[id] || 0) > 0).length >= 2;
+  }
+
+  function blindspotBadge(tri) {
+    if (!tri || !tri.blindspot || !BLINDSPOT_META[tri.blindspot]) return null;
+    const m = BLINDSPOT_META[tri.blindspot];
+    return h('span', { class: `stamp tri-bs ${m.cls}`, title: m.desc, text: m.label });
+  }
+
+  function triBarEl(tri, { compact = false } = {}) {
+    if (!tri || !tri.counts) return null;
+    const parts = TRI_BUCKETS.map((b) => ({ ...b, n: tri.counts[b.id] || 0 })).filter((b) => b.n > 0);
+    const total = parts.reduce((acc, b) => acc + b.n, 0);
+    if (!total) return null;
+    if (compact && total < 2 && !tri.reprints && !tri.blindspot) return null;
+
+    const bar = h('span', { class: 'tri-bar', role: 'img', 'aria-label': parts.map((p) => `${p.label}: ${p.n}`).join(', ') },
+      parts.map((p) => h('i', { class: p.cls, style: `flex:${p.n} 1 0%`, title: `${p.label}: ${plural(p.n, 'independent outlet', 'independent outlets')}` })));
+    const labels = parts.map((p) => h('span', { class: `tri-kv ${p.cls}`, text: `${compact ? p.short : p.label} ${p.n}` }));
+    return h('div', { class: compact ? 'tri-strip compact' : 'tri-strip' },
+      bar,
+      h('span', { class: 'tri-counts' }, ...labels),
+      tri.reprints > 0 && h('span', { class: 'tri-reprints', title: 'Syndicated wire reprints collapsed and counted once', text: `· ${plural(tri.reprints, 'reprint', 'reprints')} stripped` }),
+      compact && blindspotBadge(tri),
+      compact && (tri.framing && tri.framing.length >= 2) && h('span', { class: 'tri-framing-hint', text: `· ${tri.framing.length} framings` }));
+  }
+
   function buildStoryCitation(s) {
     const title = (s.headline && (s.headline.en_title || T.byText.get(s.headline.title) || s.headline.title)) || '';
     const orig = (s.headline && s.headline.title && s.headline.title.trim() !== title.trim()) ? s.headline.title : '';
@@ -604,10 +695,13 @@
     const topSrc = (s.sources && s.sources[0]) || {};
     const alignTag = topSrc.alignment && topSrc.alignment !== 'unrated' ? `, ${topSrc.alignment.replace(/_/g, ' ')}` : '';
     const primaryTag = s.official_primary ? ' [OFFICIAL PRIMARY]' : (s.evidence === 'OFFICIAL' ? ' [OFFICIAL SOURCE]' : '');
+    const tri = storyTriangulation(s);
+    const triParts = TRI_BUCKETS.filter((b) => (tri.counts[b.id] || 0) > 0).map((b) => `${b.label} ${tri.counts[b.id]}`);
+    const bsMeta = tri.blindspot && BLINDSPOT_META[tri.blindspot];
     const lines = [
       `${s.headline ? s.headline.source : ''}${alignTag}${dateStr ? ` (${dateStr})` : ''}${primaryTag} — "${title}"`,
       orig ? `Original headline: ${orig}` : '',
-      `Corroboration: ${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')}`,
+      `Corroboration: ${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')}${tri.reprints > 0 ? ` (${plural(tri.reprints, 'reprint', 'reprints')} stripped)` : ''}${triParts.length ? ` [${triParts.join(' · ')}]` : ''}${bsMeta ? ` · Blindspot: ${bsMeta.label}` : ''}`,
       s.headline && s.headline.url ? `Source: ${safeUrl(s.headline.url)}` : '',
       `Argos link: ${storyPermalink(s)}`,
     ];
@@ -695,6 +789,25 @@
     };
     paintSources();
 
+    const tri = storyTriangulation(s);
+    const bsMeta = tri.blindspot && BLINDSPOT_META[tri.blindspot];
+    const framingCards = (tri.framing && tri.framing.length >= 2) ? h('div', { class: 'sheet-block' },
+      h('div', { class: 'sheet-label', text: `Side-by-Side Headline Framing (${tri.framing.length} perspectives)` }),
+      h('div', { class: 'framing-grid' }, tri.framing.map((f) => {
+        const bMeta = TRI_BUCKETS.find((x) => x.id === f.bucket) || { label: f.bucket, cls: 'tri-indep' };
+        const alignLabel = { official_primary: 'Official Primary', state_controlled: 'State', pro_government: 'Pro-Gov', pro_fidesz: 'Pro-Fidesz', public_broadcaster: 'Public', independent: 'Independent', opposition: 'Opposition' }[f.alignment] || '';
+        const fDisp = f.en_title || T.byText.get(f.title) || f.title;
+        const fLink = h('a', { class: 'framing-hl', href: safeUrl(f.url), target: '_blank', rel: 'noopener noreferrer', dir: 'auto', lang: f.en_title ? 'en' : (f.language || 'en'), text: fDisp });
+        const fOrig = h('p', { class: 'orig', hidden: !(f.en_title && f.title && f.title.trim() !== f.en_title.trim()), dir: 'auto', text: f.en_title ? f.title : '' });
+        if (!f.en_title && f.language && f.language !== 'en' && !T.byText.has(f.title)) track(fLink, f.title, f.language, fOrig);
+        return h('div', { class: `framing-card ${bMeta.cls}` },
+          h('div', { class: 'framing-head' },
+            h('span', { class: `framing-bucket ${bMeta.cls}`, text: bMeta.label }),
+            h('span', { class: 'framing-src', text: alignLabel ? `${f.source} · ${alignLabel}` : f.source })),
+          fLink,
+          fOrig);
+      }))) : null;
+
     const maxDay = s.per_day && s.per_day.length ? Math.max(...s.per_day.map((d) => d[1])) : 1;
     const titleLink = h('a', { href: safeUrl(s.headline.url), target: '_blank', rel: 'noopener noreferrer', dir: 'auto', lang: hasEn ? 'en' : s.headline.language, text: displayTitle });
     const titleOrigEl = origTitle ? h('p', { class: 'sheet-orig', dir: 'auto', lang: s.headline.language || '', text: `Original: ${origTitle}` }) : null;
@@ -739,13 +852,18 @@
               h('footer', null, h('a', { href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer', text: `${x.source} ↗` })));
           })),
         h('div', { class: 'sheet-block sheet-scope-box' },
-          h('div', { class: 'sheet-label', style: 'margin-bottom:0', text: 'Where Coverage Comes From' }),
-          h('div', { text: scopeLine }),
+          h('div', { class: 'sheet-label', style: 'margin-bottom:0', text: 'Coverage Triangulation' }),
+          h('div', { text: `${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')}${tri.reprints > 0 ? ` (${plural(tri.reprints, 'syndicated reprint', 'syndicated reprints')} stripped)` : ''}` }),
+          triBarEl(tri),
+          bsMeta && h('div', { class: `sheet-blindspot ${bsMeta.cls}` },
+            h('strong', { text: `Blindspot · ${bsMeta.label}: ` }),
+            bsMeta.desc),
           perspNote && h('div', { class: 'sheet-scope-sub', text: perspNote }),
           s.first && s.articles > 2 && s.per_day && s.per_day.length && h('div', { class: 'timeline', style: 'margin-top:0.25rem' },
             h('span', { class: 'bars', 'aria-hidden': 'true' }, s.per_day.map(([day, n]) =>
               h('i', { style: `height:${Math.max(15, Math.round(100 * n / maxDay))}%`, title: `${fmtDay.format(new Date(day))}: ${plural(n, 'article', 'articles')}` }))),
             h('span', { text: `First seen in ${s.first.source}, ${fmtTime.format(new Date(s.first.at))}.` }))),
+        framingCards,
         sourcesContainer)
     );
 
@@ -778,9 +896,10 @@
       return h('blockquote', { class: 'strip' }, p, o);
     })() : null;
 
+    const leadTri = storyTriangulation(lead);
     const leadBylineParts = [
       lead.country_name && isRegionId(country.value) && h('button', { type: 'button', class: 'hl-country', text: lead.country_name, onclick: (e) => { e.stopPropagation(); openCountry(lead.country); } }),
-      h('span', { text: `${lead.headline.source} · ${plural(lead.independent_sources || 1, 'outlet', 'outlets')} · ${fmtDay.format(new Date(lead.last_seen))}` }),
+      h('span', { text: `${lead.headline.source} · ${plural(lead.independent_sources || 1, 'independent outlet', 'independent outlets')} · ${fmtDay.format(new Date(lead.last_seen))}` }),
       lead.evidence === 'OFFICIAL' && h('span', { class: 'hl-flag-official', text: '· Official source' }),
       (lead.themes || []).some((t) => /election/i.test(t)) && h('span', { class: 'hl-flag-election', text: '· Election' }),
     ].filter(Boolean);
@@ -794,7 +913,8 @@
       leadTitleEl,
       leadOrig,
       leadQuote,
-      h('div', { class: 'slipline' }, ...leadBylineParts));
+      h('div', { class: 'slipline' }, ...leadBylineParts),
+      triBarEl(leadTri, { compact: true }));
 
     const listEl = rest.length > 0 && h('ul', { class: 'headline-list' }, rest.map((s) => {
       const hasEn = Boolean(s.headline && s.headline.en_title);
@@ -802,6 +922,9 @@
       const tEl = h('div', { class: 'hl-title', dir: 'auto', lang: hasEn ? 'en' : s.headline.language, text: disp });
       const oEl = h('div', { class: 'orig', hidden: !hasEn, dir: 'auto', text: hasEn ? s.headline.title : '' });
       if (!hasEn) track(tEl, s.headline.title, s.headline.language, oEl);
+      const sTri = storyTriangulation(s);
+      const activeParts = TRI_BUCKETS.filter((b) => (sTri.counts[b.id] || 0) > 0);
+      const splitNote = activeParts.length >= 2 ? activeParts.map((b) => `${b.short} ${sTri.counts[b.id]}`).join(' · ') : '';
       return h('li', {
         class: 'headline-item',
         tabindex: '0',
@@ -812,7 +935,10 @@
         oEl,
         h('div', { class: 'hl-byline' },
           s.country_name && isRegionId(country.value) && h('button', { type: 'button', class: 'hl-country', text: s.country_name, onclick: (e) => { e.stopPropagation(); openCountry(s.country); } }),
-          h('span', { text: `${s.headline.source} · ${plural(s.independent_sources || 1, 'outlet', 'outlets')} · ${fmtDay.format(new Date(s.last_seen))}` }),
+          h('span', { text: `${s.headline.source} · ${plural(s.independent_sources || 1, 'indep. outlet', 'indep. outlets')} · ${fmtDay.format(new Date(s.last_seen))}` }),
+          sTri.reprints > 0 && h('span', { class: 'tri-reprints', title: 'Syndicated wire reprints collapsed and counted once', text: `(${plural(sTri.reprints, 'reprint', 'reprints')} stripped)` }),
+          splitNote && h('span', { class: 'tri-inline-split', text: `· ${splitNote}` }),
+          blindspotBadge(sTri),
           s.evidence === 'OFFICIAL' && h('span', { class: 'hl-flag-official', text: '· Official source' })));
     }));
 
@@ -905,6 +1031,7 @@
           onclick: () => openStorySheet(s)
         }),
       ),
+      triBarEl(storyTriangulation(s), { compact: true }),
     ].filter(Boolean));
 
     return clip;
@@ -2415,21 +2542,19 @@
       sec.shown.forEach((s, idx) => {
         const enTitle = s.headline.en_title || T.byText.get(s.headline.title) || s.headline.title;
         const countryPrefix = isReg && s.country_name ? `[${s.country_name}] ` : '';
+        const tri = storyTriangulation(s);
+        const bsMeta = tri.blindspot && BLINDSPOT_META[tri.blindspot];
         const flags = [
           s.evidence === 'OFFICIAL' ? '[OFFICIAL SOURCE]' : '',
+          bsMeta ? `[BLINDSPOT: ${bsMeta.label.toUpperCase()}]` : '',
           s.delta && s.delta.state === 'surging' ? `[SURGING ${s.delta.net > 0 ? '+' : ''}${s.delta.net}]` : '',
           s.delta && s.delta.state === 'new' ? '[NEW TODAY]' : '',
           s.delta && s.delta.scope_shift === 'international_pickup' ? '[INTL PICKUP]' : '',
-          `(${plural(s.independent_sources, 'independent outlet', 'independent outlets')}, ${plural(s.articles, 'article', 'articles')})`,
+          `(${plural(s.independent_sources, 'independent outlet', 'independent outlets')}${tri.reprints > 0 ? `, ${plural(tri.reprints, 'reprint', 'reprints')} stripped` : ''}, ${plural(s.articles, 'article', 'articles')})`,
         ].filter(Boolean).join(' ');
         lines.push(`### ${idx + 1}. ${countryPrefix}${enTitle} ${flags}`);
         lines.push(`Source: ${s.headline.source} · ${safeUrl(s.headline.url)}`);
-        const bySc = s.by_scope || {};
-        const scParts = [
-          bySc.domestic ? `${bySc.domestic} domestic` : '',
-          bySc.abroad_local ? `${bySc.abroad_local} diaspora/abroad` : '',
-          bySc.international ? `${bySc.international} international` : '',
-        ].filter(Boolean);
+        const triParts = TRI_BUCKETS.filter((b) => (tri.counts[b.id] || 0) > 0).map((b) => `${b.label} ${tri.counts[b.id]}`);
         let perspLabel = '';
         if (s.perspectives) {
           const sh = s.perspectives.state_share;
@@ -2440,8 +2565,8 @@
           else if (nAlign > 1 || nBias > 1) perspLabel = 'Multiple viewpoints';
           else if (s.independent_sources >= 2) perspLabel = 'Independent press';
         }
-        if (scParts.length || perspLabel) {
-          lines.push(`Scope: ${scParts.join(' · ') || '—'}${perspLabel ? ` | Perspective: ${perspLabel}` : ''}`);
+        if (triParts.length || perspLabel) {
+          lines.push(`Triangulation: ${triParts.join(' · ') || '—'}${perspLabel ? ` | Perspective: ${perspLabel}` : ''}`);
         }
         if (s.headline.language !== 'en' && enTitle.trim() !== s.headline.title.trim()) {
           lines.push(`Original (${s.headline.source}): "${s.headline.title}"`);
@@ -2483,6 +2608,63 @@
     return out;
   }
 
+  function matchBlindspotFilter(s, f) {
+    if (!f || f === 'all') return true;
+    if (f === 'triangulated') return isTriangulatedStory(s);
+    return storyTriangulation(s).blindspot === f;
+  }
+
+  function deskTriangulationPanel(baseStories) {
+    if (!baseStories || !baseStories.length) return null;
+    const totals = { domestic_state: 0, domestic_independent: 0, exile: 0, international: 0 };
+    const bsCounts = { triangulated: 0, state_only: 0, exile_only: 0, external_only: 0, domestic_only: 0 };
+    let totalReprints = 0;
+    for (const s of baseStories) {
+      const tri = storyTriangulation(s);
+      let active = 0;
+      for (const b of TRI_BUCKETS) {
+        const n = tri.counts[b.id] || 0;
+        if (n > 0) {
+          totals[b.id] += n;
+          active++;
+        }
+      }
+      if (active >= 2) bsCounts.triangulated++;
+      if (tri.blindspot && bsCounts[tri.blindspot] != null) bsCounts[tri.blindspot]++;
+      totalReprints += tri.reprints || 0;
+    }
+    const barParts = TRI_BUCKETS.map((b) => ({ ...b, n: totals[b.id] })).filter((b) => b.n > 0);
+    const totalOutlets = barParts.reduce((a, b) => a + b.n, 0);
+    if (!totalOutlets) return null;
+
+    const filterDefs = [
+      ['all', 'All stories', baseStories.length, ''],
+      bsCounts.triangulated > 0 && ['triangulated', 'Triangulated (2+ buckets)', bsCounts.triangulated, ''],
+      bsCounts.state_only > 0 && ['state_only', 'State-only', bsCounts.state_only, 'tri-bs-state'],
+      bsCounts.exile_only > 0 && ['exile_only', 'Exile-only', bsCounts.exile_only, 'tri-bs-exile'],
+      bsCounts.external_only > 0 && ['external_only', 'External-only', bsCounts.external_only, 'tri-bs-external'],
+      bsCounts.domestic_only > 0 && ['domestic_only', 'Domestic-only', bsCounts.domestic_only, 'tri-bs-domestic'],
+    ].filter(Boolean);
+
+    return h('section', { class: 'tri-panel no-print', 'aria-label': 'Coverage triangulation and blindspots' },
+      h('div', { class: 'tri-panel-head' },
+        h('div', { class: 'tri-panel-title' },
+          h('strong', { text: 'Coverage Triangulation & Blindspots' }),
+          h('span', { class: 'meta', text: `${plural(totalOutlets, 'independent outlet-story', 'independent outlet-stories')}${totalReprints > 0 ? ` · ${plural(totalReprints, 'syndicated reprint', 'syndicated reprints')} stripped` : ''}` })),
+        h('div', { class: 'tri-panel-legend' },
+          barParts.map((p) => h('span', { class: `tri-kv ${p.cls}`, text: `${p.label} ${Math.round(p.n / totalOutlets * 100)}%` })))),
+      h('div', { class: 'tri-bar tri-bar-lg', role: 'img', 'aria-label': barParts.map((p) => `${p.label}: ${Math.round(p.n / totalOutlets * 100)}%`).join(', ') },
+        barParts.map((p) => h('i', { class: p.cls, style: `flex:${p.n} 1 0%`, title: `${p.label}: ${p.n} (${Math.round(p.n / totalOutlets * 100)}%)` }))),
+      filterDefs.length > 1 && h('div', { class: 'tri-filters', role: 'group', 'aria-label': 'Filter by coverage blindspot' },
+        filterDefs.map(([fid, label, cnt, cls]) => h('button', {
+          type: 'button',
+          class: `tri-filter-btn${cls ? ` ${cls}` : ''}${blindspotFilter === fid ? ' active' : ''}`,
+          'aria-pressed': String(blindspotFilter === fid),
+          title: BLINDSPOT_META[fid] ? BLINDSPOT_META[fid].desc : (fid === 'triangulated' ? 'Stories corroborated across two or more source buckets' : 'Show all stories'),
+          onclick: () => { blindspotFilter = fid; render(false); },
+        }, `${label} `, h('span', { class: 'n', text: String(cnt) })))));
+  }
+
   function render(animate = true) {
     const d = current;
     results.classList.toggle('still', !animate);
@@ -2497,7 +2679,12 @@
     const periodLabel = (period.options[period.selectedIndex] ? period.options[period.selectedIndex].text : (detectedPeriod === '24h' ? 'Last 24 hours' : 'Last 7 days')).toLowerCase();
     const cutoff = periodCutoff(detectedPeriod);
     const windowStories = cutoff ? (d.stories || []).filter((s) => storyRecency(s) >= cutoff) : (d.stories || []);
-    const stories = q ? windowStories.filter((s) => matchStory(s, q)) : windowStories;
+    const baseStories = q ? windowStories.filter((s) => matchStory(s, q)) : windowStories;
+    if (blindspotFilter !== 'all' && !baseStories.some((s) => matchBlindspotFilter(s, blindspotFilter))) {
+      blindspotFilter = 'all';
+    }
+    const stories = blindspotFilter === 'all' ? baseStories : baseStories.filter((s) => matchBlindspotFilter(s, blindspotFilter));
+    const triPanel = deskTriangulationPanel(baseStories);
     const validTopics = new Set(TOPICS.map((t) => t.id));
     const storyTopic = (s) => (s && validTopics.has(s.category) ? s.category : 'other');
     // Always derive counts from the actual rendered stories array so headers never contradict the canvas.
@@ -2607,6 +2794,7 @@
 
     const filterParts = [
       openTopic !== 'all' ? topicName(openTopic) : null,
+      blindspotFilter !== 'all' ? `Coverage: ${blindspotFilter === 'triangulated' ? 'Triangulated' : ((BLINDSPOT_META[blindspotFilter] || {}).label || blindspotFilter)}` : null,
       q ? `Search: "${q}"` : null,
     ].filter(Boolean);
     const exportedCount = activeSections.reduce((n, sec) => n + sec.shown.length, 0);
@@ -2742,6 +2930,7 @@
                 h('span', { class: 'meta', text: `${s.headline ? s.headline.source : ''} · ${plural(s.independent_sources || 1, 'outlet', 'outlets')}` }))))
             : h('p', { class: 'fine', text: 'No archived stories match these filters.' }))),
       quietAlertStrip,
+      triPanel,
       watchbar(q),
       tabs,
       mainBody,
