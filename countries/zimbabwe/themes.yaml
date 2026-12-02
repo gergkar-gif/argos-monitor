@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - election
+  - zec
+  - term extension
+  - 2030 agenda
+- id: party_gov
+  keywords:
+  - mnangagwa
+  - zanu-pf
+  - chiwenga
+  - opposition
+  - parliament
+  - sanctions
+- id: diplomacy
+  keywords:
+  - sadc
+  - us sanctions
+  - china
+  - south africa
+  - commonwealth
+- id: security
+  keywords:
+  - crackdown
+  - arrests
+  - protests
+  - border
+- id: econ_policy
+  keywords:
+  - zig
+  - reserve bank
+  - rbz
+  - inflation
+  - lithium
+  - gold
+  - drought
+  - power cuts

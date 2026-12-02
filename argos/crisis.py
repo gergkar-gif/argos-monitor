@@ -32,20 +32,31 @@ UN_PEACE = "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/
 HRW = "https://www.hrw.org/rss/news"
 LWJ = "https://www.longwarjournal.org/feed"
 MSF = "https://www.msf.org/rss/all"
+OFAC_SANCTIONS = "https://ofac.treasury.gov/recent-actions/rss.xml"
+EU_SANCTIONS = "https://www.consilium.europa.eu/en/rss/pressreleases.ashx"
+UK_SANCTIONS = "https://www.gov.uk/government/collections/uk-sanctions-regimes-under-the-sanctions-act.atom"
 GDELT_BASE = "http://data.gdeltproject.org/gdeltv2/{}.export.CSV.zip"
 ACLED_API = "https://api.acleddata.com/acled/read"
 RECENT_DAYS = 7
 
+SANCTIONS_RE = re.compile(
+    r"\b(sanction|sanctions|restrictive measure|restrictive measures|asset freeze|travel ban|ofac|sdn|designation|designated|embargo)\b",
+    re.I,
+)
+US_LEVEL_RE = re.compile(r"\bLevel\s*([1-4])\b", re.I)
+
 REGIONAL_COUNTRIES = {
-    "east_africa": ["sudan", "south sudan", "somalia", "eritrea", "uganda", "rwanda", "tanzania", "burundi", "djibouti", "darfur", "khartoum", "mogadishu"],
-    "west_africa": ["mali", "burkina faso", "niger", "senegal", "ghana", "ivory coast", "côte d'ivoire", "cote d'ivoire", "guinea", "sierra leone", "liberia", "benin", "togo", "sahel", "bamako", "ouagadougou", "niamey"],
-    "caribbean": ["haiti", "jamaica", "trinidad", "tobago", "bahamas", "cuba", "dominican republic", "barbados", "guyana", "suriname", "port-au-prince"],
-    "central_america": ["guatemala", "el salvador", "honduras", "nicaragua", "costa rica", "panama", "belize"],
+    "east_africa": ["south sudan", "somalia", "eritrea", "uganda", "rwanda", "tanzania", "burundi", "djibouti", "mogadishu"],
+    "west_africa": ["senegal", "ghana", "ivory coast", "côte d'ivoire", "cote d'ivoire", "guinea", "sierra leone", "liberia", "benin", "togo"],
+    "sahel": ["mali", "burkina faso", "niger", "sahel", "bamako", "ouagadougou", "niamey"],
+    "sudan": ["sudan", "darfur", "khartoum", "port sudan", "omdurman", "rsf", "rapid support forces"],
+    "caribbean": ["jamaica", "trinidad", "tobago", "bahamas", "dominican republic", "barbados", "guyana", "suriname"],
+    "central_america": ["guatemala", "el salvador", "honduras", "nicaragua", "costa rica", "belize"],
     "pacific_islands": ["fiji", "papua new guinea", "solomon islands", "vanuatu", "samoa", "tonga"],
-    "israel": ["gaza", "west bank", "hebron", "rafah", "jenin", "nablus", "palestinian", "palestine"],
+    "palestine": ["gaza", "west bank", "hebron", "rafah", "jenin", "nablus", "palestinian", "palestine", "ramallah"],
     "iraq": ["iraqi", "baghdad", "basra", "erbil", "mosul", "kirkuk", "kataib hezbollah"],
     "lebanon": ["hezbollah", "beirut", "litani", "tyre", "sidon", "bekaa"],
-    "saudi_arabia": ["yemen", "houthi", "houthis", "sanaa", "hodeidah", "hudaydah", "taiz", "aden", "marib"],
+    "yemen": ["yemen", "houthi", "houthis", "sanaa", "hodeidah", "hudaydah", "taiz", "aden", "marib"],
 }
 
 UK_SLUGS = {
@@ -53,11 +64,17 @@ UK_SLUGS = {
     "united_states": "usa",
     "united_kingdom": None,
     "czechia": "czech-republic",
-    "east_africa": "sudan",
-    "west_africa": "mali",
-    "caribbean": "haiti",
+    "east_africa": "somalia",
+    "west_africa": "senegal",
+    "sahel": "mali",
+    "caribbean": "jamaica",
     "central_america": "guatemala",
     "pacific_islands": "papua-new-guinea",
+    "palestine": "the-occupied-palestinian-territories",
+    "european_union": None,
+    "united_nations": None,
+    "nato": None,
+    "asean": None,
 }
 
 ARMED_CONFLICT_RE = re.compile(
@@ -559,8 +576,65 @@ def _prev_gdelt_items(recent_iso):
     return kept
 
 
+def _parse_us_level(title):
+    m = US_LEVEL_RE.search(title or "")
+    return int(m.group(1)) if m else None
+
+
+def _track_advisory_diff(db, cid, provider, level_val, title, updated_at, now_iso):
+    """Compare current travel advisory against stored advisory_state and return a diff dict when changed."""
+    if db is None:
+        return None
+    try:
+        prev = db.execute(
+            "SELECT level, title, updated_at FROM advisory_state WHERE country=? AND provider=?",
+            (cid, provider),
+        ).fetchone()
+    except Exception:
+        return None
+
+    lvl_str = str(level_val or "")
+    title_str = str(title or "")
+    upd_str = str(updated_at or "")
+    diff = None
+
+    if prev is not None:
+        prev_lvl = prev["level"] or ""
+        prev_title = prev["title"] or ""
+        prev_upd = prev["updated_at"] or ""
+        if provider == "us_state" and prev_lvl and lvl_str and prev_lvl != lvl_str:
+            try:
+                change = "UPGRADE" if int(lvl_str) > int(prev_lvl) else "DOWNGRADE"
+            except ValueError:
+                change = "UPDATED"
+            diff = {
+                "change": change,
+                "prev_level": f"Level {prev_lvl}",
+                "new_level": f"Level {lvl_str}",
+                "detected_at": now_iso,
+            }
+        elif (upd_str and prev_upd and upd_str > prev_upd) or (title_str and prev_title and title_str != prev_title):
+            diff = {
+                "change": "UPDATED",
+                "prev_level": f"Level {prev_lvl}" if (provider == "us_state" and prev_lvl) else prev_lvl,
+                "new_level": f"Level {lvl_str}" if (provider == "us_state" and lvl_str) else lvl_str,
+                "detected_at": now_iso,
+            }
+
+    try:
+        db.execute(
+            "INSERT INTO advisory_state (country, provider, level, title, updated_at) VALUES (?,?,?,?,?) "
+            "ON CONFLICT(country, provider) DO UPDATE SET level=excluded.level, title=excluded.title, updated_at=excluded.updated_at",
+            (cid, provider, lvl_str, title_str, upd_str),
+        )
+    except Exception:
+        pass
+    return diff
+
+
 def run(db=None):
     now = datetime.now(timezone.utc)
+    now_iso = now.isoformat(timespec="seconds")
     recent = now - timedelta(days=RECENT_DAYS)
     recent_iso = recent.isoformat(timespec="seconds")
     cutoff_14d = now - timedelta(days=14)
@@ -574,6 +648,9 @@ def run(db=None):
         "hrw": HRW,
         "lwj": LWJ,
         "msf": MSF,
+        "ofac": OFAC_SANCTIONS,
+        "eu_sanc": EU_SANCTIONS,
+        "uk_sanc": UK_SANCTIONS,
     }
     uk_slugs_by_cid = {}
     for cid in packs.pack_ids():
@@ -592,6 +669,7 @@ def run(db=None):
 
     gdacs, usgs, us = f_res["gdacs"], f_res["usgs"], f_res["us"]
     cg, un, hrw, lwj, msf = f_res["cg"], f_res["un"], f_res["hrw"], f_res["lwj"], f_res["msf"]
+    ofac, eu_sanc, uk_sanc = f_res.get("ofac", []), f_res.get("eu_sanc", []), f_res.get("uk_sanc", [])
     fresh_gdelt = _gdelt_events(now, db, use_cache=True)
     prev_gdelt = _prev_gdelt_items(recent_iso)
     seen_gdelt_urls = {ev["url"] for ev in fresh_gdelt}
@@ -663,22 +741,53 @@ def run(db=None):
             if has_country(ev["_loc"]):
                 items.append({k: v for k, v in ev.items() if not k.startswith("_")})
 
+        # Authoritative global sanctions notices (US OFAC, EU Council, UK FCDO/OFSI; last 14 days).
+        for sanc_kind, feed_entries, require_kw in (
+            ("US OFAC Sanctions", ofac, False),
+            ("EU Council Sanctions", eu_sanc, True),
+            ("UK OFSI Sanctions", uk_sanc, False),
+        ):
+            for e in feed_entries:
+                title_s = e.get("title") or ""
+                if require_kw and not SANCTIONS_RE.search(title_s):
+                    continue
+                if has_country(title_s) or has_country(e.get("summary")):
+                    it = _item(sanc_kind, e, "Alert")
+                    it["category"] = "sanctions"
+                    if it["date"] and datetime.fromisoformat(it["date"]) >= cutoff_14d:
+                        items.append(it)
+
         # US travel advisories: keep Level 3/4 updated in last 14d, or Level 2 updated in last 7d with conflict/terror risk.
         for e in us:
-            if has_country(e.title.split(" - ")[0]) and "Level 1" not in e.title:
+            if has_country(e.title.split(" - ")[0]):
+                us_lvl_num = _parse_us_level(e.title)
+                it_raw = _item("US travel advisory", e, "Caution")
+                diff = _track_advisory_diff(db, cid, "us_state", us_lvl_num, it_raw["title"], it_raw["date"], now_iso)
+                if "Level 1" in e.title and not (diff and diff["change"] in ("UPGRADE", "DOWNGRADE")):
+                    continue
                 lvl = "Warning" if "Level 4" in e.title else ("Alert" if "Level 3" in e.title else "Caution")
                 it = _item("US travel advisory", e, lvl)
+                if diff:
+                    it["diff"] = diff
                 if not it["date"]:
                     continue
                 dt = datetime.fromisoformat(it["date"])
-                if lvl in ("Warning", "Alert") and dt >= cutoff_14d:
+                if diff or (lvl in ("Warning", "Alert") and dt >= cutoff_14d):
                     items.append(it)
                 elif lvl == "Caution" and dt >= recent and re.search(r"\b(terror|unrest|conflict|kidnap|armed|violence)\b", (it["summary"] or "").lower()):
                     items.append(it)
 
         # UK travel advice updates within the last 7 days with security/crisis relevance.
-        for e in (uk_res.get(cid) or [])[:3]:
+        uk_entries = uk_res.get(cid) or []
+        if uk_entries:
+            top_uk = _item("UK travel advice", uk_entries[0], "Caution")
+            uk_diff = _track_advisory_diff(db, cid, "uk_fcdo", "FCDO", top_uk["title"], top_uk["date"], now_iso)
+        else:
+            uk_diff = None
+        for idx, e in enumerate(uk_entries[:3]):
             it = _item("UK travel advice", e, "Caution")
+            if idx == 0 and uk_diff:
+                it["diff"] = uk_diff
             if (
                 it["date"]
                 and datetime.fromisoformat(it["date"]) >= recent
@@ -687,9 +796,18 @@ def run(db=None):
             ):
                 items.append(it)
 
-        items = [i for i in items if i.get("date") and datetime.fromisoformat(i["date"]) >= (cutoff_14d if i["kind"] == "US travel advisory" else recent)]
-        out[cid] = _dedup_and_cap(items, max_items=5)
+        items = [
+            i for i in items
+            if i.get("date")
+            and datetime.fromisoformat(i["date"]) >= (cutoff_14d if (i["kind"] == "US travel advisory" or i.get("category") == "sanctions") else recent)
+        ]
+        out[cid] = _dedup_and_cap(items, max_items=6)
         print(f"crisis: {cid}: {len(out[cid])} items")
+    if db is not None:
+        try:
+            db.commit()
+        except Exception:
+            pass
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    _write("crisis", {"generated_at": now.isoformat(timespec="seconds"), "countries": out}, "ARGOS_CRISIS")
+    _write("crisis", {"generated_at": now_iso, "countries": out}, "ARGOS_CRISIS")
 

@@ -12,21 +12,12 @@ mention:
 - ghana
 - ivory coast
 - côte d'ivoire
-- mali
-- burkina faso
-- niger
 - dakar
 - accra
 - abidjan
-- bamako
-- ouagadougou
-- niamey
 - bassirou diomaye faye
 - ousmane sonko
 - alassane ouattara
-- assimi goïta
-- ibrahim traoré
-- abdourahamane tchiani
 url_sections:
   skip:
   - sport

@@ -1,0 +1,50 @@
+sources:
+- id: oman_observer_om
+  name: Oman Daily Observer
+  homepage: https://www.omanobserver.om
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Ministry of Information (Oman)
+  state_affiliated: true
+  notes: Oman's flagship English-language state broadsheet.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:omanobserver.om+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: times_of_oman_om
+  name: Times of Oman
+  homepage: https://timesofoman.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Muscat Media Group
+  state_affiliated: false
+  notes: Major Muscat English daily covering economy, diplomacy, and domestic affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:timesofoman.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: muscat_daily_om
+  name: Muscat Daily
+  homepage: https://www.muscatdaily.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Apex Media
+  state_affiliated: false
+  notes: Omani daily news on business, infrastructure, and Gulf affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:muscatdaily.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: gn_oman_en
+  name: Google News (Oman EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Oman.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Oman+OR+Muscat+OR+%22Sultan+Haitham%22+OR+Duqm+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

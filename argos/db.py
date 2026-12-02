@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS translation (article_id INTEGER PRIMARY KEY REFERENCE
 CREATE TABLE IF NOT EXISTS excerpt (
   id INTEGER PRIMARY KEY, story_id INTEGER REFERENCES story(id), article_id INTEGER REFERENCES article(id),
   text TEXT, char_start INTEGER, char_end INTEGER);
+CREATE TABLE IF NOT EXISTS advisory_state (
+  country TEXT NOT NULL, provider TEXT NOT NULL, level TEXT, title TEXT, updated_at TEXT,
+  PRIMARY KEY (country, provider));
 CREATE INDEX IF NOT EXISTS article_source ON article(source_id);
 CREATE INDEX IF NOT EXISTS article_status ON article(extract_status);
 CREATE INDEX IF NOT EXISTS article_country ON article(country);

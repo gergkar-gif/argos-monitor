@@ -1,0 +1,46 @@
+id: cuba
+name: Cuba
+region: Caribbean
+language: es
+abroad_label: Independent diaspora & international outlets
+mention:
+- cuba
+- cuban
+- cubano
+- havana
+- la habana
+- santiago de cuba
+- díaz-canel
+- diaz-canel
+- miguel díaz-canel
+- pcc
+- embargo
+- guantanamo
+- une
+- apagón
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:LA HABANA|HAVANA|CUBA)\s*[-–:]\s*
+reddit:
+- cuba
+geo: CU
+aggregator_outlets:
+  domestic:
+  - Granma
+  - Cubadebate
+  - Prensa Latina
+  abroad_local:
+  - 14ymedio
+  - Diario de Cuba
+  - El Toque
+  - CiberCuba
+last_reviewed: '2026-12-02'

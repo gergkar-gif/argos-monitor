@@ -1,0 +1,45 @@
+id: zimbabwe
+name: Zimbabwe
+region: Sub-Saharan Africa
+language: en
+abroad_label: Diaspora & international outlets
+mention:
+- zimbabwe
+- zimbabwean
+- harare
+- bulawayo
+- mnangagwa
+- emmerson mnangagwa
+- zanu-pf
+- ccc
+- zig
+- rbz
+- lithium
+- sadc
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:HARARE|BULAWAYO|ZIMBABWE)\s*[-–:]\s*
+reddit:
+- zimbabwe
+geo: ZW
+aggregator_outlets:
+  domestic:
+  - The Herald
+  - NewsDay Zimbabwe
+  - The Standard
+  - NewZimbabwe.com
+  - ZimLive
+  abroad_local:
+  - Reuters
+  - BBC Africa
+  - Daily Maverick
+last_reviewed: '2026-12-02'

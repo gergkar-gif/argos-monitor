@@ -1,0 +1,47 @@
+id: mozambique
+name: Mozambique
+region: Sub-Saharan Africa
+language: pt
+abroad_label: Lusophone & international outlets
+mention:
+- mozambique
+- moçambique
+- mozambican
+- maputo
+- cabo delgado
+- beira
+- frelimo
+- renamo
+- daniel chapo
+- venâncio mondlane
+- mondlane
+- totalenergies
+- rovuma
+- lng
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:MAPUTO|BEIRA|PEMBA|MOZAMBIQUE|MOÇAMBIQUE)\s*[-–:]\s*
+reddit:
+- mozambique
+geo: MZ
+aggregator_outlets:
+  domestic:
+  - Club of Mozambique
+  - Carta de Moçambique
+  - O País
+  - AIM
+  abroad_local:
+  - DW Português
+  - RFI Português
+  - Zitamar News
+  - Reuters
+last_reviewed: '2026-12-02'

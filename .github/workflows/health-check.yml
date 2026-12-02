@@ -1,0 +1,128 @@
+name: Feed integrity report
+
+# Weekly automated feed integrity check: inspects site/data/health.json (or generates it from cached DB)
+# and updates a single rolling GitHub Issue ("Feed Integrity Report") when desks degrade.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install pyyaml
+
+      - name: Restore database cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .argos-data/argos.db
+          key: argos-db-health-${{ github.run_id }}
+          restore-keys: argos-db-
+
+      - name: Restore site data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: site/data
+          key: site-data-health-${{ github.run_id }}
+          restore-keys: site-data-
+
+      - name: Compute feed integrity report
+        id: report
+        env:
+          ARGOS_DATA_DIR: ${{ github.workspace }}/.argos-data
+        run: |
+          python - << 'PY'
+          import json
+          from pathlib import Path
+          from argos import db as dbmod, health
+
+          health_path = Path("site/data/health.json")
+          if Path(".argos-data/argos.db").exists():
+              db = dbmod.connect()
+              data = health.evaluate_health(db)
+          elif health_path.exists():
+              data = json.loads(health_path.read_text(encoding="utf-8"))
+          else:
+              data = {"generated_at": "", "summary": {}, "countries": {}, "issues": []}
+
+          md = health.format_issue_markdown(data)
+          Path("health_report.md").write_text(md, encoding="utf-8")
+          summary = data.get("summary") or {}
+          degraded = int(summary.get("degraded") or 0) + int(summary.get("critical") or 0)
+          Path("health_meta.env").write_text(f"DEGRADED_COUNT={degraded}\n", encoding="utf-8")
+          print(md)
+          PY
+          cat health_meta.env >> "$GITHUB_OUTPUT"
+          cat health_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upsert rolling GitHub Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('health_report.md', 'utf8');
+            const degraded = Number('${{ steps.report.outputs.DEGRADED_COUNT }}' || '0');
+            const title = 'Feed Integrity Report';
+            const label = 'feed-integrity';
+
+            try {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: label,
+                color: 'b45309',
+                description: 'Automated weekly feed integrity telemetry'
+              });
+            } catch (_) {}
+
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 10
+            });
+            const rolling = existing.find(i => i.title === title);
+
+            if (degraded === 0) {
+              if (rolling) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: rolling.number,
+                  body,
+                  state: 'closed'
+                });
+              }
+              return;
+            }
+
+            if (rolling) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: rolling.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: [label]
+              });
+            }

@@ -1,0 +1,50 @@
+sources:
+- id: gdn_bh
+  name: Gulf Daily News (GDN)
+  homepage: https://www.gdnonline.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Al Hilal Group
+  state_affiliated: false
+  notes: Manama's primary English daily covering politics, finance, and regional news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:gdnonline.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: newsofbahrain_bh
+  name: News of Bahrain (Daily Tribune)
+  homepage: https://www.newsofbahrain.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Al Ayam Publishing
+  state_affiliated: false
+  notes: Bahraini English daily covering domestic policy and Gulf economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:newsofbahrain.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: bna_bh
+  name: Bahrain News Agency (BNA)
+  homepage: https://www.bna.bh
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Ministry of Information Affairs (Bahrain)
+  state_affiliated: true
+  notes: Statutory national news agency of Bahrain.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:bna.bh+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: gn_bahrain_en
+  name: Google News (Bahrain EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Bahrain.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Bahrain+OR+Manama+OR+%22Fifth+Fleet%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+  aggregator: google_news

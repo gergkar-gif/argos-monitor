@@ -1,0 +1,49 @@
+id: yemen
+name: Yemen
+region: Middle East
+language: en
+abroad_label: Regional Arab & international outlets
+mention:
+- yemen
+- yemeni
+- houthi
+- houthis
+- ansar allah
+- sanaa
+- aden
+- hodeidah
+- hudaydah
+- marib
+- taiz
+- bab el-mandeb
+- red sea
+- rashad al-alimi
+- abdul-malik al-houthi
+- southern transitional council
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:SANAA|ADEN|HODEIDAH|YEMEN)\s*[-–:]\s*
+reddit:
+- yemen
+geo: YE
+aggregator_outlets:
+  domestic:
+  - Almasdar Online
+  - Yemen Monitor
+  - Saba News
+  - Aden Al-Ghad
+  abroad_local:
+  - Al Arabiya
+  - The National
+  - Middle East Eye
+  - Al Jazeera
+last_reviewed: '2026-12-02'

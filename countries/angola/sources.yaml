@@ -1,0 +1,63 @@
+sources:
+- id: verangola_ao
+  name: VerAngola
+  homepage: https://www.verangola.net
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan portal
+  state_affiliated: false
+  notes: English and Portuguese business, energy, and policy news from Luanda.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:verangola.net+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: novojornal_ao
+  name: Novo Jornal
+  homepage: https://novojornal.co.ao
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan weekly
+  state_affiliated: false
+  notes: Independent Luanda newspaper covering politics, governance, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:novojornal.co.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: angop_ao
+  name: ANGOP (Agência Angola Press)
+  homepage: https://www.angop.ao
+  language: pt
+  scope: domestic
+  kind: official
+  governing_body: Angolan state news agency
+  state_affiliated: true
+  notes: Statutory national press agency of Angola.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:angop.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: gn_angola_en
+  name: Google News (Angola EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Angola and the Lobito Corridor.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Angola+OR+Luanda+OR+%22Lobito+Corridor%22+OR+Sonangol+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+  aggregator: google_news
+- id: gn_angola_pt
+  name: Google News (Angola PT)
+  homepage: https://news.google.com
+  language: pt
+  scope: abroad_local
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Portuguese-language coverage of Angola.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Angola+OR+Luanda+OR+%22Jo%C3%A3o+Louren%C3%A7o%22+when%3A7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+  aggregator: google_news

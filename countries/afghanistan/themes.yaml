@@ -1,0 +1,41 @@
+themes:
+- id: elections
+  keywords:
+  - loya jirga
+  - inclusive government
+  - political representation
+- id: party_gov
+  keywords:
+  - taliban
+  - akhundzada
+  - kandahar
+  - cabinet
+  - morality law
+  - women's education
+- id: diplomacy
+  keywords:
+  - doha
+  - unama
+  - pakistan
+  - china
+  - russia
+  - iran
+  - uzbekistan
+  - recognition
+- id: security
+  keywords:
+  - isis-k
+  - iskp
+  - ttp
+  - durand line
+  - border clash
+  - bombing
+  - nrf
+- id: econ_policy
+  keywords:
+  - afghani
+  - opium ban
+  - mining
+  - tapi
+  - qosh tepa
+  - humanitarian aid

@@ -1,0 +1,33 @@
+themes:
+- id: elections
+  keywords:
+  - parliament
+  - council of representatives
+  - shura council
+- id: party_gov
+  keywords:
+  - king hamad
+  - crown prince salman
+  - cabinet
+  - royal pardon
+- id: diplomacy
+  keywords:
+  - abraham accords
+  - gcc
+  - iran
+  - us-bahrain
+  - c-sipa
+- id: security
+  keywords:
+  - fifth fleet
+  - maritime security
+  - centcom
+  - gulf security
+- id: econ_policy
+  keywords:
+  - fintech
+  - central bank of bahrain
+  - sovereign debt
+  - alba
+  - bapco
+  - oil

@@ -1,0 +1,104 @@
+sources:
+- id: sudan_tribune_ea
+  name: Sudan Tribune
+  homepage: https://sudantribune.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Sudan Tribune Media
+  state_affiliated: false
+  notes: Independent Paris/Khartoum diaspora newsroom providing authoritative coverage
+    of the Sudan conflict and peace diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:sudantribune.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: dabanga_sd
+  name: Radio Dabanga (Sudan)
+  homepage: https://www.dabangasudan.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Radio Dabanga Foundation (Free Press Unlimited)
+  state_affiliated: false
+  notes: Independent Sudanese exile broadcaster and news service reporting on Darfur,
+    civil war fronts, and humanitarian access.
+  feeds:
+  - url: https://www.dabangasudan.org/en/feed
+    category_hint: defence_security
+- id: ayin_network_sd
+  name: Ayin Network (Sudan)
+  homepage: https://3ayin.com/en
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Ayin Media Network
+  state_affiliated: false
+  notes: Award-winning independent Sudanese investigative journalism network documenting
+    conflict, displacement, and governance.
+  feeds:
+  - url: https://3ayin.com/en/feed/
+    category_hint: defence_security
+- id: sudan_war_monitor_sd
+  name: Sudan War Monitor
+  homepage: https://sudanwarmonitor.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Sudan War Monitor Research Collaborative
+  state_affiliated: false
+  notes: Independent open-source intelligence and reporting collective tracking military
+    control and peace negotiations in Sudan.
+  feeds:
+  - url: https://sudanwarmonitor.com/feed
+    category_hint: defence_security
+- id: altaghyeer_sd
+  name: Al-Taghyeer (Sudan)
+  homepage: https://www.altaghyeer.info/en
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Al-Taghyeer Electronic Newspaper
+  state_affiliated: false
+  notes: Independent Sudanese daily newspaper covering democratic transition movements,
+    human rights, and conflict diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:altaghyeer.info+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: suna_sd
+  name: Sudan News Agency (SUNA)
+  homepage: https://suna-sd.net
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Ministry of Culture and Information (Port Sudan)
+  state_affiliated: true
+  notes: Statutory Sudanese state news agency aligned with SAF authorities.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:suna-sd.net+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: gn_sudan_en
+  name: Google News (Sudan)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International press coverage of Sudan conflict, diplomacy, and aid.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Sudan+OR+Khartoum+OR+Darfur+OR+RSF+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_sudan_ar
+  name: Google News (Sudan Arabic)
+  homepage: https://news.google.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Arabic-language coverage of Sudan.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86+OR+%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85+OR+%D8%AF%D8%A7%D8%B1%D9%81%D9%88%D8%B1+when%3A7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+  aggregator: google_news

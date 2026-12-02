@@ -1,0 +1,46 @@
+id: angola
+name: Angola
+region: Sub-Saharan Africa
+language: pt
+abroad_label: Lusophone & international outlets
+mention:
+- angola
+- angolan
+- angolano
+- luanda
+- lobito
+- cabinda
+- joão lourenço
+- lourenço
+- mpla
+- unita
+- sonangol
+- lobito corridor
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:LUANDA|LOBITO|ANGOLA)\s*[-–:]\s*
+reddit:
+- angola
+geo: AO
+aggregator_outlets:
+  domestic:
+  - Jornal de Angola
+  - ANGOP
+  - Novo Jornal
+  - Expansão
+  - VerAngola
+  abroad_local:
+  - DW Português
+  - RFI Português
+  - Lusa
+  - Reuters
+last_reviewed: '2026-12-02'

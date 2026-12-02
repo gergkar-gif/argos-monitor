@@ -1,0 +1,46 @@
+id: libya
+name: Libya
+region: Mediterranean
+language: en
+abroad_label: Regional & international outlets
+mention:
+- libya
+- libyan
+- tripoli
+- benghazi
+- misrata
+- sirte
+- fezzan
+- dbeibeh
+- haftar
+- lna
+- gnu
+- national oil corporation
+- central bank of libya
+- unsmil
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:TRIPOLI|BENGHAZI|LIBYA)\s*[-–:]\s*
+reddit:
+- libya
+geo: LY
+aggregator_outlets:
+  domestic:
+  - Libya Herald
+  - The Libya Observer
+  - Libya Review
+  - Alwasat
+  abroad_local:
+  - Al Arabiya
+  - Middle East Eye
+  - ANSA
+last_reviewed: '2026-12-02'

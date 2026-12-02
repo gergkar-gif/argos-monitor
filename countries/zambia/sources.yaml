@@ -1,0 +1,50 @@
+sources:
+- id: lusaka_times_zm
+  name: Lusaka Times
+  homepage: https://www.lusakatimes.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital news
+  state_affiliated: false
+  notes: High-volume Zambian news portal covering politics, mining, and debt.
+  feeds:
+  - url: https://www.lusakatimes.com/feed/
+    category_hint: internal_politics
+- id: news_diggers_zm
+  name: News Diggers!
+  homepage: https://diggers.news
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian daily
+  state_affiliated: false
+  notes: Investigative Lusaka daily covering governance, anti-corruption, and economy.
+  feeds:
+  - url: https://diggers.news/feed/
+    category_hint: internal_politics
+- id: mwebantu_zm
+  name: Mwebantu
+  homepage: https://www.mwebantu.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital media
+  state_affiliated: false
+  notes: National breaking news from Lusaka and the Copperbelt.
+  feeds:
+  - url: https://www.mwebantu.com/feed/
+    category_hint: society
+- id: gn_zambia_en
+  name: Google News (Zambia EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Zambia, copper, and debt.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Zambia+OR+Lusaka+OR+Hichilema+OR+%22Zambia+copper%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+  aggregator: google_news

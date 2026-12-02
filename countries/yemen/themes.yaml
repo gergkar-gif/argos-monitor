@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - referendum
+  - presidential leadership council
+  - political settlement
+- id: party_gov
+  keywords:
+  - presidential leadership council
+  - al-alimi
+  - southern transitional council
+  - ansar allah
+  - sanaa
+- id: diplomacy
+  keywords:
+  - saudi mediation
+  - oman
+  - un special envoy
+  - iran
+  - roadmap
+- id: security
+  keywords:
+  - houthi
+  - red sea
+  - bab el-mandeb
+  - maritime attack
+  - missile
+  - drone
+  - airstrike
+  - centcom
+- id: econ_policy
+  keywords:
+  - shipping
+  - suez
+  - central bank of yemen
+  - rial
+  - oil exports
+  - humanitarian aid

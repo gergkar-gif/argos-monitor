@@ -1,0 +1,62 @@
+sources:
+- id: newzimbabwe_zw
+  name: NewZimbabwe.com
+  homepage: https://www.newzimbabwe.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Zimbabwean diaspora media
+  state_affiliated: false
+  notes: Leading independent Zimbabwean political and economic news site.
+  feeds:
+  - url: https://www.newzimbabwe.com/feed/
+    category_hint: internal_politics
+- id: zimlive_zw
+  name: ZimLive
+  homepage: https://www.zimlive.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Zimbabwean investigative outlet
+  state_affiliated: false
+  notes: Breaking political, governance, and rights reporting.
+  feeds:
+  - url: https://www.zimlive.com/feed/
+    category_hint: internal_politics
+- id: herald_zw
+  name: The Herald (Zimbabwe)
+  homepage: https://www.herald.co.zw
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Zimpapers (state-controlled)
+  state_affiliated: true
+  notes: Flagship Zimbabwean state-controlled daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:herald.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: newsday_zw
+  name: NewsDay Zimbabwe
+  homepage: https://www.newsday.co.zw
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Alpha Media Holdings
+  state_affiliated: false
+  notes: Independent Harare daily covering politics and business.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:newsday.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: gn_zimbabwe_en
+  name: Google News (Zimbabwe EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Zimbabwe.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Zimbabwe+OR+Harare+OR+Mnangagwa+OR+%22ZANU-PF%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

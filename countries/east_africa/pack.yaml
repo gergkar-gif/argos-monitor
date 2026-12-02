@@ -10,19 +10,15 @@ mention:
 - tanzania
 - uganda
 - rwanda
-- sudan
 - somalia
 - dodoma
 - dar es salaam
 - kampala
 - kigali
-- khartoum
 - mogadishu
 - samia suluhu
 - yoweri museveni
 - paul kagame
-- al-burhan
-- hemeti
 url_sections:
   skip:
   - sport

@@ -1,0 +1,45 @@
+id: zambia
+name: Zambia
+region: Sub-Saharan Africa
+language: en
+abroad_label: Regional African & international outlets
+mention:
+- zambia
+- zambian
+- lusaka
+- copperbelt
+- ndola
+- hichilema
+- hakainde hichilema
+- upnd
+- patriotic front
+- kariba
+- kwacha
+- mopani
+- konkola
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:LUSAKA|NDOLA|KITWE|ZAMBIA)\s*[-–:]\s*
+reddit:
+- zambia
+geo: ZM
+aggregator_outlets:
+  domestic:
+  - Lusaka Times
+  - News Diggers
+  - Zambia National Broadcasting
+  - Zambia Daily Mail
+  abroad_local:
+  - Reuters
+  - Bloomberg
+  - BBC Africa
+last_reviewed: '2026-12-02'

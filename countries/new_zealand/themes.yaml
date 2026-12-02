@@ -1,0 +1,41 @@
+themes:
+- id: elections
+  keywords:
+  - general election
+  - electoral commission
+  - polling
+  - coalition
+- id: party_gov
+  keywords:
+  - luxon
+  - winston peters
+  - beehive
+  - parliament
+  - treaty principles
+  - national party
+  - labour
+- id: diplomacy
+  keywords:
+  - five eyes
+  - aukus
+  - china
+  - pacific islands
+  - australia
+  - trade agreement
+- id: security
+  keywords:
+  - nzdf
+  - defence force
+  - south china sea
+  - cybersecurity
+  - gcsb
+- id: econ_policy
+  keywords:
+  - rbnz
+  - official cash rate
+  - ocr
+  - dairy
+  - fonterra
+  - inflation
+  - gdp
+  - housing

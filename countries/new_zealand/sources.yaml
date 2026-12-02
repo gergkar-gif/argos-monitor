@@ -1,0 +1,64 @@
+sources:
+- id: rnz_nz
+  name: RNZ (Radio New Zealand)
+  homepage: https://www.rnz.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Public broadcaster (Crown entity)
+  state_affiliated: false
+  notes: New Zealand's charter public broadcaster.
+  feeds:
+  - url: https://www.rnz.co.nz/rss/political.xml
+    category_hint: internal_politics
+  - url: https://www.rnz.co.nz/rss/business.xml
+    category_hint: economics
+- id: newsroom_nz
+  name: Newsroom NZ
+  homepage: https://newsroom.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent New Zealand newsroom
+  state_affiliated: false
+  notes: Investigative policy, foreign affairs, and business journalism.
+  feeds:
+  - url: https://newsroom.co.nz/feed/
+    category_hint: foreign_policy
+- id: nzherald_nz
+  name: The New Zealand Herald
+  homepage: https://www.nzherald.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: NZME
+  state_affiliated: false
+  notes: Major Auckland daily broadsheet covering politics and business.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:nzherald.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
+- id: stuff_nz
+  name: Stuff.co.nz
+  homepage: https://www.stuff.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Stuff Ltd
+  state_affiliated: false
+  notes: National digital news network.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:stuff.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
+- id: gn_nz_intl
+  name: Google News (New Zealand)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of New Zealand.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%22New+Zealand%22+politics+OR+economy+OR+AUKUS+OR+RBNZ+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

@@ -1,0 +1,40 @@
+themes:
+- id: elections
+  keywords:
+  - élection présidentielle
+  - isie
+  - scrutin
+  - législatives
+- id: party_gov
+  keywords:
+  - kaïs saïed
+  - kais saied
+  - carthage
+  - ennahda
+  - ugtt
+  - décret
+  - justice
+- id: diplomacy
+  keywords:
+  - union européenne
+  - italie
+  - migration
+  - algérie
+  - fmi
+  - imf
+- id: security
+  keywords:
+  - migration
+  - sfax
+  - garde nationale
+  - frontière
+  - arrestations
+- id: econ_policy
+  keywords:
+  - dette souveraine
+  - fmi
+  - banque centrale
+  - bct
+  - dinar
+  - phosphate
+  - subventions

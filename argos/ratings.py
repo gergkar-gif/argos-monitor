@@ -3132,6 +3132,8 @@ def lookup_rating(name, state_affiliated=False, kind="media"):
         return {"bias": "state_aligned", "alignment": "state_controlled", "factuality": "high"}
 
     # Fallback heuristics based on structural properties
+    if kind == "official_primary":
+        return {"bias": "state_aligned", "alignment": "official_primary", "factuality": "high"}
     if state_affiliated or kind == "official":
         return {"bias": "state_aligned", "alignment": "state_controlled", "factuality": "mostly_factual"}
     return {"bias": "unrated", "alignment": "independent", "factuality": "unrated"}

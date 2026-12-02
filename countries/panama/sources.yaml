@@ -1,0 +1,92 @@
+sources:
+- id: la_prensa_pa
+  name: La Prensa (Panamá)
+  homepage: https://www.prensa.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Corporación La Prensa
+  state_affiliated: false
+  notes: Panama daily paper of record covering executive politics, canal operations,
+    and maritime trade.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:prensa.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: internal_politics
+- id: la_estrella_pa
+  name: La Estrella de Panamá
+  homepage: https://www.laestrella.com.pa
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Grupo Editorial El Siglo y La Estrella (GESE)
+  state_affiliated: false
+  notes: Panama's oldest daily newspaper of record founded in 1853 covering national
+    politics, Panama Canal trade, and diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:laestrella.com.pa+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: tvn_noticias_pa
+  name: TVN Noticias (Panamá)
+  homepage: https://www.tvn-2.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Televisora Nacional S.A.
+  state_affiliated: false
+  notes: Leading independent Panamanian television and digital newsroom covering executive
+    governance, legislature, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:tvn-2.com+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: telemetro_pa
+  name: Telemetro Reporta (Panamá)
+  homepage: https://www.telemetro.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Corporación Medcom
+  state_affiliated: false
+  notes: Major Panamanian broadcast and digital news service covering national politics,
+    maritime logistics, and public policy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:telemetro.com/nacionales+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: panama_america_pa
+  name: Panamá América
+  homepage: https://www.panamaamerica.com.pa
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Grupo Epasa
+  state_affiliated: false
+  notes: Historic Panamanian daily newspaper founded in 1925 covering politics, banking,
+    and judicial developments.
+  feeds:
+  - url: https://www.panamaamerica.com.pa/rss.xml
+    category_hint: internal_politics
+- id: gn_panama_en
+  name: Google News (Panama EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Panama and the Panama Canal.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Panama+OR+%22Panama+Canal%22+OR+Mulino+OR+%22Darien+Gap%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+  aggregator: google_news
+- id: gn_panama_es
+  name: Google News (Panama ES)
+  homepage: https://news.google.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Spanish-language coverage of Panama.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Panam%C3%A1+OR+%22Canal+de+Panam%C3%A1%22+OR+Mulino+when%3A7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+  aggregator: google_news

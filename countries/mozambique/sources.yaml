@@ -1,0 +1,63 @@
+sources:
+- id: clubofmoz_mz
+  name: Club of Mozambique
+  homepage: https://clubofmozambique.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican English portal
+  state_affiliated: false
+  notes: Primary English-language daily covering Maputo politics, LNG, and Cabo Delgado.
+  feeds:
+  - url: https://clubofmozambique.com/feed/
+    category_hint: economics
+- id: zitamar_mz
+  name: Zitamar News
+  homepage: https://www.zitamar.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent specialist newsletter
+  state_affiliated: false
+  notes: Specialist reporting on Mozambican politics, Cabo Delgado security, and gas.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:zitamar.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: cartamz_mz
+  name: Carta de Moçambique
+  homepage: https://cartamz.com
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican press
+  state_affiliated: false
+  notes: Independent Maputo investigative daily.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:cartamz.com+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: gn_mozambique_en
+  name: Google News (Mozambique EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Mozambique.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Mozambique+OR+Maputo+OR+%22Cabo+Delgado%22+OR+Frelimo+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_mozambique_pt
+  name: Google News (Mozambique PT)
+  homepage: https://news.google.com
+  language: pt
+  scope: abroad_local
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Portuguese-language coverage of Mozambique.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Mo%C3%A7ambique+OR+Maputo+OR+%22Cabo+Delgado%22+when%3A7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+  aggregator: google_news

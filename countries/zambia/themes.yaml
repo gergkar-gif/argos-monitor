@@ -1,0 +1,36 @@
+themes:
+- id: elections
+  keywords:
+  - general election
+  - ecz
+  - by-election
+  - constitutional amendment
+- id: party_gov
+  keywords:
+  - hichilema
+  - upnd
+  - patriotic front
+  - lungu
+  - parliament
+- id: diplomacy
+  keywords:
+  - china debt
+  - paris club
+  - imf
+  - lobito corridor
+  - sadc
+- id: security
+  keywords:
+  - border
+  - copperbelt
+  - drought emergency
+- id: econ_policy
+  keywords:
+  - copper
+  - debt restructuring
+  - imf
+  - kwacha
+  - kariba
+  - power cuts
+  - zesco
+  - mining

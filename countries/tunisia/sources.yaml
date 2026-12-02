@@ -1,0 +1,75 @@
+sources:
+- id: kapitalis_tn
+  name: Kapitalis
+  homepage: https://kapitalis.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian digital press
+  state_affiliated: false
+  notes: Widely read Tunis political and economic portal.
+  feeds:
+  - url: https://kapitalis.com/tunisie/feed/
+    category_hint: internal_politics
+- id: nawaat_tn
+  name: Nawaat
+  homepage: https://nawaat.org
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian collective
+  state_affiliated: false
+  notes: Investigative journalism on governance, rights, and economy.
+  feeds:
+  - url: https://nawaat.org/feed/
+    category_hint: society
+- id: businessnews_tn
+  name: Business News Tunisia
+  homepage: https://www.businessnews.com.tn
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian business press
+  state_affiliated: false
+  notes: Daily political and financial coverage from Tunis.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:businessnews.com.tn+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: economics
+- id: tap_tn
+  name: Tunis Afrique Presse (TAP)
+  homepage: https://www.tap.info.tn
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Tunisian state news agency
+  state_affiliated: true
+  notes: Statutory national press agency of Tunisia.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:tap.info.tn+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: gn_tunisia_en
+  name: Google News (Tunisia EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Tunisia.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Tunisia+OR+Tunis+OR+%22Kais+Saied%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_tunisia_fr
+  name: Google News (Tunisia FR)
+  homepage: https://news.google.com
+  language: fr
+  scope: abroad_local
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: French-language coverage of Tunisia.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Tunisie+OR+Tunis+OR+%22Ka%C3%AFs+Sa%C3%AFed%22+when%3A7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+  aggregator: google_news

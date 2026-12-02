@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - security council seat
+  - secretary-general
+  - human rights council vote
+- id: party_gov
+  keywords:
+  - guterres
+  - general assembly
+  - security council
+  - veto
+  - un reform
+  - un budget
+- id: diplomacy
+  keywords:
+  - un resolution
+  - ceasefire resolution
+  - icj
+  - icc
+  - treaty
+  - climate summit
+  - cop
+- id: security
+  keywords:
+  - peacekeeping
+  - unifil
+  - monusco
+  - arms embargo
+  - sanctions committee
+- id: econ_policy
+  keywords:
+  - ocha
+  - humanitarian appeal
+  - unhcr
+  - wfp
+  - imf
+  - development

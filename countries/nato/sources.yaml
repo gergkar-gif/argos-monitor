@@ -1,0 +1,50 @@
+sources:
+- id: nato_newsroom_primary
+  name: NATO Newsroom
+  homepage: https://www.nato.int
+  language: en
+  scope: domestic
+  kind: official_primary
+  governing_body: North Atlantic Treaty Organization
+  state_affiliated: true
+  notes: Official primary NATO statements, communiqués, and Secretary General remarks.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:nato.int+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: breaking_defense_nato
+  name: Breaking Defense (NATO)
+  homepage: https://breakingdefense.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Breaking Media
+  state_affiliated: false
+  notes: Specialist defence-industrial, procurement, and alliance security reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:breakingdefense.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: defense_news_nato
+  name: Defense News
+  homepage: https://www.defensenews.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Sightline Media Group
+  state_affiliated: false
+  notes: Global military operations, NATO posture, and defence budgets.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:defensenews.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: gn_nato_intl
+  name: Google News (NATO)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of NATO and transatlantic security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=NATO+OR+%22Mark+Rutte%22+OR+%22Article+5%22+OR+%22eastern+flank%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+  aggregator: google_news

@@ -1,0 +1,63 @@
+sources:
+- id: libya_herald_ly
+  name: Libya Herald
+  homepage: https://libyaherald.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan English daily
+  state_affiliated: false
+  notes: Tripoli-focused English-language news on politics, oil, and central bank.
+  feeds:
+  - url: https://libyaherald.com/feed/
+    category_hint: internal_politics
+- id: libya_observer_ly
+  name: The Libya Observer
+  homepage: https://libyaobserver.ly
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan digital daily
+  state_affiliated: false
+  notes: English-language Libyan reporting on governance and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:libyaobserver.ly+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: libya_review_ly
+  name: Libya Review
+  homepage: https://libyareview.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Libya Review Media
+  state_affiliated: false
+  notes: Daily monitoring of eastern and western Libyan political and economic affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:libyareview.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: gn_libya_en
+  name: Google News (Libya EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Libya.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Libya+OR+Tripoli+OR+Benghazi+OR+Haftar+OR+Dbeibeh+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_libya_ar
+  name: Google News (Libya AR)
+  homepage: https://news.google.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Arabic-language coverage of Libya.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%D9%84%D9%8A%D8%A8%D9%8A%D8%A7+OR+%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3+OR+%D8%A8%D9%86%D8%BA%D8%A7%D8%B2%D9%8A+when%3A7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+  aggregator: google_news

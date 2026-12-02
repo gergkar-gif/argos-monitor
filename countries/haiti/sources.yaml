@@ -1,0 +1,63 @@
+sources:
+- id: lenouvelliste_ht
+  name: Le Nouvelliste
+  homepage: https://lenouvelliste.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian daily
+  state_affiliated: false
+  notes: Haiti's oldest and most influential French-language daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:lenouvelliste.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: ayibopost_ht
+  name: AyiboPost
+  homepage: https://ayibopost.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian investigative media
+  state_affiliated: false
+  notes: In-depth Haitian reporting on security, politics, and society.
+  feeds:
+  - url: https://ayibopost.com/feed/
+    category_hint: society
+- id: haitian_times_ht
+  name: The Haitian Times
+  homepage: https://haitiantimes.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Haitian diaspora media
+  state_affiliated: false
+  notes: Leading English-language news outlet covering Haiti and the diaspora.
+  feeds:
+  - url: https://haitiantimes.com/feed/
+    category_hint: internal_politics
+- id: gn_haiti_en
+  name: Google News (Haiti EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Haiti.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Haiti+OR+%22Port-au-Prince%22+OR+%22Viv+Ansanm%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+  aggregator: google_news
+- id: gn_haiti_fr
+  name: Google News (Haiti FR)
+  homepage: https://news.google.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: French-language coverage of Haiti.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Ha%C3%AFti+OR+%22Port-au-Prince%22+OR+gangs+Ha%C3%AFti+when%3A7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+  aggregator: google_news

@@ -1,0 +1,62 @@
+sources:
+- id: tolonews_af
+  name: TOLOnews
+  homepage: https://tolonews.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: MOBY Group (operating under Taliban restrictions)
+  state_affiliated: false
+  notes: Major Kabul news broadcaster covering domestic politics, economy, and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:tolonews.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: khaama_af
+  name: Khaama Press
+  homepage: https://www.khaama.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Khaama Press News Agency
+  state_affiliated: false
+  notes: English-language Afghan news wire covering Kabul and regional diplomacy.
+  feeds:
+  - url: https://www.khaama.com/feed/
+    category_hint: foreign_policy
+- id: amu_tv_af
+  name: Amu TV
+  homepage: https://amu.tv
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Afghan exile journalists
+  state_affiliated: false
+  notes: Exile-run independent Afghan news network covering governance and rights.
+  feeds:
+  - url: https://amu.tv/feed/
+    category_hint: society
+- id: afghan_intl_af
+  name: Afghanistan International
+  homepage: https://www.afintl.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Volant Media (London)
+  state_affiliated: false
+  notes: Diaspora broadcaster reporting independently on Afghanistan.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:afintl.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: gn_afghanistan_en
+  name: Google News (Afghanistan EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Afghanistan and the Taliban.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Afghanistan+OR+Kabul+OR+Taliban+OR+%22ISIS-K%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+  aggregator: google_news

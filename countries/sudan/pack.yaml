@@ -1,0 +1,46 @@
+id: sudan
+name: Sudan
+region: Sub-Saharan Africa
+language: en
+abroad_label: Diaspora & international outlets
+mention:
+- sudan
+- sudanese
+- khartoum
+- port sudan
+- darfur
+- omdurman
+- el fasher
+- al-burhan
+- burhan
+- hemeti
+- dagalo
+- rapid support forces
+- rsf
+- saf
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:KHARTOUM|PORT SUDAN|DARFUR|OMDURMAN|SUDAN)\s*[-–:]\s*
+reddit:
+- sudan
+geo: SD
+aggregator_outlets:
+  domestic:
+  - Sudan Tribune
+  - Radio Dabanga
+  - Ayin Network
+  - SUNA
+  abroad_local:
+  - Al Jazeera
+  - Africanews
+  - Middle East Eye
+last_reviewed: '2026-12-02'

@@ -1,0 +1,50 @@
+sources:
+- id: asean_sec_primary
+  name: ASEAN Secretariat
+  homepage: https://asean.org
+  language: en
+  scope: domestic
+  kind: official_primary
+  governing_body: ASEAN Secretariat (Jakarta)
+  state_affiliated: true
+  notes: Official primary ASEAN statements, declarations, and ministerial communiqués.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:asean.org+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: fulcrum_iseas_asean
+  name: Fulcrum (ISEAS-Yusof Ishak Institute)
+  homepage: https://fulcrum.sg
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: ISEAS-Yusof Ishak Institute (Singapore)
+  state_affiliated: false
+  notes: Leading Southeast Asian policy and geopolitical research commentary.
+  feeds:
+  - url: https://fulcrum.sg/feed/
+    category_hint: foreign_policy
+- id: thediplomat_asean
+  name: The Diplomat (Southeast Asia)
+  homepage: https://thediplomat.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Trans-Asia Inc.
+  state_affiliated: false
+  notes: Indo-Pacific diplomatic and security reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thediplomat.com/regions/southeast-asia+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: gn_asean_intl
+  name: Google News (ASEAN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of ASEAN diplomacy, trade, and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=ASEAN+OR+%22East+Asia+Summit%22+OR+%22ASEAN+Summit%22+OR+RCEP+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

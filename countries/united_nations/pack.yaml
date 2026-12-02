@@ -1,0 +1,46 @@
+id: united_nations
+name: United Nations
+region: Multilateral & Institutions
+language: en
+abroad_label: International & multilateral outlets
+mention:
+- united nations
+- un security council
+- unsc
+- general assembly
+- unga
+- guterres
+- antónio guterres
+- ocha
+- unhcr
+- icj
+- icc
+- geneva
+- peacekeeping
+- un resolution
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:UNITED NATIONS|NEW YORK|GENEVA|THE HAGUE)\s*[-–:]\s*
+reddit:
+- unitednations
+geo: US
+aggregator_outlets:
+  domestic:
+  - UN News
+  - PassBlue
+  - Security Council Report
+  abroad_local:
+  - Reuters
+  - AP News
+  - Devex
+  - The New Humanitarian
+last_reviewed: '2026-12-02'

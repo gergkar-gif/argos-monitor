@@ -1,0 +1,40 @@
+id: bahrain
+name: Bahrain
+region: Middle East
+language: en
+abroad_label: Gulf & international outlets
+mention:
+- bahrain
+- bahraini
+- manama
+- king hamad
+- salman bin hamad
+- bna
+- fifth fleet
+- us 5th fleet
+- gcc
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:MANAMA|BAHRAIN)\s*[-–:]\s*
+reddit:
+- bahrain
+geo: BH
+aggregator_outlets:
+  domestic:
+  - Gulf Daily News
+  - The Daily Tribune (News of Bahrain)
+  - Bahrain News Agency
+  abroad_local:
+  - The National
+  - Al Arabiya
+  - Reuters
+last_reviewed: '2026-12-02'

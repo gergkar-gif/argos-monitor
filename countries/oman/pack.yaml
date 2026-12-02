@@ -1,0 +1,42 @@
+id: oman
+name: Oman
+region: Middle East
+language: en
+abroad_label: Gulf & international outlets
+mention:
+- oman
+- omani
+- muscat
+- salalah
+- duqm
+- sultan haitham
+- haitham bin tariq
+- badr albusaidi
+- strait of hormuz
+- gcc
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:MUSCAT|SALALAH|OMAN)\s*[-–:]\s*
+reddit:
+- oman
+geo: OM
+aggregator_outlets:
+  domestic:
+  - Times of Oman
+  - Oman Observer
+  - Muscat Daily
+  - Oman News Agency
+  abroad_local:
+  - The National
+  - Al Arabiya
+  - Reuters
+last_reviewed: '2026-12-02'

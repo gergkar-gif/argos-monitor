@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - eleições
+  - cne
+  - autárquicas
+  - presidenciais
+- id: party_gov
+  keywords:
+  - joão lourenço
+  - mpla
+  - unita
+  - assembleia nacional
+  - corrupção
+- id: diplomacy
+  keywords:
+  - lobito corridor
+  - corredor do lobito
+  - sadc
+  - rdc
+  - estados unidos
+  - china
+  - luanda process
+- id: security
+  keywords:
+  - cabinda
+  - fronteira
+  - forças armadas
+  - mediação
+- id: econ_policy
+  keywords:
+  - sonangol
+  - petróleo
+  - kwanza
+  - inflação
+  - dívida
+  - diamantes
+  - corredor do lobito

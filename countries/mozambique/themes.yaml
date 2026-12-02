@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - eleições
+  - conselho constitucional
+  - cne
+  - protestos eleitorais
+- id: party_gov
+  keywords:
+  - frelimo
+  - daniel chapo
+  - venâncio mondlane
+  - renamo
+  - parlamento
+- id: diplomacy
+  keywords:
+  - sadc
+  - rwanda
+  - south africa
+  - portugal
+  - imf
+- id: security
+  keywords:
+  - cabo delgado
+  - insurgência
+  - isis
+  - protestos
+  - polícia
+  - pemba
+- id: econ_policy
+  keywords:
+  - lng
+  - totalenergies
+  - rovuma
+  - eni
+  - metical
+  - dívida oculta
+  - porto de maputo

@@ -1,0 +1,48 @@
+id: european_union
+name: European Union
+region: Multilateral & Institutions
+language: en
+abroad_label: International & transatlantic outlets
+mention:
+- european union
+- european commission
+- european council
+- european parliament
+- brussels
+- von der leyen
+- kaja kallas
+- antónio costa
+- ecb
+- eurozone
+- single market
+- eeas
+- schengen
+- eu sanctions
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:BRUSSELS|STRASBOURG|LUXEMBOURG|FRANKFURT)\s*[-–:]\s*
+reddit:
+- europeanunion
+geo: BE
+aggregator_outlets:
+  domestic:
+  - Euractiv
+  - Politico Europe
+  - EUobserver
+  - European Commission
+  - Council of the EU
+  abroad_local:
+  - Financial Times
+  - Reuters
+  - Bloomberg
+  - Deutsche Welle
+last_reviewed: '2026-12-02'

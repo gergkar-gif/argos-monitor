@@ -1,0 +1,43 @@
+id: asean
+name: ASEAN
+region: Multilateral & Institutions
+language: en
+abroad_label: Indo-Pacific & international outlets
+mention:
+- asean
+- southeast asia
+- asean summit
+- kao kim hourn
+- code of conduct
+- south china sea
+- five-point consensus
+- rcep
+- east asia summit
+- asean regional forum
+- mekong
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:JAKARTA|ASEAN|VIENTIANE|KUALA LUMPUR|SINGAPORE)\s*[-–:]\s*
+reddit:
+- asean
+geo: ID
+aggregator_outlets:
+  domestic:
+  - ASEAN Secretariat
+  - Fulcrum (ISEAS)
+  - Channel NewsAsia
+  - The Diplomat
+  abroad_local:
+  - Nikkei Asia
+  - Reuters
+  - South China Morning Post
+last_reviewed: '2026-12-02'

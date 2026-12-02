@@ -3,6 +3,7 @@
 One file per country and time window. Only headlines, short verified excerpts and links are exported:
 no full article text ever leaves the local database.
 """
+import hashlib
 import json
 import math
 import re
@@ -272,8 +273,11 @@ def _story(db, s, now_iso=None, days=None, prev_matches=None):
             "state_surge": state_surge, "state_recede": state_recede
         }
 
+    story_key = hashlib.sha1(f"{cid or ''}|{rep['url'] or rep['title']}".encode("utf-8", errors="ignore")).hexdigest()[:12]
+    has_official_primary = any(r["kind"] == "official_primary" for r in core_rows)
     return {
         "id": s["id"],
+        "story_key": story_key,
         "first": {"source": dated[0]["source"], "at": dated[0]["published_at"]} if dated else None,   # earliest article in the story
         "per_day": sorted(days_hist.items()),
         "last_24h": sum(r["published_at"] >= cutoff_24h for r in dated),   # articles in the last day: new, growing or quiet
@@ -287,13 +291,15 @@ def _story(db, s, now_iso=None, days=None, prev_matches=None):
         "articles": len(rows),
         "independent_sources": max(1, len(independent)) if rows else 0,
         "by_scope": by_scope,
-        "evidence": "OFFICIAL" if any(r["kind"] == "official" for r in core_rows) else "REPORTED",
+        "evidence": "OFFICIAL" if any(r["kind"] in ("official", "official_primary") for r in core_rows) else "REPORTED",
+        "official_primary": has_official_primary,
         "perspectives": perspectives,
         "delta": delta,
         "abroad_only": False,
         "related": [{"title": r["title"], "url": r["url"], "source": r["source"], "articles": r["n"]} for r in related[:2]],   # possibly the same event
         "excerpts": [{"text": x["text"], "source": x["source"], "scope": r_scope(x), "url": x["url"]} for x in excerpts],
         "sources": [{"title": r["title"], "url": r["url"], "source": r["source"], "scope": r_scope(r),
+                     "kind": r["kind"] or "media",
                      "language": r["language"], "published": r["published_at"], "copy": r["syndicated_of"] is not None,
                      "sim": int(round(r["similarity"] * 100)),
                      "bias": r["bias"] or "unrated", "alignment": r["alignment"] or "unrated", "factuality": r["factuality"] or "unrated"}

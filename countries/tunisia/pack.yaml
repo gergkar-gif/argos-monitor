@@ -1,0 +1,46 @@
+id: tunisia
+name: Tunisia
+region: Mediterranean
+language: fr
+abroad_label: Regional & international outlets
+mention:
+- tunisia
+- tunisie
+- tunisian
+- tunisien
+- tunis
+- sfax
+- carthage
+- kais saied
+- kaïs saïed
+- ennahda
+- ugtt
+- bct
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:TUNIS|SFAX|TUNISIA|TUNISIE)\s*[-–:]\s*
+reddit:
+- tunisia
+geo: TN
+aggregator_outlets:
+  domestic:
+  - TAP
+  - Kapitalis
+  - Business News
+  - Nawaat
+  - La Presse de Tunisie
+  abroad_local:
+  - RFI
+  - France 24
+  - Middle East Eye
+  - Al Jazeera
+last_reviewed: '2026-12-02'

@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - transition
+  - civilian rule
+  - constitutional declaration
+  - referendum
+- id: party_gov
+  keywords:
+  - sovereign council
+  - al-burhan
+  - port sudan government
+  - tagaddum
+  - civilian coalition
+- id: diplomacy
+  keywords:
+  - jeddah talks
+  - igad
+  - african union
+  - egypt
+  - uae
+  - un security council
+- id: security
+  keywords:
+  - rapid support forces
+  - rsf
+  - sudanese armed forces
+  - darfur
+  - el fasher
+  - ceasefire
+  - airstrike
+- id: econ_policy
+  keywords:
+  - famine
+  - humanitarian corridor
+  - sudanese pound
+  - gold smuggling
+  - port sudan

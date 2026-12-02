@@ -1,0 +1,37 @@
+themes:
+- id: elections
+  keywords:
+  - asamblea nacional
+  - elecciones
+  - referendo
+- id: party_gov
+  keywords:
+  - díaz-canel
+  - partido comunista
+  - pcc
+  - consejo de ministros
+  - protestas
+- id: diplomacy
+  keywords:
+  - estados unidos
+  - embargo
+  - rusia
+  - china
+  - venezuela
+  - brics
+  - migración
+- id: security
+  keywords:
+  - detenciones
+  - presos políticos
+  - seguridad del estado
+  - apagón
+- id: econ_policy
+  keywords:
+  - apagón
+  - sistema eléctrico
+  - peso cubano
+  - inflación
+  - turismo
+  - mipymes
+  - combustible

@@ -1,0 +1,32 @@
+themes:
+- id: elections
+  keywords:
+  - asean chairmanship
+  - asean summit
+  - east asia summit
+- id: party_gov
+  keywords:
+  - asean secretariat
+  - kao kim hourn
+  - asean centrality
+  - timor-leste accession
+- id: diplomacy
+  keywords:
+  - code of conduct
+  - five-point consensus
+  - myanmar crisis
+  - china-asean
+  - us-asean
+- id: security
+  keywords:
+  - south china sea
+  - maritime security
+  - scam centres
+  - transnational crime
+- id: econ_policy
+  keywords:
+  - rcep
+  - asean trade
+  - supply chain
+  - digital economy framework
+  - power grid

@@ -1,0 +1,40 @@
+themes:
+- id: elections
+  keywords:
+  - palestinian elections
+  - plo
+  - reconciliation
+  - unity government
+- id: party_gov
+  keywords:
+  - palestinian authority
+  - mahmoud abbas
+  - ramallah
+  - fatah
+  - hamas
+  - day after
+- id: diplomacy
+  keywords:
+  - statehood recognition
+  - icj
+  - icc
+  - unrwa
+  - ceasefire talks
+  - two-state
+- id: security
+  keywords:
+  - gaza
+  - west bank
+  - jenin
+  - rafah
+  - airstrike
+  - raid
+  - settler violence
+  - hostages
+- id: econ_policy
+  keywords:
+  - reconstruction
+  - aid corridor
+  - clearance revenues
+  - border crossing
+  - humanitarian

@@ -1,0 +1,43 @@
+themes:
+- id: elections
+  keywords:
+  - transition
+  - élections
+  - référendum
+  - charte de transition
+- id: party_gov
+  keywords:
+  - assimi goïta
+  - ibrahim traoré
+  - tchiani
+  - junte
+  - aes
+  - confédération
+- id: diplomacy
+  keywords:
+  - cedeao
+  - ecowas
+  - russie
+  - africa corps
+  - france
+  - retrait
+  - algérie
+- id: security
+  keywords:
+  - jnim
+  - eigs
+  - terrorisme
+  - attaque
+  - kidal
+  - liptako-gourma
+  - fama
+  - vdp
+- id: econ_policy
+  keywords:
+  - uranium
+  - or
+  - mines
+  - orano
+  - franc cfa
+  - corridor
+  - énergie

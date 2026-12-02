@@ -1,0 +1,38 @@
+themes:
+- id: elections
+  keywords:
+  - élections
+  - conseil électoral
+  - référendum
+  - transition
+- id: party_gov
+  keywords:
+  - conseil présidentiel
+  - cpt
+  - premier ministre
+  - gouvernement
+- id: diplomacy
+  keywords:
+  - caricom
+  - onu
+  - kenya
+  - république dominicaine
+  - états-unis
+  - sanctions
+- id: security
+  keywords:
+  - gangs
+  - viv ansanm
+  - pnh
+  - mss
+  - port-au-prince
+  - kidnapping
+  - insécurité
+- id: econ_policy
+  keywords:
+  - gourde
+  - inflation
+  - port
+  - aéroport
+  - aide humanitaire
+  - déplacés

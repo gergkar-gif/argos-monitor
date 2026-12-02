@@ -1,0 +1,76 @@
+sources:
+- id: granma_cu
+  name: Granma
+  homepage: https://www.granma.cu
+  language: es
+  scope: domestic
+  kind: official
+  governing_body: Central Committee of the Communist Party of Cuba
+  state_affiliated: true
+  notes: Official organ of the Communist Party of Cuba.
+  feeds:
+  - url: https://www.granma.cu/feed
+    category_hint: internal_politics
+- id: cubadebate_cu
+  name: Cubadebate
+  homepage: http://www.cubadebate.cu
+  language: es
+  scope: domestic
+  kind: official
+  governing_body: Cuban state media
+  state_affiliated: true
+  notes: High-volume Cuban state digital news portal.
+  feeds:
+  - url: http://www.cubadebate.cu/feed/
+    category_hint: internal_politics
+- id: catorceymedio_cu
+  name: 14ymedio
+  homepage: https://www.14ymedio.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban journalism
+  state_affiliated: false
+  notes: Independent Havana-founded digital newspaper covering politics, economy,
+    and rights.
+  feeds:
+  - url: https://www.14ymedio.com/rss/
+    category_hint: society
+- id: diariodecuba_cu
+  name: Diario de Cuba
+  homepage: https://diariodecuba.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent diaspora press (Madrid)
+  state_affiliated: false
+  notes: Independent Cuban news covering governance, blackouts, and diaspora.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:diariodecuba.com+when:7d&hl=es&gl=ES&ceid=ES:es
+    category_hint: internal_politics
+- id: gn_cuba_en
+  name: Google News (Cuba EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International English coverage of Cuba.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Cuba+OR+Havana+OR+%22Diaz-Canel%22+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_cuba_es
+  name: Google News (Cuba ES)
+  homepage: https://news.google.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Spanish-language coverage of Cuba.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Cuba+OR+%22La+Habana%22+OR+%22D%C3%ADaz-Canel%22+when%3A7d&hl=es-419&gl=MX&ceid=MX:es-419
+    category_hint: internal_politics
+  aggregator: google_news

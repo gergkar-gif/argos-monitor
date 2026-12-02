@@ -1,0 +1,36 @@
+themes:
+- id: elections
+  keywords:
+  - tribunal electoral
+  - elecciones
+  - asamblea nacional
+- id: party_gov
+  keywords:
+  - mulino
+  - josé raúl mulino
+  - asamblea nacional
+  - martinelli
+  - corrupción
+- id: diplomacy
+  keywords:
+  - canal de panamá
+  - estados unidos
+  - china
+  - darién
+  - migración
+  - mercosur
+- id: security
+  keywords:
+  - darién
+  - narcotráfico
+  - puertos
+  - migración irregular
+- id: econ_policy
+  keywords:
+  - canal de panamá
+  - acp
+  - tránsito
+  - cobre panamá
+  - first quantum
+  - seguro social
+  - grado de inversión

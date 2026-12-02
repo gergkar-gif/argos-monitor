@@ -1,0 +1,33 @@
+themes:
+- id: elections
+  keywords:
+  - national assembly
+  - parliament
+  - constitutional
+- id: party_gov
+  keywords:
+  - sheikh meshal
+  - amir
+  - crown prince
+  - cabinet
+  - citizenship decree
+- id: diplomacy
+  keywords:
+  - gcc
+  - iraq border
+  - durra gas field
+  - khor abdullah
+  - saudi
+- id: security
+  keywords:
+  - gulf security
+  - defence
+  - us bases
+- id: econ_policy
+  keywords:
+  - opec
+  - kpc
+  - oil output
+  - kuwait investment authority
+  - fiscal deficit
+  - public debt law

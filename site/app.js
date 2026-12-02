@@ -338,7 +338,22 @@
     return `#${country.value}/${period.value}/${t}${qPart}`;
   };
   function readHash() {
-    const [c, p, t, q] = location.hash.replace(/^#/, '').split('/');
+    const rawHash = location.hash.replace(/^#/, '');
+    const [hashPath, hashQuery] = rawHash.split('?');
+    pendingStoryKey = null;
+    if (hashQuery) {
+      const sp = new URLSearchParams(hashQuery);
+      if (sp.get('story')) pendingStoryKey = sp.get('story');
+      if (sp.get('watch')) {
+        const incoming = sp.get('watch').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 12);
+        if (incoming.length) {
+          const cur = watched();
+          const merged = [...new Set([...cur, ...incoming])];
+          try { localStorage.setItem('argos.watch', JSON.stringify(merged)); } catch {}
+        }
+      }
+    }
+    const [c, p, t, q] = hashPath.split('/');
     if (c === 'relations') {
       activeTab = 'relations';
       country.value = 'all';
@@ -573,16 +588,32 @@
     if (sh) { sh.classList.remove('open'); sh.hidden = true; }
   }
 
+  let pendingStoryKey = null;
+
+  function storyPermalink(s) {
+    const cid = s.country || country.value || 'vietnam';
+    const per = (current && current.period) || period.value || '7d';
+    const key = s.story_key || s.id;
+    return `${location.origin}${location.pathname}#${cid}/${per}/all?story=${encodeURIComponent(key)}`;
+  }
+
   function buildStoryCitation(s) {
     const title = (s.headline && (s.headline.en_title || T.byText.get(s.headline.title) || s.headline.title)) || '';
+    const orig = (s.headline && s.headline.title && s.headline.title.trim() !== title.trim()) ? s.headline.title : '';
     const dateStr = s.last_seen ? fmtDay.format(new Date(s.last_seen)) : '';
+    const topSrc = (s.sources && s.sources[0]) || {};
+    const alignTag = topSrc.alignment && topSrc.alignment !== 'unrated' ? `, ${topSrc.alignment.replace(/_/g, ' ')}` : '';
+    const primaryTag = s.official_primary ? ' [OFFICIAL PRIMARY]' : (s.evidence === 'OFFICIAL' ? ' [OFFICIAL SOURCE]' : '');
     const lines = [
-      `${title} (${s.headline ? s.headline.source : ''}${dateStr ? `, ${dateStr}` : ''} · ${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')})`,
-      s.headline && s.headline.url ? safeUrl(s.headline.url) : '',
+      `${s.headline ? s.headline.source : ''}${alignTag}${dateStr ? ` (${dateStr})` : ''}${primaryTag} — "${title}"`,
+      orig ? `Original headline: ${orig}` : '',
+      `Corroboration: ${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')}`,
+      s.headline && s.headline.url ? `Source: ${safeUrl(s.headline.url)}` : '',
+      `Argos link: ${storyPermalink(s)}`,
     ];
     const ex = s.excerpts && s.excerpts[0];
     if (ex && ex.text) {
-      lines.push(`"${T.byText.get(ex.text) || ex.text}" — ${ex.source}`);
+      lines.push(`Verbatim quote: "${T.byText.get(ex.text) || ex.text}" — ${ex.source}`);
     }
     return lines.filter(Boolean).join('\n');
   }
@@ -601,7 +632,9 @@
     const scopeParts = present.map(([id, label]) => `${s.by_scope[id]} ${label}`);
     const scopeLine = `${plural(s.independent_sources || 1, 'independent outlet', 'independent outlets')}${scopeParts.length ? ': ' + scopeParts.join(' · ') : ''}`;
     let perspNote = '';
-    if (s.evidence === 'OFFICIAL') {
+    if (s.official_primary) {
+      perspNote = 'Includes a primary statutory document or official ministry/central-bank notice ([OFFICIAL PRIMARY]).';
+    } else if (s.evidence === 'OFFICIAL') {
       perspNote = 'Includes at least one official government or ruling-party outlet ("officially stated", not independently verified).';
     } else if (s.perspectives) {
       const st = s.perspectives.state_share;
@@ -618,7 +651,7 @@
     let showAllSources = rest.length <= 15;
 
     const renderSourceItem = (r) => {
-      const alignLabel = { state_controlled: 'State', pro_government: 'Pro-Gov', pro_fidesz: 'Pro-Fidesz', public_broadcaster: 'Public', independent: 'Independent', opposition: 'Opposition' }[r.alignment];
+      const alignLabel = { official_primary: 'Official Primary', state_controlled: 'State', pro_government: 'Pro-Gov', pro_fidesz: 'Pro-Fidesz', public_broadcaster: 'Public', independent: 'Independent', opposition: 'Opposition' }[r.alignment] || (r.kind === 'official_primary' ? 'Official Primary' : null);
       const biasLabel = { left: 'Left', 'center-left': 'Center-Left', center: 'Center', 'center-right': 'Center-Right', right: 'Right', state_aligned: 'State-aligned' }[r.bias];
       const tag = [alignLabel, biasLabel].filter(Boolean).join(' · ');
       const rDisp = r.en_title || T.byText.get(r.title) || r.title;
@@ -678,6 +711,16 @@
               const btn = e.currentTarget;
               const txt = buildStoryCitation(s);
               navigator.clipboard.writeText(txt).then(() => flashBtn(btn, 'Copied')).catch(() => prompt('Copy citation:', txt));
+            }
+          }),
+          h('button', {
+            type: 'button',
+            class: 'ctrl-btn',
+            text: 'Copy link',
+            onclick: (e) => {
+              const btn = e.currentTarget;
+              const link = storyPermalink(s);
+              navigator.clipboard.writeText(link).then(() => flashBtn(btn, 'Link copied')).catch(() => prompt('Copy story link:', link));
             }
           }),
           h('button', { type: 'button', class: 'ctrl-btn', text: 'Close', onclick: closeStorySheet }))),
@@ -1021,13 +1064,74 @@
           text: `${w} (${pool.filter((s) => matchStory(s, w)).length})`,
           onclick: () => { $('#q').value = w; syncSearchClear(); setHash(hashFor(openTopic)); activeTab === 'home' ? renderHome() : render(false); } }),
         h('button', { type: 'button', class: 'x', 'aria-label': `Stop watching ${w}`, text: '×', onclick: () => setWatched(list.filter((x) => x !== w)) }))),
-      q && !list.includes(q) && h('button', { type: 'button', class: 'more', text: `Watch "${q}"`, onclick: () => setWatched([...list, q]) }));
+      q && !list.includes(q) && h('button', { type: 'button', class: 'more', text: `Watch "${q}"`, onclick: () => setWatched([...list, q]) }),
+      list.length > 0 && h('button', {
+        type: 'button',
+        class: 'more',
+        title: 'Copy shareable watchlist link',
+        text: 'Share watchlist',
+        onclick: (e) => {
+          const btn = e.currentTarget;
+          const base = activeTab === 'home' ? 'home' : (country.value || 'home');
+          const link = `${location.origin}${location.pathname}#${base}?watch=${encodeURIComponent(list.join(','))}`;
+          navigator.clipboard.writeText(link).then(() => flashBtn(btn, 'Link copied')).catch(() => prompt('Copy watchlist link:', link));
+        }
+      }));
+  }
+
+  let archiveOpen = false;
+  const archiveState = { from: '', to: '', allDesks: false, loading: false, error: null, available: true, stories: null };
+
+  async function runArchiveQuery(cid) {
+    archiveState.loading = true;
+    archiveState.error = null;
+    render(false);
+    const params = new URLSearchParams();
+    const qVal = ($('#q').value || '').trim();
+    if (qVal) params.set('q', qVal);
+    if (!archiveState.allDesks && cid && !isRegionId(cid) && cid !== 'all') params.set('country', cid);
+    if (openTopic && openTopic !== 'all') params.set('category', openTopic);
+    if (archiveState.from) params.set('from', archiveState.from);
+    if (archiveState.to) params.set('to', archiveState.to);
+    params.set('limit', '40');
+    try {
+      const res = await fetch(`/api/archive?${params.toString()}`, { cache: 'no-cache' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.available === false) {
+        archiveState.available = false;
+        archiveState.stories = [];
+        archiveState.error = data.error || 'Archive API is unavailable in local preview or until Cloudflare D1 is bound.';
+      } else {
+        archiveState.available = true;
+        archiveState.stories = data.stories || [];
+      }
+    } catch {
+      archiveState.available = false;
+      archiveState.stories = [];
+      archiveState.error = 'Archive API is unavailable in local preview or offline mode.';
+    } finally {
+      archiveState.loading = false;
+      render(false);
+    }
   }
 
   const TOP_ALERTS_LIMIT = 15;
   let showAllAlerts = false;
   const getCrisis = () => { const raw = window.ARGOS_CRISIS; return raw && (raw.countries ? raw : raw.crisis); };
-  const isHotAlert = (i) => /^(Red|Orange|Warning|Alert)$/.test(i.level || '') || /Level [34]/.test(i.title) || /^(GDELT Live Event|ACLED)$/.test(i.kind || '');
+  const getHealth = () => { const raw = window.ARGOS_HEALTH; return raw && raw.countries ? raw : null; };
+  if (!getHealth() && location.protocol !== 'file:') {
+    fetch('data/health.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (d && d.countries) { window.ARGOS_HEALTH = d; if (activeTab === 'country' && current) render(false); }
+    }).catch(() => {});
+  }
+  const isHotAlert = (i) => /^(Red|Orange|Warning|Alert)$/.test(i.level || '') || /Level [34]/.test(i.title) || /^(GDELT Live Event|ACLED)$/.test(i.kind || '') || i.category === 'sanctions' || Boolean(i.diff && i.diff.change === 'UPGRADE');
+  function alertDiffStamp(i) {
+    if (!i || !i.diff) return null;
+    const d = i.diff;
+    if (d.change === 'UPGRADE') return h('span', { class: 'stamp diff-up', text: `LEVEL UPGRADE: ${d.prev_level} -> ${d.new_level}` });
+    if (d.change === 'DOWNGRADE') return h('span', { class: 'stamp diff-down', text: `LEVEL DOWNGRADE: ${d.prev_level} -> ${d.new_level}` });
+    return h('span', { class: 'stamp orange', text: 'ADVISORY UPDATED' });
+  }
   const alertCutoff = (per) => {
     const c = getCrisis();
     const ref = (c && c.generated_at) ? Math.min(Date.now(), new Date(c.generated_at).getTime()) : Date.now();
@@ -1214,7 +1318,9 @@
                       ? h('button', { type: 'button', class: 'stamp country-tag', text: ct.cname, onclick: () => { monitorCountry = ct.cid; setHash(hashFor('all')); renderAlerts(); } })
                       : h('span', { class: 'stamp', text: ct.cname })))),
               h('td', { class: 'meta', text: i.region }),
-              h('td', null, h('span', { class: 'stamp ' + (isHotAlert(i) ? 'red' : 'indigo'), text: i.kind })),
+              h('td', null,
+                h('span', { class: 'stamp ' + (i.category === 'sanctions' ? 'sanctions' : (isHotAlert(i) ? 'red' : 'indigo')), text: i.kind }),
+                alertDiffStamp(i)),
               h('td', { class: 'cell-body' },
                 h('a', { href: safeUrl(i.url), target: '_blank', rel: 'noopener noreferrer', text: i.title }),
                 i.summary && h('p', { class: 'byline', text: i.summary })),
@@ -1226,7 +1332,7 @@
         text: `Show all ${all.length} alerts (${periodLabel})`,
         onclick: () => { showAllAlerts = true; renderAlerts(); }
       }),
-      h('p', { class: 'fine', text: 'Updated 0–24h around the clock. Sources: GDELT 2.0 real-time CAMEO conflict stream (verbatim headline verified), ACLED (optional API), Global Disaster Alert and Coordination System (GDACS Orange/Red), US Geological Survey (USGS M5.0+ earthquakes), NASA Earth Observatory (EONET), United Nations Peace & Security, International Crisis Group, Human Rights Watch (HRW), Long War Journal (LWJ), Médecins Sans Frontières (MSF), UK FCDO, and US Department of State elevated travel advisories.' }),
+      h('p', { class: 'fine', text: 'Updated 0–24h around the clock. Sources: GDELT 2.0 real-time CAMEO conflict stream (verbatim headline verified), ACLED (optional API), Global Disaster Alert and Coordination System (GDACS Orange/Red), US Geological Survey (USGS M5.0+ earthquakes), NASA Earth Observatory (EONET), United Nations Peace & Security, International Crisis Group, Human Rights Watch (HRW), Long War Journal (LWJ), Médecins Sans Frontières (MSF), US OFAC / EU Council / UK OFSI sanctions notices, UK FCDO, and US Department of State travel advisories (with automated change diffs).' }),
     ].filter(Boolean));
   }
 
@@ -2592,6 +2698,23 @@
     const showOrigOn = document.body.classList.contains('show-orig');
     const canToggleOrig = isReg || (countryObj && countryObj.language && countryObj.language !== 'en');
 
+    const healthData = getHealth();
+    const deskHealth = (!isReg && healthData && healthData.countries) ? healthData.countries[country.value] : null;
+    const healthPill = deskHealth && deskHealth.total > 0 && h('span', {
+      class: `health-pill ${deskHealth.status}`,
+      title: `Feed integrity: ${deskHealth.live} live, ${deskHealth.failing} failing, ${deskHealth.zombie} silent (14d+) of ${deskHealth.total} non-aggregator feeds`,
+      text: deskHealth.status === 'healthy'
+        ? `${deskHealth.live}/${deskHealth.total} feeds live`
+        : `${deskHealth.status.toUpperCase()}: ${deskHealth.live}/${deskHealth.total} feeds live`,
+    });
+    const healthBanner = deskHealth && (deskHealth.status === 'degraded' || deskHealth.status === 'critical') && h('div', {
+      class: `health-banner ${deskHealth.status}`,
+      role: 'status',
+    },
+      h('strong', { text: deskHealth.status === 'critical' ? 'Coverage degraded (critical): ' : 'Partial feed degradation: ' }),
+      `${deskHealth.live} of ${deskHealth.total} non-aggregator feeds are live (${deskHealth.failing} failing, ${deskHealth.zombie} silent 14d+). Low story volume on this desk may reflect feed outages rather than quiet ground conditions. `,
+      h('a', { href: '/about#feed-integrity', text: 'View feed integrity report →' }));
+
     results.replaceChildren(...[
       fallbackNotice && h('p', { class: 'notice quiet', text: fallbackNotice }),
       h('header', { class: 'print-head' },
@@ -2603,19 +2726,33 @@
       h('div', { class: 'edition-head' },
         h('div', null,
           h('h1', { class: 'edition-title', text: countryObj.name }),
-          h('p', { class: 'edition-meta', text: `${isReg ? `${countryObj.desks.length} desks · ` : ''}${plural(totalStories, 'story', 'stories')} · ${periodLabel} · updated ${fmtTime.format(updated)}${staleTag}` })),
+          h('p', { class: 'edition-meta' },
+            `${isReg ? `${countryObj.desks.length} desks · ` : ''}${plural(totalStories, 'story', 'stories')} · ${periodLabel} · updated ${fmtTime.format(updated)}${staleTag}`,
+            healthPill && ' · ',
+            healthPill)),
         h('div', { class: 'edition-actions' },
           h('div', { class: 'period-switch', role: 'group', 'aria-label': 'Time window' },
-            ALL_PERIODS.map(([pid, plabel]) => h('button', {
+            [...ALL_PERIODS.map(([pid, plabel]) => h('button', {
               type: 'button',
-              'aria-pressed': String(detectedPeriod === pid),
+              'aria-pressed': String(!archiveOpen && detectedPeriod === pid),
               text: pid === '24h' ? 'Past 24 hours' : 'Past 7 days',
               onclick: () => {
-                if (detectedPeriod === pid) return;
+                archiveOpen = false;
+                if (detectedPeriod === pid) { render(false); return; }
                 if (period.querySelector(`option[value="${pid}"]`)) period.value = pid;
                 research();
               }
-            }))),
+            })),
+            h('button', {
+              type: 'button',
+              'aria-pressed': String(archiveOpen),
+              text: 'Archive',
+              onclick: () => {
+                archiveOpen = !archiveOpen;
+                if (archiveOpen && archiveState.stories === null) runArchiveQuery(country.value);
+                else render(false);
+              }
+            })]),
           canToggleOrig && h('button', {
             type: 'button',
             class: 'ctrl-btn',
@@ -2656,6 +2793,30 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           flashBtn(btn, 'Downloaded!');
         } })),
+      healthBanner,
+      archiveOpen && h('section', { class: 'archive-bar no-print', 'aria-label': 'Historical archive search' },
+        h('div', { class: 'archive-controls' },
+          h('strong', { text: 'Multi-Year Archive (D1)' }),
+          h('label', null, 'From ', h('input', { type: 'date', value: archiveState.from, onchange: (e) => { archiveState.from = e.target.value; } })),
+          h('label', null, 'To ', h('input', { type: 'date', value: archiveState.to, onchange: (e) => { archiveState.to = e.target.value; } })),
+          h('label', { class: 'archive-check' },
+            h('input', { type: 'checkbox', checked: archiveState.allDesks || null, onchange: (e) => { archiveState.allDesks = e.target.checked; } }),
+            ' All desks'),
+          h('button', { type: 'button', class: 'ctrl-btn', text: archiveState.loading ? 'Searching…' : 'Search archive', onclick: () => runArchiveQuery(country.value) })),
+        archiveState.error && h('p', { class: 'fine', text: archiveState.error }),
+        !archiveState.loading && archiveState.available && Array.isArray(archiveState.stories) && (
+          archiveState.stories.length
+            ? h('ul', { class: 'archive-list' }, archiveState.stories.map((s) => h('li', null,
+                h('span', { class: 'stamp', text: (s.last_seen || '').slice(0, 10) }),
+                archiveState.allDesks && s.country && h('span', { class: 'stamp indigo', text: prettyName(s.country) }),
+                h('button', {
+                  type: 'button',
+                  class: 'archive-link',
+                  text: (s.headline && (s.headline.en_title || s.headline.title)) || 'Untitled',
+                  onclick: () => openStorySheet({ ...s, country_name: prettyName(s.country || country.value) }),
+                }),
+                h('span', { class: 'meta', text: `${s.headline ? s.headline.source : ''} · ${plural(s.independent_sources || 1, 'outlet', 'outlets')}` }))))
+            : h('p', { class: 'fine', text: 'No archived stories match these filters.' }))),
       quietAlertStrip,
       watchbar(q),
       tabs,
@@ -2665,6 +2826,12 @@
     ].filter(Boolean));
     paintTranslationBar();
     translatePending();
+    if (pendingStoryKey) {
+      const targetKey = pendingStoryKey;
+      pendingStoryKey = null;
+      const match = (d.stories || []).find((s) => String(s.story_key || '') === targetKey || String(s.id || '') === targetKey);
+      if (match) openStorySheet(match);
+    }
   }
 
   function choose(id) {

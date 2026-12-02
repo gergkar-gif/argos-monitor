@@ -3,30 +3,32 @@
   'use strict';
 
   const REGIONS = [
+    'Multilateral & Institutions',
     'North America', 'Western Europe', 'Central & Southeast Europe', 'Eastern Europe',
     'South Caucasus', 'Middle East', 'Mediterranean', 'Central Asia', 'South Asia',
     'East Asia', 'Southeast Asia', 'Oceania', 'Sub-Saharan Africa', 'South America', 'Central America', 'Caribbean',
   ];
 
   const COUNTRY_REGION = {
+    european_union: 'Multilateral & Institutions', united_nations: 'Multilateral & Institutions', nato: 'Multilateral & Institutions', asean: 'Multilateral & Institutions',
     canada: 'North America', mexico: 'North America', united_states: 'North America',
     belgium: 'Western Europe', denmark: 'Western Europe', finland: 'Western Europe', france: 'Western Europe', germany: 'Western Europe', iceland: 'Western Europe', ireland: 'Western Europe', italy: 'Western Europe', luxembourg: 'Western Europe',
     netherlands: 'Western Europe', norway: 'Western Europe', portugal: 'Western Europe', spain: 'Western Europe', sweden: 'Western Europe', switzerland: 'Western Europe', united_kingdom: 'Western Europe',
     albania: 'Central & Southeast Europe', austria: 'Central & Southeast Europe', bosnia: 'Central & Southeast Europe', bulgaria: 'Central & Southeast Europe', croatia: 'Central & Southeast Europe', czechia: 'Central & Southeast Europe', hungary: 'Central & Southeast Europe', kosovo: 'Central & Southeast Europe', montenegro: 'Central & Southeast Europe', north_macedonia: 'Central & Southeast Europe', poland: 'Central & Southeast Europe', serbia: 'Central & Southeast Europe', slovakia: 'Central & Southeast Europe', slovenia: 'Central & Southeast Europe',
     belarus: 'Eastern Europe', estonia: 'Eastern Europe', latvia: 'Eastern Europe', lithuania: 'Eastern Europe', moldova: 'Eastern Europe', romania: 'Eastern Europe', russia: 'Eastern Europe', ukraine: 'Eastern Europe',
     armenia: 'South Caucasus', azerbaijan: 'South Caucasus', georgia: 'South Caucasus',
-    iran: 'Middle East', iraq: 'Middle East', jordan: 'Middle East', qatar: 'Middle East', saudi_arabia: 'Middle East', syria: 'Middle East', united_arab_emirates: 'Middle East',
-    algeria: 'Mediterranean', cyprus: 'Mediterranean', egypt: 'Mediterranean', greece: 'Mediterranean', israel: 'Mediterranean', lebanon: 'Mediterranean', malta: 'Mediterranean', morocco: 'Mediterranean', turkey: 'Mediterranean',
+    bahrain: 'Middle East', iran: 'Middle East', iraq: 'Middle East', jordan: 'Middle East', kuwait: 'Middle East', oman: 'Middle East', qatar: 'Middle East', saudi_arabia: 'Middle East', syria: 'Middle East', united_arab_emirates: 'Middle East', yemen: 'Middle East',
+    algeria: 'Mediterranean', cyprus: 'Mediterranean', egypt: 'Mediterranean', greece: 'Mediterranean', israel: 'Mediterranean', lebanon: 'Mediterranean', libya: 'Mediterranean', malta: 'Mediterranean', morocco: 'Mediterranean', palestine: 'Mediterranean', tunisia: 'Mediterranean', turkey: 'Mediterranean',
     kazakhstan: 'Central Asia', kyrgyzstan: 'Central Asia', uzbekistan: 'Central Asia',
-    bangladesh: 'South Asia', india: 'South Asia', pakistan: 'South Asia', sri_lanka: 'South Asia',
+    afghanistan: 'South Asia', bangladesh: 'South Asia', india: 'South Asia', pakistan: 'South Asia', sri_lanka: 'South Asia',
     china: 'East Asia', japan: 'East Asia', north_korea: 'East Asia', south_korea: 'East Asia', taiwan: 'East Asia',
     cambodia: 'Southeast Asia', indonesia: 'Southeast Asia', laos: 'Southeast Asia', malaysia: 'Southeast Asia', myanmar: 'Southeast Asia',
     philippines: 'Southeast Asia', singapore: 'Southeast Asia', thailand: 'Southeast Asia', vietnam: 'Southeast Asia',
-    australia: 'Oceania', pacific_islands: 'Oceania',
-    dr_congo: 'Sub-Saharan Africa', east_africa: 'Sub-Saharan Africa', ethiopia: 'Sub-Saharan Africa', kenya: 'Sub-Saharan Africa', nigeria: 'Sub-Saharan Africa', south_africa: 'Sub-Saharan Africa', west_africa: 'Sub-Saharan Africa',
+    australia: 'Oceania', new_zealand: 'Oceania', pacific_islands: 'Oceania',
+    angola: 'Sub-Saharan Africa', dr_congo: 'Sub-Saharan Africa', east_africa: 'Sub-Saharan Africa', ethiopia: 'Sub-Saharan Africa', kenya: 'Sub-Saharan Africa', mozambique: 'Sub-Saharan Africa', nigeria: 'Sub-Saharan Africa', sahel: 'Sub-Saharan Africa', south_africa: 'Sub-Saharan Africa', sudan: 'Sub-Saharan Africa', west_africa: 'Sub-Saharan Africa', zambia: 'Sub-Saharan Africa', zimbabwe: 'Sub-Saharan Africa',
     argentina: 'South America', brazil: 'South America', chile: 'South America', colombia: 'South America', ecuador: 'South America', peru: 'South America', venezuela: 'South America',
-    central_america: 'Central America',
-    caribbean: 'Caribbean',
+    central_america: 'Central America', panama: 'Central America',
+    caribbean: 'Caribbean', cuba: 'Caribbean', haiti: 'Caribbean',
   };
 
   const fold = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/ł/g, 'l').replace(/ı/g, 'i');

@@ -12,8 +12,6 @@ mention:
 - honduras
 - nicaragua
 - costa rica
-- panama
-- panamá
 - ciudad de guatemala
 - san salvador
 - tegucigalpa
@@ -25,7 +23,6 @@ mention:
 - nayib bukele
 - xiomara castro
 - rodrigo chaves
-- josé raúl mulino
 url_sections:
   skip:
   - deportes

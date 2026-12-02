@@ -73,7 +73,11 @@ jobs:
           restore-keys: hf-marian-models-
 
       - name: Collect, analyse and export
-        run: python run.py ingest normalise relevance embed cluster classify policy rank extract normalise excerpts verify translate export crisis trends reddit social watch prune report
+        run: python run.py ingest normalise relevance embed cluster classify policy rank extract normalise excerpts verify translate export health archive crisis trends reddit social watch prune report
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
 
       - name: Save database
         uses: actions/cache/save@v4

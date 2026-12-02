@@ -1,0 +1,39 @@
+themes:
+- id: elections
+  keywords:
+  - presidential election
+  - parliamentary election
+  - hnec
+  - electoral law
+- id: party_gov
+  keywords:
+  - dbeibeh
+  - haftar
+  - house of representatives
+  - high council of state
+  - presidential council
+- id: diplomacy
+  keywords:
+  - unsmil
+  - turkey
+  - egypt
+  - italy
+  - russia
+  - africa corps
+  - migration deal
+- id: security
+  keywords:
+  - lna
+  - militia
+  - clashes
+  - tripoli
+  - border security
+  - arms embargo
+- id: econ_policy
+  keywords:
+  - national oil corporation
+  - noc
+  - sharara
+  - central bank of libya
+  - oil blockade
+  - dinar

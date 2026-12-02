@@ -1,0 +1,49 @@
+id: palestine
+name: Palestine
+region: Mediterranean
+language: en
+abroad_label: Regional & international outlets
+mention:
+- palestine
+- palestinian
+- gaza
+- west bank
+- ramallah
+- rafah
+- khan younis
+- jenin
+- nablus
+- hebron
+- east jerusalem
+- mahmoud abbas
+- palestinian authority
+- hamas
+- fatah
+- unrwa
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:GAZA|RAMALLAH|JENIN|NABLUS|EAST JERUSALEM|PALESTINE)\s*[-–:]\s*
+reddit:
+- palestine
+geo: PS
+aggregator_outlets:
+  domestic:
+  - WAFA
+  - Ma'an News
+  - Palestine Chronicle
+  - Quds News
+  abroad_local:
+  - Al Jazeera
+  - +972 Magazine
+  - Middle East Eye
+  - Al-Monitor
+last_reviewed: '2026-12-02'

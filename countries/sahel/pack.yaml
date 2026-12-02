@@ -1,0 +1,52 @@
+id: sahel
+name: Sahel (Mali, Burkina Faso, Niger)
+region: Sub-Saharan Africa
+language: fr
+abroad_label: Regional African & international outlets
+mention:
+- sahel
+- mali
+- burkina faso
+- niger
+- aes
+- alliance of sahel states
+- alliance des états du sahel
+- bamako
+- ouagadougou
+- niamey
+- assimi goïta
+- goita
+- ibrahim traoré
+- traore
+- abdourahamane tchiani
+- tchiani
+- jnim
+- africa corps
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:BAMAKO|OUAGADOUGOU|NIAMEY|SAHEL)\s*[-–:]\s*
+reddit:
+- sahel
+geo: ML
+aggregator_outlets:
+  domestic:
+  - Studio Tamani
+  - Lefaso.net
+  - ActuNiger
+  - Maliweb
+  - Burkina24
+  abroad_local:
+  - RFI
+  - France 24
+  - Jeune Afrique
+  - Africanews
+last_reviewed: '2026-12-02'

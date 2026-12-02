@@ -1,0 +1,64 @@
+sources:
+- id: wafa_ps
+  name: WAFA News Agency
+  homepage: https://english.wafa.ps
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Palestinian Authority
+  state_affiliated: true
+  notes: Official Palestinian News & Info Agency covering Ramallah, West Bank, and
+    Gaza.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:english.wafa.ps+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: palestine_chronicle_ps
+  name: The Palestine Chronicle
+  homepage: https://www.palestinechronicle.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent diaspora editorial
+  state_affiliated: false
+  notes: English-language Palestinian news and analysis.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:palestinechronicle.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: plus972_ps
+  name: +972 Magazine
+  homepage: https://www.972mag.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Palestinian-Israeli collective
+  state_affiliated: false
+  notes: Investigative journalism on West Bank, Gaza, and human rights.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:972mag.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: society
+- id: gn_palestine_en
+  name: Google News (Palestine EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Gaza, West Bank, and Palestinian affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Palestine+OR+Gaza+OR+%22West+Bank%22+OR+Ramallah+OR+UNRWA+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news
+- id: gn_palestine_ar
+  name: Google News (Palestine AR)
+  homepage: https://news.google.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Arabic-language coverage of Palestine.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86+OR+%D8%BA%D8%B2%D8%A9+OR+%D8%A7%D9%84%D8%B6%D9%81%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9+OR+%D8%B1%D8%A7%D9%85+%D8%A7%D9%84%D9%84%D9%87+when%3A7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+  aggregator: google_news

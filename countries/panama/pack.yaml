@@ -1,0 +1,47 @@
+id: panama
+name: Panama
+region: Central America
+language: es
+abroad_label: Regional & international outlets
+mention:
+- panama
+- panamá
+- panamanian
+- panameño
+- panama canal
+- canal de panamá
+- panama city
+- mulino
+- josé raúl mulino
+- darién
+- darien gap
+- cobre panamá
+- acp
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:PANAMA CITY|CIUDAD DE PANAMÁ|PANAMÁ|PANAMA)\s*[-–:]\s*
+reddit:
+- panama
+geo: PA
+aggregator_outlets:
+  domestic:
+  - La Prensa
+  - Panamá América
+  - TVN Noticias
+  - La Estrella de Panamá
+  - Telemetro
+  abroad_local:
+  - Reuters
+  - AP News
+  - Bloomberg
+  - BBC Mundo
+last_reviewed: '2026-12-02'

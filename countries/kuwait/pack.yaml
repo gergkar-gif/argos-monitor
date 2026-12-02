@@ -1,0 +1,41 @@
+id: kuwait
+name: Kuwait
+region: Middle East
+language: en
+abroad_label: Gulf & international outlets
+mention:
+- kuwait
+- kuwaiti
+- kuwait city
+- sheikh meshal
+- meshal al-ahmad
+- kuna
+- kia
+- kuwait investment authority
+- durra gas field
+- opec
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:KUWAIT CITY|KUWAIT)\s*[-–:]\s*
+reddit:
+- kuwait
+geo: KW
+aggregator_outlets:
+  domestic:
+  - Kuwait Times
+  - Arab Times
+  - KUNA
+  abroad_local:
+  - The National
+  - Al Arabiya
+  - Reuters
+last_reviewed: '2026-12-02'

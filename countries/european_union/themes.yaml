@@ -1,0 +1,41 @@
+themes:
+- id: elections
+  keywords:
+  - european parliament
+  - commission confirmation
+  - eu elections
+- id: party_gov
+  keywords:
+  - european commission
+  - von der leyen
+  - european council
+  - kaja kallas
+  - rule of law
+  - article 7
+- id: diplomacy
+  keywords:
+  - enlargement
+  - eu sanctions
+  - eeas
+  - trade tariffs
+  - transatlantic
+  - china tariffs
+  - ukraine facility
+- id: security
+  keywords:
+  - eu defence
+  - edip
+  - pesco
+  - frontex
+  - schengen
+  - hybrid warfare
+- id: econ_policy
+  keywords:
+  - ecb
+  - eurozone
+  - single market
+  - cbam
+  - ai act
+  - competition
+  - antitrust
+  - draghi

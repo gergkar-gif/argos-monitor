@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Argos Monitor</title>
-<meta name="description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 99 countries, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
+<meta name="description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 121 country and institutional desks, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
 <link rel="canonical" href="https://argosmonitor.uk/about">
 
 <!-- Open Graph / Social -->
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://argosmonitor.uk/about">
 <meta property="og:site_name" content="Argos Monitor">
 <meta property="og:title" content="About · Argos Monitor">
-<meta property="og:description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 99 countries, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
+<meta property="og:description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 121 country and institutional desks, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
 <meta property="og:image" content="https://argosmonitor.uk/assets/og-preview.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://argosmonitor.uk/about">
 <meta name="twitter:title" content="About · Argos Monitor">
-<meta name="twitter:description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 99 countries, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
+<meta name="twitter:description" content="How Argos Monitor works: evidence-first news and crisis monitoring across 121 country and institutional desks, comparing domestic, diaspora, and international coverage with zero LLM summaries.">
 <meta name="twitter:image" content="https://argosmonitor.uk/assets/og-preview.png?v=2">
 
 <!-- JSON-LD Structured Data -->
@@ -31,7 +31,7 @@
   "@type": "AboutPage",
   "name": "About Argos Monitor",
   "url": "https://argosmonitor.uk/about",
-  "description": "How Argos Monitor collects, groups, verifies, and labels news across 99 country desks.",
+  "description": "How Argos Monitor collects, groups, verifies, and labels news across 121 country and institutional desks.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Argos Monitor",
@@ -42,7 +42,7 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=6.2">
+<link rel="stylesheet" href="style.css?v=6.3">
 <style>
   .doc { max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; overflow-wrap: anywhere; }
   @media (max-width: 45.99rem) { .doc { padding: 1.25rem 1rem 3rem; gap: 1.75rem; } }
@@ -125,23 +125,23 @@
       <li><a href="#principles">Core principles</a></li>
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#methodology-details">Labels &amp; methodology</a></li>
-      <li><a href="#sources">Monitored outlets (99 desks)</a></li>
+      <li><a href="#sources">Monitored outlets (121 desks)</a></li>
     </ul>
   </details>
 
   <section>
     <h2>About Argos Monitor</h2>
     <div class="lead-grid">
-      <p class="lead-prose">Argos Monitor tracks news and crisis reporting across 99 countries, placing domestic press, local-language diaspora outlets, and international coverage side by side. Every headline and quote links directly to the original article; nothing is paraphrased or written by an LLM.</p>
+      <p class="lead-prose">Argos Monitor tracks news and crisis reporting across 121 country and multilateral desks, placing domestic press, local-language diaspora outlets, and international coverage side by side. Every headline and quote links directly to the original article; nothing is paraphrased or written by an LLM.</p>
       <aside class="colophon" aria-label="Project summary">
         <dl class="facts">
-          <div><dt>Coverage</dt><dd>99 country desks</dd></div>
-          <div><dt>Sources</dt><dd>2,181 outlets (2,494 feeds)</dd></div>
+          <div><dt>Coverage</dt><dd>121 country &amp; multilateral desks</dd></div>
+          <div><dt>Sources</dt><dd>2,278 outlets (2,592 feeds)</dd></div>
           <div><dt>Refresh</dt><dd>2&times; daily digest · 4h snapshots · 2h alerts</dd></div>
           <div><dt>Translation</dt><dd>15 languages pre-translated + browser</dd></div>
         </dl>
         <p class="author-note">Built by <strong>Károly Gergely</strong> as an open-source press monitor. Automated via GitHub Actions and published as a static site on Cloudflare Pages. <a href="https://github.com/gergkar-gif/argos-monitor" target="_blank" rel="noopener noreferrer">Source on GitHub (MIT)</a>.</p>
-        <p class="fine" style="margin-top:0"><a href="#sources">Browse all 99 country desks &amp; 2,181 outlets &rarr;</a></p>
+        <p class="fine" style="margin-top:0"><a href="#sources">Browse all 121 desks &amp; 2,278 outlets &rarr;</a></p>
       </aside>
     </div>
   </section>
@@ -161,7 +161,7 @@
     <h2>How it works</h2>
     <p>Argos Monitor runs automatically on a fixed schedule: full digests with article extraction and offline headline translation run twice daily, fast feed snapshots update stories every 4 hours, and live crisis alerts refresh every 2 hours around the clock.</p>
     <div class="pipeline">
-      <div class="step"><b>01 · Collect</b><span>Polls 2,494 news feeds across 99 country desks alongside live conflict, disaster, and travel-advisory monitors, filtering out sports, routine weather forecasts, horoscopes, lottery draws, puzzles, TV listings, and &ldquo;on this day&rdquo; filler.</span></div>
+      <div class="step"><b>01 · Collect</b><span>Polls 2,592 news feeds across 121 country and multilateral desks alongside live conflict, sanctions, disaster, and travel-advisory monitors, filtering out sports, routine weather forecasts, horoscopes, lottery draws, puzzles, TV listings, and &ldquo;on this day&rdquo; filler.</span></div>
       <div class="step"><b>02 · Group &amp; deduplicate</b><span>Clusters articles covering the same event across languages, collapses syndicated wire reprints, and counts distinct independent outlets.</span></div>
       <div class="step"><b>03 · Sort &amp; verify</b><span>Sorts stories into six policy areas, elevates elections and fast-rising coverage, and extracts verbatim quotes verified character-for-character against the source article.</span></div>
       <div class="step"><b>04 · Translate &amp; publish</b><span>Pre-translates top non-English headlines in 15 core languages during twice-daily digests (with browser translation for other languages and breaking items) and publishes static briefings with no tracking.</span></div>
@@ -178,7 +178,7 @@
         <div class="pipeline">
           <div class="step">
             <b>Ownership &amp; alignment</b>
-            <span>Outlets are classified as <strong>State-controlled</strong> (statutory agencies and ministry organs), <strong>Pro-government</strong> (private media aligned with the ruling coalition), <strong>Public broadcaster</strong> (chartered public-service media), <strong>Independent</strong> (free of state ownership), <strong>Opposition</strong> (dissident, diaspora, or exile press), or party-aligned where relevant (such as <strong>Pro-Fidesz</strong> in Hungary).</span>
+            <span>Outlets are classified as <strong>Official primary</strong> (statutory ministry, central-bank, and regulatory primary documents), <strong>State-controlled</strong> (statutory agencies and state wires), <strong>Pro-government</strong> (private media aligned with the ruling coalition), <strong>Public broadcaster</strong> (chartered public-service media), <strong>Independent</strong> (free of state ownership), <strong>Opposition</strong> (dissident, diaspora, or exile press), or party-aligned where relevant (such as <strong>Pro-Fidesz</strong> in Hungary).</span>
           </div>
           <div class="step">
             <b>Editorial leaning &amp; factuality</b>
@@ -235,8 +235,8 @@
       <div class="fold-body">
         <div class="pipeline">
           <div class="step">
-            <b>2-hourly live alerts</b>
-            <span>Refreshes around the clock from <strong>GDELT</strong> conflict events, <strong>UN Peace &amp; Security</strong>, <strong>Crisis Group</strong>, <strong>HRW</strong>, <strong>LWJ</strong>, and <strong>MSF</strong> field reports, <strong>US State Dept / UK FCDO</strong> travel advisories, and <strong>GDACS / USGS / NASA EONET</strong> hazard feeds.</span>
+            <b>2-hourly live alerts, sanctions &amp; advisory diffs</b>
+            <span>Refreshes around the clock from <strong>GDELT</strong> conflict events, <strong>UN Peace &amp; Security</strong>, <strong>Crisis Group</strong>, <strong>HRW</strong>, <strong>LWJ</strong>, and <strong>MSF</strong> field reports, <strong>US OFAC / EU Council / UK OFSI</strong> sanctions notices, <strong>US State Dept / UK FCDO</strong> travel advisories (with automated level-change diff tracking), and <strong>GDACS / USGS / NASA EONET</strong> hazard feeds.</span>
           </div>
           <div class="step">
             <b>Conflict &amp; religious sensitivity tracks</b>
@@ -247,6 +247,14 @@
             <span>Public Telegram channel previews, regional Reddit discussions, and Google Trends surges appear in a separate drawer clearly marked unverified and never mix into verified story clusters or outlet counts.</span>
           </div>
         </div>
+      </div>
+    </details>
+
+    <details class="fold" id="feed-integrity">
+      <summary>Automated feed integrity &amp; desk coverage health</summary>
+      <div class="fold-body">
+        <p>Every digest evaluates all non-aggregator feeds as <strong>live</strong>, <strong>zombie</strong> (HTTP 200 but zero new articles for 14+ days), or <strong>failing</strong> (3+ consecutive fetch errors or persistent 403/404/410). Desks below 70% live feeds are flagged <strong>degraded</strong>; desks below 40% or with zero articles in 72 hours are flagged <strong>critical</strong> so analysts never mistake a feed outage for a quiet country.</p>
+        <div id="health-status" style="margin-top: 0.75rem;"><p class="fine">Feed integrity telemetry loads automatically when available.</p></div>
       </div>
     </details>
 
@@ -263,8 +271,8 @@
             <span>Breaking stories between daily digests, other languages, and full quotes can be translated on-device in your browser. The original-language article always remains the authoritative source and is one click away.</span>
           </div>
           <div class="step">
-            <b>Zero tracking</b>
-            <span>Delivered as static HTML, CSS, and vanilla JavaScript on Cloudflare Pages. No cookies, accounts, or analytics; outbound links strip referrer headers.</span>
+            <b>Zero tracking &amp; multi-year D1 archive</b>
+            <span>Live 24h and 7d briefings are delivered as static HTML, CSS, and vanilla JavaScript on Cloudflare Pages with zero cookies, accounts, or analytics. Historical story metadata and verified excerpts (never full article text) sync to a Cloudflare D1 full-text index for multi-year archive search, and entity watchlists can be shared via URL parameters.</span>
           </div>
         </div>
       </div>
@@ -274,9 +282,9 @@
   <section>
     <h2>Monitored outlets &amp; source directory</h2>
     <details class="fold" id="sources">
-      <summary>Browse all 99 country desks and filter 2,181 catalogued sources (2,494 feeds)</summary>
+      <summary>Browse all 121 country &amp; multilateral desks and filter 2,278 catalogued sources (2,592 feeds)</summary>
       <div class="fold-body">
-        <p>Every publication monitored across 99 country desks, classified by reporting scope, alignment, editorial leaning, factuality, and state affiliation.</p>
+        <p>Every publication monitored across 121 desks (including EU, UN, NATO, and ASEAN), classified by reporting scope, alignment, editorial leaning, factuality, and state affiliation.</p>
         <form class="slip notranslate" translate="no" aria-label="Filter sources" onsubmit="event.preventDefault()" style="margin-top: 1rem;">
           <div class="field country-field notranslate" translate="no">
             <label for="s-country-search"><span>Country</span></label>
@@ -302,7 +310,8 @@
 </main>
 <script src="data/index.js?v=20261126T023337Z"></script>
 <script src="data/sources.js?v=20261126T023337Z"></script>
-<script src="shared.js?v=4.9"></script>
+<script src="data/health.js?v=20261126T023337Z"></script>
+<script src="shared.js?v=5.1"></script>
 <script>
 (() => {
   const openHashFold = () => {
@@ -383,6 +392,7 @@
     ) : null;
 
     const formatAlignment = (a) => ({
+      official_primary: 'Official primary',
       state_controlled: 'State-controlled',
       pro_government: 'Pro-government',
       pro_fidesz: 'Pro-Fidesz',
@@ -450,6 +460,29 @@
   scSel.addEventListener('change', render);
   qIn.addEventListener('input', render);
   render();
+
+  const hRoot = document.getElementById('health-status');
+  const hData = window.ARGOS_HEALTH;
+  if (hRoot && hData && hData.summary) {
+    const s = hData.summary;
+    const issues = hData.issues || [];
+    hRoot.replaceChildren(
+      el('div', { class: 'monitor-bar', style: 'margin: 0.25rem 0 0.9rem; padding: 0.65rem 1rem;' },
+        el('div', { style: 'display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;' },
+          el('span', { class: 'health-pill healthy', text: `${s.healthy || 0} healthy desks` }),
+          el('span', { class: 'health-pill degraded', text: `${s.degraded || 0} degraded` }),
+          el('span', { class: 'health-pill critical', text: `${s.critical || 0} critical` }),
+          el('span', { class: 'typed', text: `${(s.live_feeds || 0).toLocaleString()} live / ${(s.failing_feeds || 0).toLocaleString()} failing / ${(s.zombie_feeds || 0).toLocaleString()} silent feeds` }))),
+      issues.length
+        ? el('div', { class: 'desk-wrap' }, el('table', { class: 'desk-table' },
+            el('thead', null, el('tr', null, ['Desk', 'Status', 'Live Feeds', 'Articles (72h)'].map((x) => el('th', { text: x })))),
+            el('tbody', null, issues.slice(0, 25).map((it) => el('tr', null,
+              el('td', { class: 'cell-head', text: it.name || it.country }),
+              el('td', null, el('span', { class: `health-pill ${it.status}`, text: it.status.toUpperCase() })),
+              el('td', { class: 'typed', text: `${it.live}/${it.total}` }),
+              el('td', { class: 'typed', text: String(it.articles_72h || 0) }))))))
+        : el('p', { class: 'fine', text: 'All monitored desks are currently healthy.' }));
+  }
 })();
 </script>
 <script src="data/crisis.js?v=20261126T023337Z"></script>

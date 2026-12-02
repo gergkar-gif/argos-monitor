@@ -1,0 +1,62 @@
+sources:
+- id: euractiv_eu
+  name: Euractiv (EU Politics)
+  homepage: https://www.euractiv.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Mediahuis / Euractiv
+  state_affiliated: false
+  notes: Brussels-based pan-European policy news network.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:euractiv.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: politico_eu_inst
+  name: Politico Europe
+  homepage: https://www.politico.eu
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Axel Springer
+  state_affiliated: false
+  notes: Flagship Brussels institutional, regulatory, and diplomatic reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:politico.eu+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: euobserver_eu
+  name: EUobserver
+  homepage: https://euobserver.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Brussels non-profit
+  state_affiliated: false
+  notes: Independent EU affairs, foreign policy, and rule-of-law reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:euobserver.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: eu_council_primary
+  name: Council of the European Union
+  homepage: https://www.consilium.europa.eu
+  language: en
+  scope: domestic
+  kind: official_primary
+  governing_body: Council of the European Union
+  state_affiliated: true
+  notes: Primary statutory press releases, conclusions, and restrictive measures.
+  feeds:
+  - url: https://www.consilium.europa.eu/en/rss/pressreleases.ashx
+    category_hint: foreign_policy
+- id: gn_eu_intl
+  name: Google News (European Union)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of EU institutions and policy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%22European+Union%22+OR+%22European+Commission%22+OR+%22European+Council%22+policy+OR+sanctions+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

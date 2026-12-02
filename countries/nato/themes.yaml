@@ -1,0 +1,34 @@
+themes:
+- id: elections
+  keywords:
+  - nato summit
+  - ministerial meeting
+- id: party_gov
+  keywords:
+  - mark rutte
+  - north atlantic council
+  - defence spending
+  - gdp target
+- id: diplomacy
+  keywords:
+  - article 5
+  - enlargement
+  - ukraine membership
+  - indo-pacific partners
+  - transatlantic
+- id: security
+  keywords:
+  - deterrence
+  - eastern flank
+  - air policing
+  - baltic
+  - nuclear sharing
+  - missile defence
+  - exercise
+- id: econ_policy
+  keywords:
+  - defence industry
+  - ammunition production
+  - procurement
+  - nspa
+  - defence budget

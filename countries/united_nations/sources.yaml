@@ -1,0 +1,50 @@
+sources:
+- id: un_news_primary
+  name: UN News
+  homepage: https://news.un.org
+  language: en
+  scope: domestic
+  kind: official_primary
+  governing_body: United Nations Department of Global Communications
+  state_affiliated: true
+  notes: Official primary United Nations news service covering UNSC, UNGA, and agencies.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:news.un.org+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: passblue_un
+  name: PassBlue
+  homepage: https://www.passblue.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent UN journalism (New York)
+  state_affiliated: false
+  notes: Independent investigative reporting on the UN Security Council and Secretariat.
+  feeds:
+  - url: https://www.passblue.com/feed/
+    category_hint: foreign_policy
+- id: tnh_un
+  name: The New Humanitarian
+  homepage: https://www.thenewhumanitarian.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Geneva non-profit
+  state_affiliated: false
+  notes: Specialist humanitarian, refugee, and UN agency reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thenewhumanitarian.org+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: society
+- id: gn_un_intl
+  name: Google News (United Nations)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of UN Security Council, ICJ, and multilateral diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%22United+Nations%22+OR+%22Security+Council%22+OR+Guterres+OR+ICJ+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+  aggregator: google_news

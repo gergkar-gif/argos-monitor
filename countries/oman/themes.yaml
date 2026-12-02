@@ -1,0 +1,33 @@
+themes:
+- id: elections
+  keywords:
+  - shura council
+  - majlis al-shura
+  - municipal election
+- id: party_gov
+  keywords:
+  - sultan haitham
+  - royal decree
+  - cabinet
+  - oman vision 2040
+- id: diplomacy
+  keywords:
+  - mediation
+  - iran talks
+  - yemen talks
+  - gcc
+  - badr albusaidi
+- id: security
+  keywords:
+  - strait of hormuz
+  - maritime security
+  - duqm port
+  - yemen border
+- id: econ_policy
+  keywords:
+  - lng
+  - green hydrogen
+  - duqm
+  - sovereign wealth
+  - oman investment authority
+  - oil

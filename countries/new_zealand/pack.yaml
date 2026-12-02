@@ -1,0 +1,47 @@
+id: new_zealand
+name: New Zealand
+region: Oceania
+language: en
+abroad_label: Regional & international outlets
+mention:
+- new zealand
+- aotearoa
+- wellington
+- auckland
+- christchurch
+- luxon
+- christopher luxon
+- winston peters
+- beehive
+- rbnz
+- kiwi
+- five eyes
+- aukus
+- waitangi
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:WELLINGTON|AUCKLAND|CHRISTCHURCH|NEW ZEALAND)\s*[-–:]\s*
+reddit:
+- newzealand
+geo: NZ
+aggregator_outlets:
+  domestic:
+  - RNZ
+  - Stuff
+  - NZ Herald
+  - Newsroom
+  - Interest.co.nz
+  abroad_local:
+  - ABC Australia
+  - The Guardian
+  - Reuters
+last_reviewed: '2026-12-02'

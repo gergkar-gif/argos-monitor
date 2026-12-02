@@ -1,0 +1,50 @@
+sources:
+- id: kuwait_times_kw
+  name: Kuwait Times
+  homepage: https://kuwaittimes.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Kuwait Times Publishing
+  state_affiliated: false
+  notes: First English daily in the Gulf covering Kuwaiti politics and business.
+  feeds:
+  - url: https://kuwaittimes.com/rssFeed/0
+    category_hint: internal_politics
+- id: arab_times_kw
+  name: Arab Times Kuwait
+  homepage: https://www.arabtimesonline.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Al-Seyassah Press
+  state_affiliated: false
+  notes: Kuwait English daily covering governance, decrees, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:arabtimesonline.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: kuna_kw
+  name: Kuwait News Agency (KUNA)
+  homepage: https://www.kuna.net.kw
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: State of Kuwait
+  state_affiliated: true
+  notes: Statutory national news agency of Kuwait.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:kuna.net.kw+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: gn_kuwait_en
+  name: Google News (Kuwait EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Kuwait.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Kuwait+OR+%22Sheikh+Meshal%22+OR+KUNA+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+  aggregator: google_news

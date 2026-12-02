@@ -1,0 +1,46 @@
+id: haiti
+name: Haiti
+region: Caribbean
+language: fr
+abroad_label: Diaspora & international outlets
+mention:
+- haiti
+- haïti
+- haitian
+- haïtien
+- port-au-prince
+- cap-haïtien
+- artibonite
+- cpt
+- conseil présidentiel
+- viv ansanm
+- barbecue
+- mss
+- kenyan police
+- pnh
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:PORT-AU-PRINCE|HAÏTI|HAITI)\s*[-–:]\s*
+reddit:
+- haiti
+geo: HT
+aggregator_outlets:
+  domestic:
+  - Le Nouvelliste
+  - AlterPresse
+  - AyiboPost
+  - Gazette Haiti
+  abroad_local:
+  - The Haitian Times
+  - Miami Herald
+  - Reuters
+last_reviewed: '2026-12-02'

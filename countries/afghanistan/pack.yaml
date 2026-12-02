@@ -1,0 +1,47 @@
+id: afghanistan
+name: Afghanistan
+region: South Asia
+language: en
+abroad_label: Exile & international outlets
+mention:
+- afghanistan
+- afghan
+- kabul
+- kandahar
+- herat
+- mazar-i-sharif
+- taliban
+- islamic emirate
+- akhundzada
+- haqqani
+- muttaqi
+- isis-k
+- iskp
+- durand line
+- unama
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:KABUL|KANDAHAR|AFGHANISTAN)\s*[-–:]\s*
+reddit:
+- afghanistan
+geo: AF
+aggregator_outlets:
+  domestic:
+  - TOLOnews
+  - Khaama Press
+  - Pajhwok
+  - Bakhtar News
+  abroad_local:
+  - Amu TV
+  - Afghanistan International
+  - RFE/RL Azadi
+last_reviewed: '2026-12-02'

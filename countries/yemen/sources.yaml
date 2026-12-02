@@ -1,0 +1,63 @@
+sources:
+- id: almasdar_ye
+  name: Almasdar Online (English)
+  homepage: https://al-masdaronline.net
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni journalists
+  state_affiliated: false
+  notes: Independent Yemeni reporting on governance, conflict, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:al-masdaronline.net+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: yemen_monitor_ye
+  name: Yemen Monitor
+  homepage: https://www.yemenmonitor.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni news network
+  state_affiliated: false
+  notes: Yemeni political and security news monitoring Aden and Sanaa.
+  feeds:
+  - url: https://www.yemenmonitor.com/feed/
+    category_hint: defence_security
+- id: sanaa_center_ye
+  name: Sana'a Center for Strategic Studies
+  homepage: https://sanaacenter.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Yemeni think tank
+  state_affiliated: false
+  notes: Authoritative policy and economic research on Yemen.
+  feeds:
+  - url: https://sanaacenter.org/feed
+    category_hint: foreign_policy
+- id: gn_yemen_en
+  name: Google News (Yemen EN)
+  homepage: https://news.google.com
+  language: en
+  scope: international
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: International coverage of Yemen, Houthis, and Red Sea shipping.
+  feeds:
+  - url: https://news.google.com/rss/search?q=Yemen+OR+Houthi+OR+Sanaa+OR+Aden+OR+%22Red+Sea%22+shipping+when%3A7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+  aggregator: google_news
+- id: gn_yemen_ar
+  name: Google News (Yemen AR)
+  homepage: https://news.google.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Google News
+  state_affiliated: false
+  notes: Arabic-language coverage of Yemen.
+  feeds:
+  - url: https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%8A%D9%85%D9%86+OR+%D8%B5%D9%86%D8%B9%D8%A7%D8%A1+OR+%D8%B9%D8%AF%D9%86+OR+%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86+when%3A7d&hl=ar&gl=SA&ceid=SA:ar
+    category_hint: internal_politics
+  aggregator: google_news

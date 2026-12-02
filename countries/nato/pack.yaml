@@ -1,0 +1,44 @@
+id: nato
+name: NATO
+region: Multilateral & Institutions
+language: en
+abroad_label: Transatlantic & defence outlets
+mention:
+- nato
+- north atlantic treaty
+- mark rutte
+- rutte
+- article 5
+- supreme allied commander
+- saceur
+- ramstein
+- nato summit
+- eastern flank
+- allied
+- defence spending
+url_sections:
+  skip:
+  - sport
+  - sports
+  - football
+  - lifestyle
+  - entertainment
+  - celebrity
+  - deportes
+  - futbol
+excerpt:
+  dateline: ^\s*(?:BRUSSELS|MONS|NATO|RAMSTEIN)\s*[-–:]\s*
+reddit:
+- nato
+geo: BE
+aggregator_outlets:
+  domestic:
+  - NATO Newsroom
+  - Defense News
+  - Breaking Defense
+  - War on the Rocks
+  abroad_local:
+  - Reuters
+  - Politico
+  - Financial Times
+last_reviewed: '2026-12-02'
