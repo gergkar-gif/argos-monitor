@@ -363,3 +363,94 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:theeastafrican.co.ke+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
+- id: iwacu_bi
+  name: Iwacu (Burundi)
+  homepage: https://www.iwacu-burundi.org
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Presse Iwacu Bujumbura
+  state_affiliated: false
+  notes: Burundi's premier independent newspaper covering Bujumbura governance, Great
+    Lakes diplomacy, and macroeconomic policy.
+  feeds:
+  - url: https://www.iwacu-burundi.org/feed/
+    category_hint: internal_politics
+- id: sosmediasburundi_bi
+  name: SOS Médias Burundi
+  homepage: https://www.sosmediasburundi.org
+  language: fr
+  scope: abroad_local
+  kind: media
+  governing_body: SOS Médias Burundi Collective
+  state_affiliated: false
+  notes: Independent Burundian journalist collective reporting on domestic politics,
+    human rights, and regional security.
+  feeds:
+  - url: https://www.sosmediasburundi.org/feed/
+    category_hint: internal_politics
+- id: chimpreports_ug
+  name: ChimpReports (Uganda)
+  homepage: https://chimpreports.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Chimp Media Ltd
+  state_affiliated: false
+  notes: Major independent Kampala digital daily covering Ugandan politics, UPDF regional
+    security deployments, and Great Lakes diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:chimpreports.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: pmldaily_ug
+  name: PML Daily (Uganda)
+  homepage: https://www.pmldaily.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: PML Daily Media Kampala
+  state_affiliated: false
+  notes: Independent Ugandan digital daily reporting on parliamentary affairs, public
+    finance, and East African regional policy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:pmldaily.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: watchdoguganda_ug
+  name: Watchdog Uganda
+  homepage: https://www.watchdoguganda.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Watchdog News Uganda
+  state_affiliated: false
+  notes: Independent Ugandan online news daily covering national politics, courts,
+    and economic governance.
+  feeds:
+  - url: https://www.watchdoguganda.com/feed
+    category_hint: internal_politics
+- id: somaliguardian_so
+  name: Somali Guardian
+  homepage: https://somaliguardian.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Somali Guardian Media
+  state_affiliated: false
+  notes: Independent English-language Somali news outlet covering federal governance,
+    Horn of Africa diplomacy, and security operations.
+  feeds:
+  - url: https://somaliguardian.com/feed/
+    category_hint: internal_politics
+- id: caasimada_so
+  name: Caasimada Online (Somalia)
+  homepage: https://www.caasimada.net
+  language: so
+  scope: domestic
+  kind: media
+  governing_body: Caasimada Media Group
+  state_affiliated: false
+  notes: High-reach independent Somali-language news portal covering Mogadishu federal
+    politics, regional states, and security.
+  feeds:
+  - url: https://www.caasimada.net/feed/
+    category_hint: internal_politics

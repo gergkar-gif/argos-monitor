@@ -98,6 +98,13 @@ class TestPipelineGuards(unittest.TestCase):
             "pacific_islands": 30,
             "west_africa": 30,
         }
+        # Multilateral IGO desks pair official_primary communiques with specialist independent outlets
+        igo_floors = {
+            "asean": 2,
+            "european_union": 3,
+            "nato": 2,
+            "united_nations": 2,
+        }
         deficits = []
         for cid in packs.pack_ids():
             srcs = [s for s in packs.load(cid)["sources"] if not s.get("aggregator")]
@@ -113,7 +120,13 @@ class TestPipelineGuards(unittest.TestCase):
                 if len(parts) > 2 and parts[0] in ("eng", "en", "rus", "ru", "fr", "es", "ar", "vi", "km", "news", "uz", "kz", "hy", "japannews", "english", "khmer"):
                     d = ".".join(parts[1:])
                 doms.add(d or s["id"])
-            floor = cluster_floors.get(cid, 10)
+            if cid in igo_floors:
+                official_primary = [s for s in srcs if s.get("kind") == "official_primary"]
+                if len(official_primary) < 1:
+                    deficits.append((cid, "official_primary", len(official_primary), 1))
+                floor = igo_floors[cid]
+            else:
+                floor = cluster_floors.get(cid, 10)
             if len(doms) < floor:
                 deficits.append((cid, len(doms), floor))
         self.assertEqual(deficits, [], f"Desks below independent publisher floor: {deficits}")

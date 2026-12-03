@@ -350,3 +350,81 @@ sources:
   feeds:
   - url: https://www.elmundo.cr/feed/
     category_hint: internal_politics
+- id: amandala_bz
+  name: Amandala (Belize)
+  homepage: https://amandala.com.bz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Kremandala Organisation
+  state_affiliated: false
+  notes: Belize's leading independent newspaper founded in 1969 covering national
+    governance, territorial diplomacy, and economy.
+  feeds:
+  - url: https://amandala.com.bz/news/feed/
+    category_hint: internal_politics
+- id: breakingbelizenews_bz
+  name: Breaking Belize News
+  homepage: https://www.breakingbelizenews.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Breaking Belize News Media
+  state_affiliated: false
+  notes: Independent Belizean digital daily covering parliamentary affairs, public
+    security, and CARICOM/SICA regional relations.
+  feeds:
+  - url: https://www.breakingbelizenews.com/feed/
+    category_hint: internal_politics
+- id: ticotimes_cr
+  name: The Tico Times (Costa Rica)
+  homepage: https://ticotimes.net
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Tico Times Media
+  state_affiliated: false
+  notes: Historic independent English-language Costa Rican daily founded in 1956 covering
+    Central American governance, environment, and migration.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:ticotimes.net+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: revistafactum_sv
+  name: Revista Factum (El Salvador)
+  homepage: https://www.revistafactum.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Revista Factum (independent investigative digital magazine)
+  state_affiliated: false
+  notes: Award-winning independent Salvadoran investigative journalism magazine covering
+    governance, security state policy, and human rights.
+  feeds:
+  - url: https://www.revistafactum.com/feed/
+    category_hint: internal_politics
+- id: despacho505_ni
+  name: Despacho 505 (Nicaragua)
+  homepage: https://www.despacho505.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Despacho 505 Media (independent newsroom in exile)
+  state_affiliated: false
+  notes: Independent Nicaraguan digital newsroom reporting from exile on state policy,
+    sanctions, and civil liberties.
+  feeds:
+  - url: https://www.despacho505.com/feed/
+    category_hint: internal_politics
+- id: nicaraguainvestiga_ni
+  name: Nicaragua Investiga
+  homepage: https://nicaraguainvestiga.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Nicaragua Investiga Media (independent newsroom in exile)
+  state_affiliated: false
+  notes: Independent Nicaraguan investigative and breaking-news platform operating
+    from exile on governance, corruption, and regional diplomacy.
+  feeds:
+  - url: https://nicaraguainvestiga.com/feed/
+    category_hint: internal_politics

@@ -261,3 +261,172 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:7info.ci+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
+- id: lanouvelletribune_bj
+  name: La Nouvelle Tribune (Benin)
+  homepage: https://lanouvelletribune.info
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: La Nouvelle Tribune Cotonou
+  state_affiliated: false
+  notes: Benin's leading independent daily newspaper covering Cotonou governance,
+    ECOWAS diplomacy, and West African trade.
+  feeds:
+  - url: https://lanouvelletribune.info/feed/
+    category_hint: internal_politics
+- id: beninwebtv_bj
+  name: Benin Web TV (Benin)
+  homepage: https://beninwebtv.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Benin Web TV Media
+  state_affiliated: false
+  notes: Major independent Beninese digital daily covering national politics, regional
+    security, and economic policy.
+  feeds:
+  - url: https://beninwebtv.com/feed/
+    category_hint: internal_politics
+- id: 24haubenin_bj
+  name: 24 Heures au Bénin
+  homepage: https://www.24haubenin.info
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: 24 Heures au Bénin Media
+  state_affiliated: false
+  notes: Independent Beninese continuous news portal covering parliamentary affairs,
+    judicial rulings, and border diplomacy.
+  feeds:
+  - url: https://www.24haubenin.info/spip.php?page=backend
+    category_hint: internal_politics
+- id: icilome_tg
+  name: iciLome (Togo)
+  homepage: https://icilome.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: iciLome Media
+  state_affiliated: false
+  notes: Independent Togolese digital daily covering Lomé constitutional politics,
+    port economy, and ECOWAS relations.
+  feeds:
+  - url: https://icilome.com/feed/
+    category_hint: internal_politics
+- id: guineenews_gn
+  name: Guinéenews (Guinea)
+  homepage: https://guineenews.org
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Guinéenews Conakry
+  state_affiliated: false
+  notes: Guinea's oldest independent digital daily covering Conakry transitional governance,
+    bauxite/iron mining, and regional diplomacy.
+  feeds:
+  - url: https://guineenews.org/feed/
+    category_hint: internal_politics
+- id: mediaguinee_gn
+  name: Médiaguinée (Guinea)
+  homepage: https://mediaguinee.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Médiaguinée Media
+  state_affiliated: false
+  notes: Leading independent Conakry digital newspaper covering Guinean politics,
+    institutional reform, and civil society.
+  feeds:
+  - url: https://mediaguinee.com/feed/
+    category_hint: internal_politics
+- id: africaguinee_gn
+  name: Africaguinee (Guinea)
+  homepage: https://www.africaguinee.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Africaguinee Media Group
+  state_affiliated: false
+  notes: Major independent Guinean news portal covering national governance, security,
+    and West African regional affairs.
+  feeds:
+  - url: https://www.africaguinee.com/feed
+    category_hint: internal_politics
+- id: thepoint_gm
+  name: The Point (The Gambia)
+  homepage: https://thepoint.gm
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: The Point Newspaper Banjul
+  state_affiliated: false
+  notes: The Gambia's premier independent newspaper founded in 1991 covering national
+    governance, courts, and regional diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thepoint.gm+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: standard_gm
+  name: The Standard (The Gambia)
+  homepage: https://standard.gm
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Standard Newspaper Banjul
+  state_affiliated: false
+  notes: Leading independent Gambian daily newspaper covering National Assembly politics,
+    public finance, and human rights.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:standard.gm+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: sierraleonetelegraph_sl
+  name: The Sierra Leone Telegraph
+  homepage: https://www.thesierraleonetelegraph.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Sierra Leone Telegraph Media
+  state_affiliated: false
+  notes: Independent Sierra Leonean news and analysis daily covering Freetown governance,
+    elections, and mining policy.
+  feeds:
+  - url: https://www.thesierraleonetelegraph.com/feed/
+    category_hint: internal_politics
+- id: liberianobserver_lr
+  name: Daily Observer (Liberia)
+  homepage: https://www.liberianobserver.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Liberian Observer Corporation
+  state_affiliated: false
+  notes: Liberia's historic independent daily newspaper founded in 1981 covering Monrovia
+    governance, legislature, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:liberianobserver.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: expressodasilhas_cv
+  name: Expresso das Ilhas (Cabo Verde)
+  homepage: https://expressodasilhas.cv
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Expresso das Ilhas Praia
+  state_affiliated: false
+  notes: Cabo Verde's premier independent newspaper covering Praia parliamentary politics,
+    Atlantic diplomacy, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:expressodasilhas.cv+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: odemocrata_gw
+  name: O Democrata (Guinea-Bissau)
+  homepage: https://www.odemocratagb.com
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Jornal O Democrata Bissau
+  state_affiliated: false
+  notes: Leading independent Guinea-Bissau newspaper covering Bissau governance,
+    ECOWAS mediation, and economic affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:odemocratagb.com+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
