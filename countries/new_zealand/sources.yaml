@@ -49,6 +49,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:stuff.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
     category_hint: internal_politics
+- id: onenews_nz
+  name: 1News (TVNZ)
+  homepage: https://www.1news.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Television New Zealand (public broadcaster)
+  state_affiliated: false
+  notes: New Zealand's national television newsroom.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:1news.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
+- id: thepost_nz
+  name: The Post (Wellington)
+  homepage: https://www.thepost.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Stuff Ltd
+  state_affiliated: false
+  notes: Wellington broadsheet covering parliamentary politics and national policy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thepost.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
+- id: businessdesk_nz
+  name: BusinessDesk NZ
+  homepage: https://businessdesk.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: NZME
+  state_affiliated: false
+  notes: Specialist New Zealand business, markets, and economic policy newsroom.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:businessdesk.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: economics
+- id: nbr_nz
+  name: NBR (National Business Review)
+  homepage: https://www.nbr.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Fourth Estate Holdings
+  state_affiliated: false
+  notes: Independent business, regulation, and political economy coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:nbr.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: economics
+- id: spinoff_nz
+  name: The Spinoff
+  homepage: https://thespinoff.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent New Zealand digital media
+  state_affiliated: false
+  notes: Independent New Zealand analysis, politics, and public affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thespinoff.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: society
+- id: interest_nz
+  name: Interest.co.nz
+  homepage: https://www.interest.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent financial publisher
+  state_affiliated: false
+  notes: Independent New Zealand macroeconomics, RBNZ, housing, and banking news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:interest.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: economics
+- id: odt_nz
+  name: Otago Daily Times
+  homepage: https://www.odt.co.nz
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Allied Press
+  state_affiliated: false
+  notes: New Zealand's oldest daily newspaper covering South Island and national affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:odt.co.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
+- id: waatea_nz
+  name: Waatea News
+  homepage: https://waateanews.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: UMA Broadcasting (Māori media)
+  state_affiliated: false
+  notes: Independent Māori and national political news service.
+  feeds:
+  - url: https://waateanews.com/feed/
+    category_hint: society
+- id: beehive_nz
+  name: Beehive.govt.nz
+  homepage: https://www.beehive.govt.nz
+  language: en
+  scope: domestic
+  kind: official_primary
+  governing_body: New Zealand Government
+  state_affiliated: true
+  notes: Official ministerial and Cabinet press releases of the New Zealand Government.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:beehive.govt.nz+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en
+    category_hint: internal_politics
 - id: gn_nz_intl
   name: Google News (New Zealand)
   homepage: https://news.google.com

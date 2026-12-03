@@ -48,6 +48,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:diariodecuba.com+when:7d&hl=es&gl=ES&ceid=ES:es
     category_hint: internal_politics
+- id: oncubanews_cu
+  name: OnCubaNews
+  homepage: https://oncubanews.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Fuego Enterprises (independent bilingual Cuban newsroom)
+  state_affiliated: false
+  notes: Independent Cuban reporting on economy, diplomacy, and society.
+  feeds:
+  - url: https://oncubanews.com/feed/
+    category_hint: economics
+- id: havanatimes_cu
+  name: Havana Times
+  homepage: https://havanatimes.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban journalism collective
+  state_affiliated: false
+  notes: Independent reporting and commentary from inside Cuba and the diaspora.
+  feeds:
+  - url: https://havanatimes.org/feed/
+    category_hint: society
+- id: periodismodebarrio_cu
+  name: Periodismo de Barrio
+  homepage: https://periodismodebarrio.org
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban investigative journalism
+  state_affiliated: false
+  notes: Investigative Cuban journalism on public services, rights, and governance.
+  feeds:
+  - url: https://periodismodebarrio.org/feed/
+    category_hint: society
+- id: eltoque_cu
+  name: elTOQUE
+  homepage: https://eltoque.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban multimedia newsroom
+  state_affiliated: false
+  notes: Independent Cuban economic data, exchange-rate tracking, and fact-checking.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:eltoque.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: economics
+- id: cibercuba_cu
+  name: CiberCuba
+  homepage: https://www.cibercuba.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban diaspora digital outlet
+  state_affiliated: false
+  notes: High-volume Cuban diaspora news portal covering energy, economy, and migration.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:cibercuba.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: internal_politics
+- id: marti_noticias_cu
+  name: Martí Noticias
+  homepage: https://www.martinoticias.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Office of Cuba Broadcasting (USAGM)
+  state_affiliated: false
+  notes: US-funded Spanish-language news service focused on Cuba.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:martinoticias.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: internal_politics
+- id: adncuba_cu
+  name: ADN Cuba
+  homepage: https://adncuba.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban diaspora media
+  state_affiliated: false
+  notes: Independent Cuban reporting on human rights, politics, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:adncuba.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: society
+- id: cubanet_cu
+  name: CubaNet
+  homepage: https://www.cubanet.org
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban press network (Miami)
+  state_affiliated: false
+  notes: Independent Cuban journalism network founded in 1994.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:cubanet.org+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: internal_politics
+- id: el_estornudo_cu
+  name: El Estornudo
+  homepage: https://revistaelestornudo.com
+  language: es
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Cuban narrative journalism magazine
+  state_affiliated: false
+  notes: Long-form independent Cuban investigative and political journalism.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:revistaelestornudo.com+when:7d&hl=es-419&gl=US&ceid=US:es-419
+    category_hint: society
 - id: gn_cuba_en
   name: Google News (Cuba EN)
   homepage: https://news.google.com

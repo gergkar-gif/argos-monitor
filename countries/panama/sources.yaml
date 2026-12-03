@@ -64,6 +64,78 @@ sources:
   feeds:
   - url: https://www.panamaamerica.com.pa/rss.xml
     category_hint: internal_politics
+- id: el_siglo_pa
+  name: El Siglo (Panamá)
+  homepage: https://www.elsiglo.com.pa
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Grupo Editorial El Siglo y La Estrella (GESE)
+  state_affiliated: false
+  notes: National Panamanian daily covering domestic politics and society.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:elsiglo.com.pa+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: metro_libre_pa
+  name: Metro Libre
+  homepage: https://www.metrolibre.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Independent Panamanian daily
+  state_affiliated: false
+  notes: Panamanian daily covering national governance, courts, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:metrolibre.com+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: eco_tv_pa
+  name: Eco TV Panamá
+  homepage: https://www.ecotvpanama.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Corporación Medcom
+  state_affiliated: false
+  notes: Panamanian political and economic affairs television newsroom.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:ecotvpanama.com+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: capital_financiero_pa
+  name: El Capital Financiero
+  homepage: https://elcapitalfinanciero.com
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Independent Panamanian financial weekly
+  state_affiliated: false
+  notes: Specialist Panamanian financial, maritime, and banking publication.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:elcapitalfinanciero.com+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: economics
+- id: en_segundos_pa
+  name: En Segundos Panamá
+  homepage: https://ensegundos.com.pa
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Independent Panamanian digital newsroom
+  state_affiliated: false
+  notes: Panamanian breaking news and political coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:ensegundos.com.pa+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
+- id: critica_pa
+  name: Crítica (Panamá)
+  homepage: https://www.critica.com.pa
+  language: es
+  scope: domestic
+  kind: media
+  governing_body: Grupo Epasa
+  state_affiliated: false
+  notes: High-circulation Panamanian daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:critica.com.pa+when:7d&hl=es-419&gl=PA&ceid=PA:es-419
+    category_hint: internal_politics
 - id: gn_panama_en
   name: Google News (Panama EN)
   homepage: https://news.google.com

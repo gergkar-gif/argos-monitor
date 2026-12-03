@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://haitiantimes.com/feed/
     category_hint: internal_politics
+- id: haitilibre_ht
+  name: Haiti Libre
+  homepage: https://www.haitilibre.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian news agency
+  state_affiliated: false
+  notes: Daily Haitian news bulletin covering security, diplomacy, and governance.
+  feeds:
+  - url: https://www.haitilibre.com/rss-flash-en.xml
+    category_hint: internal_politics
+- id: vantbefinfo_ht
+  name: Vant Bèf Info
+  homepage: https://vantbefinfo.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian digital press
+  state_affiliated: false
+  notes: Port-au-Prince French-language news agency covering politics and security.
+  feeds:
+  - url: https://vantbefinfo.com/feed/
+    category_hint: internal_politics
+- id: rezonodwes_ht
+  name: Rezo Nòdwès
+  homepage: https://rezonodwes.com
+  language: fr
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Haitian digital newspaper
+  state_affiliated: false
+  notes: Independent Haitian news covering politics, economy, and diaspora.
+  feeds:
+  - url: https://rezonodwes.com/feed/
+    category_hint: internal_politics
+- id: metropole_ht
+  name: Radio Télé Métropole
+  homepage: https://metropole.ht
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian broadcaster
+  state_affiliated: false
+  notes: Leading Port-au-Prince radio and digital newsroom.
+  feeds:
+  - url: https://metropole.ht/feed/
+    category_hint: internal_politics
+- id: gazettehaiti_ht
+  name: Gazette Haiti
+  homepage: https://www.gazettehaiti.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian digital daily
+  state_affiliated: false
+  notes: Haitian political, institutional, and security reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:gazettehaiti.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: lenational_ht
+  name: Le National (Haïti)
+  homepage: https://www.lenational.org
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian daily newspaper
+  state_affiliated: false
+  notes: Port-au-Prince daily covering politics, economy, and culture.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:lenational.org+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: juno7_ht
+  name: Juno7
+  homepage: https://www.juno7.ht
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian digital newsroom
+  state_affiliated: false
+  notes: Haitian breaking news covering governance, policing, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:juno7.ht+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: alterpresse_ht
+  name: AlterPresse
+  homepage: https://www.alterpresse.org
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Groupe Médialternatif
+  state_affiliated: false
+  notes: Independent Haitian alternative press agency focused on rights and governance.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alterpresse.org+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: society
+- id: haiti24_ht
+  name: Haiti24
+  homepage: https://haiti24.net
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Haitian digital press
+  state_affiliated: false
+  notes: French-language Haitian political and security reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:haiti24.net+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
 - id: gn_haiti_en
   name: Google News (Haiti EN)
   homepage: https://news.google.com
