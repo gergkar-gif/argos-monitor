@@ -35,9 +35,9 @@ jobs:
     env:
       ARGOS_SHARD: ${{ matrix.shard }}/4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -67,7 +67,7 @@ jobs:
 
       - name: Restore shard database from Actions cache (fallback)
         if: steps.r2-restore.outputs.hit != 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .argos-data/argos-shard-${{ matrix.shard }}.db
           key: argos-shard-${{ matrix.shard }}-${{ github.run_id }}
@@ -76,7 +76,7 @@ jobs:
       # One-time cold-start migration: seed shard DB from legacy monolithic argos.db if shard DB does not exist yet
       - name: Seed shard database from legacy monolithic cache (first run only)
         if: steps.r2-restore.outputs.hit != 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .argos-data/argos.db
           key: argos-db-seed-${{ github.run_id }}
@@ -92,7 +92,7 @@ jobs:
 
       - name: Restore embedding model
         id: model
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .argos-data/models
           key: e5-small-onnx-v1
@@ -106,7 +106,7 @@ jobs:
           curl -fL --retry 3 --retry-all-errors -o .argos-data/models/multilingual-e5-small/tokenizer.json "$base/tokenizer.json"
 
       - name: Cache Hugging Face models
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cache/huggingface/hub
           key: hf-marian-models-v2
@@ -132,14 +132,14 @@ jobs:
           fi
 
       - name: Save shard database to Actions cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: success()
         with:
           path: .argos-data/argos-shard-${{ matrix.shard }}.db
           key: argos-shard-${{ matrix.shard }}-${{ github.run_id }}
 
       - name: Upload shard site/data artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site-shard-${{ matrix.shard }}
           path: site/data
@@ -150,9 +150,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -160,13 +160,13 @@ jobs:
       - run: pip install pyyaml feedparser trafilatura numpy scikit-learn
 
       - name: Download all 4 shard artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: site-shard-*
           path: .shards
 
       - name: Restore crisis advisory state DB
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .argos-data/argos.db
           key: argos-meta-${{ github.run_id }}
@@ -180,14 +180,14 @@ jobs:
           python run.py merge gate crisis watch
 
       - name: Save crisis advisory state DB
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: success()
         with:
           path: .argos-data/argos.db
           key: argos-meta-${{ github.run_id }}
 
       - name: Save merged site data cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: success()
         with:
           path: site/data

@@ -14,7 +14,7 @@ jobs:
       run:
         working-directory: workers/cron-trigger
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check required secrets
         env:

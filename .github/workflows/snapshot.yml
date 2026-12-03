@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -28,14 +28,14 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Restore database
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .argos-data/argos.db
           key: argos-db-${{ github.run_id }}
           restore-keys: argos-db-
 
       - name: Restore site data cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: site/data
           key: site-data-${{ github.run_id }}
@@ -43,7 +43,7 @@ jobs:
 
       - name: Restore embedding model
         id: model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .argos-data/models
           key: e5-small-onnx-v1
@@ -60,14 +60,14 @@ jobs:
         run: python run.py ingest normalise relevance embed cluster classify policy rank export health gate crisis watch
 
       - name: Save database
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: success()
         with:
           path: .argos-data/argos.db
           key: argos-db-${{ github.run_id }}
 
       - name: Save site data cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: success()
         with:
           path: site/data
