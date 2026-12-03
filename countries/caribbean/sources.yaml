@@ -10,7 +10,7 @@ sources:
   notes: Official communications organ of the Caribbean Community intergovernmental
     organization.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:today.caricom.org+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://today.caricom.org/feed/
     category_hint: foreign_policy
 - id: jamaica_gleaner
   name: The Gleaner (Jamaica)
@@ -246,7 +246,7 @@ sources:
   state_affiliated: false
   notes: Leading Trinidadian television and digital news network covering cabinet policy, maritime security, and commerce.
   feeds:
-  - url: https://www.cnc3.co.tt/feed/
+  - url: https://news.google.com/rss/search?q=site:cnc3.co.tt+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
 
 - id: azp_news_tt

@@ -21,7 +21,7 @@ sources:
   state_affiliated: false
   notes: Breaking political, governance, and rights reporting.
   feeds:
-  - url: https://www.zimlive.com/feed/
+  - url: https://news.google.com/rss/search?q=site:zimlive.com+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
 - id: herald_zw
   name: The Herald (Zimbabwe)
@@ -33,7 +33,7 @@ sources:
   state_affiliated: true
   notes: Flagship Zimbabwean state-controlled daily newspaper.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:herald.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:heraldonline.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
 - id: newsday_zw
   name: NewsDay Zimbabwe

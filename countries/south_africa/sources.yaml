@@ -38,10 +38,7 @@ sources:
     state_affiliated: true
     reprints_vna: false
     feeds:
-      - {url: "https://www.sabcnews.com/sabcnews/politics/feed/", section: Politics, category_hint: internal_politics}
-      - {url: "https://www.sabcnews.com/sabcnews/business/feed/", section: Business, category_hint: economics}
-      - {url: "https://www.sabcnews.com/sabcnews/south-africa/feed/", section: South Africa, category_hint: general}
-      - {url: "https://www.sabcnews.com/sabcnews/feed/", section: Latest, category_hint: general}
+      - {url: "https://news.google.com/rss/search?q=site:sabcnews.com+when:3d&hl=en-ZA&gl=ZA&ceid=ZA:en", section: Latest, category_hint: internal_politics}
 
   - id: sanews
     name: SAnews

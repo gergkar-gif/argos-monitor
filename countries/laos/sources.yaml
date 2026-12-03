@@ -11,8 +11,6 @@ sources:
   feeds:
   - url: https://laotiantimes.com/feed/
     category_hint: internal_politics
-  - url: https://laotiantimes.com/category/business/feed/
-    category_hint: economics
 - id: rfa_lo
   name: Radio Free Asia (Lao)
   homepage: https://www.rfa.org/lao
@@ -60,7 +58,7 @@ sources:
   notes: Open data and investigative journalism platform tracking concession agreements, environmental impact, and energy
     projects in Laos.
   feeds:
-  - url: https://laos.opendevelopmentmekong.net/feed/
+  - url: https://news.google.com/rss/search?q=site:laos.opendevelopmentmekong.net+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
 - id: focus_global_south_laos
   name: Focus on the Global South (Mekong Programme)
@@ -73,7 +71,7 @@ sources:
   notes: Regional research and advocacy institute analyzing infrastructure debt, agrarian transition, and Mekong river ecosystems
     in Laos.
   feeds:
-  - url: https://focusweb.org/feed/
+  - url: https://news.google.com/rss/search?q=site:focusweb.org+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: society
 - id: mekong_institute
   name: Mekong Institute
@@ -241,5 +239,5 @@ sources:
   state_affiliated: false
   notes: "Authoritative Southeast Asian policy analysis journal covering Lao political economy, debt, and ASEAN affairs."
   feeds:
-  - url: https://fulcrum.sg/tag/laos/feed/
+  - url: https://news.google.com/rss/search?q=site:fulcrum.sg+Laos+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
