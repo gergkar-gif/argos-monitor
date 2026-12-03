@@ -58,7 +58,7 @@ sources:
   state_affiliated: false
   notes: Independent Iraqi news agency covering Council of Representatives and provincial governance.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:baghdadtoday.news+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:baghdadtoday.news+when:7d&hl=ar&gl=EG&ceid=EG:ar
     category_hint: internal_politics
 - id: kitabat_iq
   name: Kitabat
@@ -94,7 +94,7 @@ sources:
   state_affiliated: false
   notes: Authoritative independent on-the-ground news organization dedicated to Iraqi energy, politics, and security.
   feeds:
-  - url: https://www.iraqoilreport.com/feed/
+  - url: https://news.google.com/rss/search?q=site:iraqoilreport.com+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
 - id: buratha_news_iq
   name: Buratha News Agency
@@ -155,7 +155,7 @@ sources:
   state_affiliated: false
   notes: Independent Iraqi satellite television network and news portal covering parliamentary politics, security, and governance.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:alsumaria.tv+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:alsumaria.tv+when:7d&hl=ar&gl=EG&ceid=EG:ar
     category_hint: internal_politics
 
 - id: kirkuknow_iq

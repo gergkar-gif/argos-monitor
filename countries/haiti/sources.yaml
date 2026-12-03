@@ -21,7 +21,7 @@ sources:
   state_affiliated: false
   notes: In-depth Haitian reporting on security, politics, and society.
   feeds:
-  - url: https://ayibopost.com/feed/
+  - url: https://news.google.com/rss/search?q=site:ayibopost.com+when:14d&hl=fr&gl=FR&ceid=FR:fr
     category_hint: society
 - id: haitian_times_ht
   name: The Haitian Times

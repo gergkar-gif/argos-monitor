@@ -11,7 +11,7 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:apnews.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
-  - url: https://news.google.com/rss/search?q=site:apnews.com+united_states+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:apnews.com+when:3d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
 - id: politico_us
   name: Politico
@@ -81,7 +81,7 @@ sources:
   state_affiliated: true
   notes: Official US diplomatic releases and spokesperson briefings.
   feeds:
-  - url: https://www.state.gov/rss-feed/press-releases/feed/
+  - url: https://news.google.com/rss/search?q=site:state.gov+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
 - id: bbc_us_canada
   name: BBC News (US & Canada)

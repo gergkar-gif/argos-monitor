@@ -37,7 +37,7 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:gulfnews.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
-  - url: https://news.google.com/rss/search?q=site:gulfnews.com+united_arab_emirates+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:gulfnews.com+when:3d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
 - id: khaleej_times
   name: Khaleej Times
@@ -51,7 +51,7 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:khaleejtimes.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
-  - url: https://news.google.com/rss/search?q=site:khaleejtimes.com+united_arab_emirates+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:khaleejtimes.com+when:3d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
 - id: google_news_uae_politics
   name: Google News (UAE Leadership & Governance)

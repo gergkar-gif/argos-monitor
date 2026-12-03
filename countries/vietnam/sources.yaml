@@ -221,15 +221,8 @@ sources:
   reprints_vna: true
   notes: The main /rss/ page is stale (last updated May 2025). The section feeds below are current.
   feeds:
-  - url: https://vov.vn/rss/chinh-tri.rss
-    section: Chính trị
+  - url: https://news.google.com/rss/search?q=site:vov.vn+when:3d&hl=vi&gl=VN&ceid=VN:vi
     category_hint: internal_politics
-  - url: https://vov.vn/rss/kinh-te.rss
-    section: Kinh tế
-    category_hint: economics
-  - url: https://vov.vn/rss/the-gioi.rss
-    section: Thế giới
-    category_hint: foreign_policy
 - id: baochinhphu
   name: Báo điện tử Chính phủ
   homepage: https://baochinhphu.vn
@@ -338,7 +331,7 @@ sources:
   - url: https://news.google.com/rss/search?q=site:rfi.fr+vietnam+when:7d&hl=en-US&gl=US&ceid=US:en
     section: All
     category_hint: general
-  - url: https://news.google.com/rss/search?q=site:rfi.fr+rfi_vi_2+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://www.rfi.fr/vi/rss
     section: Việt Nam
     category_hint: general
 - id: luatkhoa

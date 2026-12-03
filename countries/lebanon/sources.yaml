@@ -33,7 +33,7 @@ sources:
   state_affiliated: true
   notes: Official statutory wire agency of the Lebanese Republic providing government, judicial, and security communiques.
   feeds:
-  - url: http://nna-leb.gov.lb/en/rss
+  - url: https://news.google.com/rss/search?q=site:nna-leb.gov.lb/en+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
 - id: nna_ar
   name: National News Agency (Arabic)
@@ -45,7 +45,7 @@ sources:
   state_affiliated: true
   notes: Official Arabic-language wire dispatches from the Lebanese Ministry of Information.
   feeds:
-  - url: http://nna-leb.gov.lb/ar/rss
+  - url: https://news.google.com/rss/search?q=site:nna-leb.gov.lb/ar+when:7d&hl=ar&gl=LB&ceid=LB:ar
     category_hint: internal_politics
 - id: beirut_today_lb
   name: Beirut Today
@@ -81,7 +81,7 @@ sources:
   state_affiliated: false
   notes: Longstanding Lebanese monthly economic and policy magazine covering banking restructuring, energy, and fiscal governance.
   feeds:
-  - url: https://executive-magazine.com/feed
+  - url: https://news.google.com/rss/search?q=site:executive-magazine.com+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
 - id: lebanonfiles_lb
   name: Lebanon Files
@@ -117,7 +117,7 @@ sources:
   state_affiliated: false
   notes: Prominent Lebanese legal research and advocacy journalism organization examining judicial independence, corruption, and draft legislation.
   feeds:
-  - url: https://legal-agenda.com/feed/
+  - url: https://news.google.com/rss/search?q=site:legal-agenda.com+when:30d&hl=ar&gl=LB&ceid=LB:ar
     category_hint: internal_politics
 - id: now_lebanon
   name: NOW Lebanon
@@ -167,5 +167,5 @@ sources:
   state_affiliated: false
   notes: "Independent Beirut investigative and analytical media platform covering Lebanese banking crisis, judiciary, and sovereignty."
   feeds:
-  - url: https://news.google.com/rss/search?q=site:megaphone.news+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:megaphone.news+when:14d&hl=ar&gl=LB&ceid=LB:ar
     category_hint: internal_politics

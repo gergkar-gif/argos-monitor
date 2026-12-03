@@ -140,7 +140,7 @@ sources:
   notes: Premier independent Nigerien digital daily covering Niamey governance, uranium/oil
     sector policy, and Sahel security.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:actuniger.com+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:actuniger.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
     category_hint: internal_politics
 - id: nigerdiaspora_ne
   name: Niger Diaspora

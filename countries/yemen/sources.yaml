@@ -21,7 +21,7 @@ sources:
   state_affiliated: false
   notes: Yemeni political and security news monitoring Aden and Sanaa.
   feeds:
-  - url: https://www.yemenmonitor.com/feed/
+  - url: https://news.google.com/rss/search?q=site:yemenmonitor.com+when:7d&hl=ar&gl=YE&ceid=YE:ar
     category_hint: defence_security
 - id: sanaa_center_ye
   name: Sana'a Center for Strategic Studies
@@ -33,7 +33,7 @@ sources:
   state_affiliated: false
   notes: Authoritative policy and economic research on Yemen.
   feeds:
-  - url: https://sanaacenter.org/feed
+  - url: https://news.google.com/rss/search?q=site:sanaacenter.org+when:30d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
 - id: yemenshabab_ye
   name: Yemen Shabab

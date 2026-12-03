@@ -23,7 +23,7 @@ sources:
   notes: Independent Quito digital investigative newsroom specializing in organized crime, energy crisis, and institutional
     reform.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:primicias.ec+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:primicias.ec+when:7d&hl=es-419&gl=EC&ceid=EC:es-419
     category_hint: defence_security
 - id: gnews_ecuador_intl
   name: Google News (Ecuador Security & Energy - International)
@@ -60,7 +60,7 @@ sources:
   state_affiliated: false
   notes: Public and community-oriented broadcaster in Quito covering legislative debates and social movements.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:radiopichincha.com+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://www.radiopichincha.com/feed/
     category_hint: internal_politics
 - id: confirmado_net_ec
   name: Confirmado.net
@@ -72,7 +72,7 @@ sources:
   state_affiliated: false
   notes: Independent digital news portal covering executive accountability and judicial affairs.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:confirmado.net+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://confirmado.net/feed/
     category_hint: internal_politics
 - id: diario_extra_ec
   name: Diario Extra Ecuador
@@ -96,7 +96,7 @@ sources:
   state_affiliated: false
   notes: Coastal and Los Ríos regional news daily reporting on local agricultural economy and security.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:aldia.com.ec+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://aldia.com.ec/feed/
     category_hint: general
 - id: el_mercurio_cuenca_ec
   name: El Mercurio (Cuenca)

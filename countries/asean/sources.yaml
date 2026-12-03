@@ -33,7 +33,7 @@ sources:
   state_affiliated: false
   notes: Indo-Pacific diplomatic and security reporting.
   feeds:
-  - url: https://news.google.com/rss/search?q=site:thediplomat.com/regions/southeast-asia+when:7d&hl=en-US&gl=US&ceid=US:en
+  - url: https://news.google.com/rss/search?q=site:thediplomat.com+ASEAN+when:14d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
 - id: gn_asean_intl
   name: Google News (ASEAN)
