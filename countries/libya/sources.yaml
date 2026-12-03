@@ -35,6 +35,90 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:libyareview.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
+- id: alwasat_ly
+  name: Alwasat Libya
+  homepage: https://alwasat.ly
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan media group
+  state_affiliated: false
+  notes: Leading independent Libyan Arabic daily covering Tripoli, Benghazi, and oil.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alwasat.ly+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: libyaalahrar_ly
+  name: Libya Alahrar
+  homepage: https://libyaalahrar.tv
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Libyan satellite broadcaster
+  state_affiliated: false
+  notes: Arabic-language Libyan television news covering politics, energy, and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:libyaalahrar.tv+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: libyaakhbar_ly
+  name: Libya Akhbar
+  homepage: https://www.libyaakhbar.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan digital press
+  state_affiliated: false
+  notes: Arabic-language Libyan national news covering diplomacy and governance.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:libyaakhbar.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: eanlibya_ly
+  name: Ean Libya
+  homepage: https://www.eanlibya.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan digital newsroom
+  state_affiliated: false
+  notes: Arabic-language Libyan political, security, and economic reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:eanlibya.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: almarsad_ly
+  name: Al-Marsad Libya
+  homepage: https://almarsad.co
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Marsad Libyan newspaper
+  state_affiliated: false
+  notes: Libyan Arabic digital newspaper covering courts, militias, and eastern/western politics.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:almarsad.co+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
+- id: libyaupdate_ly
+  name: Libya Update
+  homepage: https://libyaupdate.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan English digital press
+  state_affiliated: false
+  notes: English-language Libyan reporting on NOC oil exports, diplomacy, and politics.
+  feeds:
+  - url: https://libyaupdate.com/feed/
+    category_hint: economics
+- id: fawasel_ly
+  name: Fawasel Media
+  homepage: https://fawaselmedia.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Libyan digital media
+  state_affiliated: false
+  notes: Independent Arabic Libyan political and human rights coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:fawaselmedia.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
 - id: gn_libya_en
   name: Google News (Libya EN)
   homepage: https://news.google.com

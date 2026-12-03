@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:muscatdaily.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
+- id: alwatan_om
+  name: Al-Watan Oman
+  homepage: https://alwatan.om
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Watan Press (Muscat)
+  state_affiliated: false
+  notes: Oman's oldest Arabic daily newspaper covering diplomacy and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alwatan.om+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: shabiba_om
+  name: Al-Shabiba
+  homepage: https://shabiba.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Muscat Media Group
+  state_affiliated: false
+  notes: Major Omani Arabic daily covering national policy and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:shabiba.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: atheer_om
+  name: Atheer Oman
+  homepage: https://www.atheer.om
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Omani digital newspaper
+  state_affiliated: false
+  notes: Leading Omani Arabic electronic newspaper covering governance and courts.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:atheer.om+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alroya_om
+  name: Al-Roya Oman
+  homepage: https://alroya.om
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Roya Press (Muscat)
+  state_affiliated: false
+  notes: Omani Arabic daily focused on economic diversification and regional diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alroya.om+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: economics
+- id: omandaily_ar_om
+  name: Oman Daily (Arabic)
+  homepage: https://www.omandaily.om
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Oman Establishment for Press
+  state_affiliated: false
+  notes: Major Muscat Arabic daily covering sovereign finance, energy, and trade.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:omandaily.om+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: economics
+- id: arabianstories_om
+  name: The Arabian Stories
+  homepage: https://www.thearabianstories.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Omani English digital press
+  state_affiliated: false
+  notes: English-language Muscat daily covering economy, aviation, and policy.
+  feeds:
+  - url: https://www.thearabianstories.com/feed/
+    category_hint: economics
+- id: omanmoments_om
+  name: Oman Moments
+  homepage: https://omanmoments.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Omani English digital press
+  state_affiliated: false
+  notes: English-language Omani policy, tech, and economic news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:omanmoments.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: oerlive_om
+  name: OERLive
+  homepage: https://www.oerlive.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Oman Economic Review
+  state_affiliated: false
+  notes: Oman's flagship English business, energy, and investment publication.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:oerlive.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: omannews_om
+  name: Oman News Agency (ONA)
+  homepage: https://omannews.gov.om
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Ministry of Information of Oman
+  state_affiliated: true
+  notes: Official state news agency of the Sultanate of Oman.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:omannews.gov.om+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
 - id: gn_oman_en
   name: Google News (Oman EN)
   homepage: https://news.google.com

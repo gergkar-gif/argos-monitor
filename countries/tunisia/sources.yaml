@@ -47,6 +47,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:tap.info.tn+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
+- id: webdo_tn
+  name: Webdo.tn
+  homepage: https://www.webdo.tn
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian digital press
+  state_affiliated: false
+  notes: Independent Tunisian political, economic, and cultural news portal.
+  feeds:
+  - url: https://www.webdo.tn/fr/feed/
+    category_hint: internal_politics
+- id: lapresse_tn
+  name: La Presse de Tunisie
+  homepage: https://lapresse.tn
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: SNIPE (Tunisian public daily)
+  state_affiliated: false
+  notes: Historic Tunis French-language daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:lapresse.tn+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: leaders_tn
+  name: Leaders Tunisia
+  homepage: https://www.leaders.com.tn
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian news magazine
+  state_affiliated: false
+  notes: Tunisian executive politics, diplomacy, and business reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:leaders.com.tn+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: foreign_policy
+- id: inkyfada_tn
+  name: Inkyfada
+  homepage: https://inkyfada.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Al Khatt (independent Tunisian investigative NGO)
+  state_affiliated: false
+  notes: Award-winning Tunisian investigative and data journalism.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:inkyfada.com+when:30d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: society
+- id: mosaiquefm_tn
+  name: Mosaïque FM
+  homepage: https://www.mosaiquefm.net
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian private broadcaster
+  state_affiliated: false
+  notes: Tunisia's highest-reach private radio and digital newsroom.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:mosaiquefm.net+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: realites_tn
+  name: Réalités Tunisia
+  homepage: https://www.realites.com.tn
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian weekly
+  state_affiliated: false
+  notes: Independent Tunisian political and Maghreb affairs magazine.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:realites.com.tn+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: tunisienumerique_tn
+  name: Tunisie Numérique
+  homepage: https://www.tunisienumerique.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian digital newsroom
+  state_affiliated: false
+  notes: High-volume Tunisian breaking news covering economy and politics.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:tunisienumerique.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: internal_politics
+- id: espacemanager_tn
+  name: Espacemanager
+  homepage: https://www.espacemanager.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian economic portal
+  state_affiliated: false
+  notes: Tunisian business, public finance, and political coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:espacemanager.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: economics
+- id: ilboursa_tn
+  name: IlBoursa
+  homepage: https://www.ilboursa.com
+  language: fr
+  scope: domestic
+  kind: media
+  governing_body: Independent Tunisian financial press
+  state_affiliated: false
+  notes: Tunisian stock exchange, central bank, and macroeconomic news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:ilboursa.com+when:7d&hl=fr&gl=FR&ceid=FR:fr
+    category_hint: economics
 - id: gn_tunisia_en
   name: Google News (Tunisia EN)
   homepage: https://news.google.com

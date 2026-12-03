@@ -7,8 +7,7 @@ sources:
   kind: official
   governing_body: Palestinian Authority
   state_affiliated: true
-  notes: Official Palestinian News & Info Agency covering Ramallah, West Bank, and
-    Gaza.
+  notes: Official Palestinian News & Info Agency covering Ramallah, West Bank, and Gaza.
   feeds:
   - url: https://news.google.com/rss/search?q=site:english.wafa.ps+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
@@ -36,6 +35,126 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:972mag.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: society
+- id: maan_ps
+  name: Ma'an News Agency
+  homepage: https://www.maannews.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Ma'an Network (Bethlehem)
+  state_affiliated: false
+  notes: Independent Palestinian wire service covering West Bank, Gaza, and diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:maannews.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: qudsnews_ps
+  name: Quds News Network
+  homepage: https://qudsn.co
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Palestinian digital network
+  state_affiliated: false
+  notes: High-volume Arabic Palestinian breaking news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:qudsn.co+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
+- id: alquds_ps
+  name: Al-Quds Newspaper
+  homepage: https://www.alquds.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Quds Publishing (Jerusalem)
+  state_affiliated: false
+  notes: Largest-circulation Palestinian Arabic daily newspaper founded in 1951.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alquds.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alayyam_ps
+  name: Al-Ayyam Palestine
+  homepage: https://www.al-ayyam.ps
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Ayyam Publishing (Ramallah)
+  state_affiliated: false
+  notes: Major Ramallah Arabic daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:al-ayyam.ps+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: wattan_ps
+  name: Wattan News
+  homepage: https://www.wattan.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Wattan Media Network (Ramallah)
+  state_affiliated: false
+  notes: Independent Palestinian broadcast and digital news network.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:wattan.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: mondoweiss_ps
+  name: Mondoweiss
+  homepage: https://mondoweiss.net
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Center for Economic Research and Social Change
+  state_affiliated: false
+  notes: Independent English reporting on Palestine, Israel, and US Middle East policy.
+  feeds:
+  - url: https://mondoweiss.net/feed/
+    category_hint: foreign_policy
+- id: electronic_intifada_ps
+  name: The Electronic Intifada
+  homepage: https://electronicintifada.net
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Palestinian-focused publication
+  state_affiliated: false
+  notes: Independent English reporting and commentary on Palestinian affairs.
+  feeds:
+  - url: https://electronicintifada.net/rss.xml
+    category_hint: society
+- id: pnn_ps
+  name: Palestine News Network (PNN)
+  homepage: https://english.pnn.ps
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Bethlehem news agency
+  state_affiliated: false
+  notes: Independent English/Arabic Palestinian press agency.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:english.pnn.ps+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: palinfo_ps
+  name: Palestinian Information Center
+  homepage: https://palinfo.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Palestinian Information Center
+  state_affiliated: false
+  notes: Arabic Palestinian news portal covering Gaza and West Bank developments.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:palinfo.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
+- id: amad_ps
+  name: Amad Media
+  homepage: https://www.amad.com.ps
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Palestinian digital press
+  state_affiliated: false
+  notes: Arabic Palestinian political and diplomatic news portal.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:amad.com.ps+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
 - id: gn_palestine_en
   name: Google News (Palestine EN)
   homepage: https://news.google.com

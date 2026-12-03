@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:kuna.net.kw+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
+- id: alqabas_kw
+  name: Al-Qabas
+  homepage: https://www.alqabas.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Dar Al-Qabas (Kuwait)
+  state_affiliated: false
+  notes: Flagship independent Kuwaiti Arabic daily covering politics, oil, and finance.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alqabas.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alrai_kw
+  name: Al-Rai Kuwait
+  homepage: https://www.alraimedia.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Rai Media Group
+  state_affiliated: false
+  notes: Leading Kuwaiti Arabic daily covering governance, Gulf security, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alraimedia.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: aljarida_kw
+  name: Al-Jarida
+  homepage: https://www.aljarida.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Jarida Press (Kuwait)
+  state_affiliated: false
+  notes: Independent Kuwaiti Arabic daily known for political and regional reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:aljarida.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alanba_kw
+  name: Al-Anba Kuwait
+  homepage: https://www.alanba.com.kw
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Dar Al-Anba (Kuwait)
+  state_affiliated: false
+  notes: Major Kuwaiti Arabic daily covering domestic policy and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alanba.com.kw+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: annahar_kw
+  name: Annahar Kuwait
+  homepage: https://www.annaharkw.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Dar Annahar (Kuwait)
+  state_affiliated: false
+  notes: Kuwaiti Arabic daily newspaper covering cabinet decisions and banking.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:annaharkw.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: timeskuwait_kw
+  name: The Times Kuwait
+  homepage: https://timeskuwait.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Kuwaiti English weekly
+  state_affiliated: false
+  notes: English-language Kuwaiti news covering government policy and economy.
+  feeds:
+  - url: https://timeskuwait.com/feed/
+    category_hint: internal_politics
+- id: kuwaitlocal_kw
+  name: Kuwait Local
+  homepage: https://www.kuwaitlocal.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Kuwaiti digital portal
+  state_affiliated: false
+  notes: English-language Kuwaiti daily news and regulatory updates.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:kuwaitlocal.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: society
+- id: kuwaitnews_kw
+  name: Kuwait News
+  homepage: https://kuwaitnews.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Kuwaiti digital press
+  state_affiliated: false
+  notes: Arabic-language Kuwaiti political and economic breaking news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:kuwaitnews.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alaan_kw
+  name: Alaan News Kuwait
+  homepage: https://www.alaan.cc
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Kuwaiti online newspaper
+  state_affiliated: false
+  notes: Kuwait's first independent electronic daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alaan.cc+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
 - id: gn_kuwait_en
   name: Google News (Kuwait EN)
   homepage: https://news.google.com

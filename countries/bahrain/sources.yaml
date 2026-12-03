@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:bna.bh+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: foreign_policy
+- id: alayam_bh
+  name: Al-Ayam Bahrain
+  homepage: https://www.alayam.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Ayam Press (Manama)
+  state_affiliated: false
+  notes: Major Bahraini Arabic daily covering politics, economy, and GCC affairs.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alayam.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: albilad_bh
+  name: Al-Bilad Press
+  homepage: https://albiladpress.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Bilad Press (Manama)
+  state_affiliated: false
+  notes: Bahraini Arabic daily covering parliament, banking, and national policy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:albiladpress.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alwatan_bh
+  name: Al-Watan Bahrain
+  homepage: https://alwatannews.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Al-Watan Press (Manama)
+  state_affiliated: false
+  notes: Bahraini Arabic daily newspaper covering Gulf diplomacy and domestic news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alwatannews.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: akhbaralkhaleej_bh
+  name: Akhbar Al-Khaleej
+  homepage: https://akhbar-alkhaleej.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Akhbar Al-Khaleej (Manama)
+  state_affiliated: false
+  notes: Bahrain's oldest Arabic daily newspaper founded in 1976.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:akhbar-alkhaleej.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: bahrainmirror_bh
+  name: Bahrain Mirror
+  homepage: https://bahrainmirror.com
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Bahraini exile press
+  state_affiliated: false
+  notes: Exile Bahraini news outlet covering opposition politics and human rights.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:bahrainmirror.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: society
+- id: bizbahrain_bh
+  name: BizBahrain
+  homepage: https://www.bizbahrain.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Bahraini business media
+  state_affiliated: false
+  notes: English-language Bahraini banking, fintech, and economic news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:bizbahrain.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: bahrainthisweek_bh
+  name: Bahrain This Week
+  homepage: https://www.bahrainthisweek.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Bahraini English press
+  state_affiliated: false
+  notes: English-language Manama business and community news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:bahrainthisweek.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: gulfinsider_bh
+  name: Gulf Insider
+  homepage: https://www.gulf-insider.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Gulf Insider Media (Bahrain)
+  state_affiliated: false
+  notes: Bahrain-based Gulf business, finance, and regional news magazine.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:gulf-insider.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: bird_bh
+  name: BIRD (Bahrain Rights)
+  homepage: https://birdbh.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Bahrain Institute for Rights and Democracy (London)
+  state_affiliated: false
+  notes: Independent UK-based monitor of Bahraini human rights and legal cases.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:birdbh.org+when:30d&hl=en-US&gl=US&ceid=US:en
+    category_hint: society
 - id: gn_bahrain_en
   name: Google News (Bahrain EN)
   homepage: https://news.google.com

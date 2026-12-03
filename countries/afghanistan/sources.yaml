@@ -47,6 +47,102 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:afintl.com+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
+- id: 8am_af
+  name: 8am Media (Hasht-e Subh)
+  homepage: https://8am.media
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Afghan daily in exile
+  state_affiliated: false
+  notes: Independent Afghan newspaper covering rights, security, and Taliban governance.
+  feeds:
+  - url: https://8am.media/eng/feed/
+    category_hint: internal_politics
+- id: ariananews_af
+  name: Ariana News
+  homepage: https://www.ariananews.af
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Ariana Television Network (Kabul)
+  state_affiliated: false
+  notes: Major Kabul broadcaster covering national news, trade, and regional diplomacy.
+  feeds:
+  - url: https://www.ariananews.af/feed/
+    category_hint: internal_politics
+- id: rukhshana_af
+  name: Rukhshana Media
+  homepage: https://rukhshana.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Afghan women's newsroom
+  state_affiliated: false
+  notes: Independent Afghan journalism reporting on women's rights and society.
+  feeds:
+  - url: https://rukhshana.com/en/feed
+    category_hint: society
+- id: zantimes_af
+  name: Zan Times
+  homepage: https://zantimes.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Afghan investigative newsroom
+  state_affiliated: false
+  notes: Women-led investigative reporting on human rights and governance in Afghanistan.
+  feeds:
+  - url: https://zantimes.com/feed/
+    category_hint: society
+- id: kabulnow_af
+  name: KabulNow
+  homepage: https://kabulnow.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Afghan exile newsroom
+  state_affiliated: false
+  notes: Independent Afghan breaking news covering security, rights, and diplomacy.
+  feeds:
+  - url: https://kabulnow.com/feed/
+    category_hint: internal_politics
+- id: avapress_af
+  name: Afghan Voice Agency (AVA)
+  homepage: https://www.avapress.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Afghan Voice Agency (Kabul)
+  state_affiliated: false
+  notes: Kabul news agency covering politics, regional diplomacy, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:avapress.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
+- id: pajhwok_af
+  name: Pajhwok Afghan News
+  homepage: https://pajhwok.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Pajhwok Afghan News (Kabul)
+  state_affiliated: false
+  notes: Afghanistan's largest independent news agency.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:pajhwok.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: aan_af
+  name: Afghanistan Analysts Network
+  homepage: https://www.afghanistan-analysts.org
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent non-profit policy research group
+  state_affiliated: false
+  notes: In-depth independent research and field reporting on Afghan politics and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:afghanistan-analysts.org+when:30d&hl=en-US&gl=US&ceid=US:en
+    category_hint: foreign_policy
 - id: gn_afghanistan_en
   name: Google News (Afghanistan EN)
   homepage: https://news.google.com

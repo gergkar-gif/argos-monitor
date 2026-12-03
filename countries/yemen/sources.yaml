@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://sanaacenter.org/feed
     category_hint: foreign_policy
+- id: yemenshabab_ye
+  name: Yemen Shabab
+  homepage: https://yemenshabab.net
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Yemeni broadcaster
+  state_affiliated: false
+  notes: Arabic-language Yemeni TV and digital news covering frontlines and governance.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:yemenshabab.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
+- id: marebpress_ye
+  name: Mareb Press
+  homepage: https://marebpress.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni digital daily
+  state_affiliated: false
+  notes: Long-running Yemeni Arabic news portal covering politics and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:marebpress.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: belqees_ye
+  name: Belqees TV
+  homepage: https://belqees.net
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Yemeni satellite channel
+  state_affiliated: false
+  notes: Yemeni Arabic reporting on Red Sea security, conflict, and rights.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:belqees.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
+- id: south24_ye
+  name: South24 Center
+  homepage: https://south24.net
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: South24 Center for News and Studies (Aden)
+  state_affiliated: false
+  notes: Aden-based English/Arabic reporting on southern Yemen and Red Sea shipping.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:south24.net+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: defence_security
+- id: alsahwa_ye
+  name: Al-Sahwa Net
+  homepage: https://alsahwa-yemen.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Yemeni political news portal
+  state_affiliated: false
+  notes: Arabic-language Yemeni political and parliamentary coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alsahwa-yemen.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: yemenfuture_ye
+  name: Yemen Future
+  homepage: https://yemenfuture.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni digital press
+  state_affiliated: false
+  notes: Arabic Yemeni reporting on humanitarian access, UN diplomacy, and conflict.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:yemenfuture.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: foreign_policy
+- id: yemenpress_ye
+  name: Yemen Press
+  homepage: https://yemen-press.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni digital press
+  state_affiliated: false
+  notes: Arabic Yemeni political and regional security coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:yemen-press.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: almushahid_ye
+  name: Al-Mushahid Net
+  homepage: https://almushahid.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Yemeni investigative outlet
+  state_affiliated: false
+  notes: Independent Arabic Yemeni journalism on human rights, press freedom, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:almushahid.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: society
+- id: adentime_ye
+  name: Aden Time
+  homepage: https://aden-tm.net
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Aden digital newspaper
+  state_affiliated: false
+  notes: Aden Arabic daily covering southern Yemen governance, port trade, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:aden-tm.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
 - id: gn_yemen_en
   name: Google News (Yemen EN)
   homepage: https://news.google.com
