@@ -35,6 +35,126 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:angop.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
     category_hint: internal_politics
+- id: jornal_de_angola_ao
+  name: Jornal de Angola
+  homepage: https://www.jornaldeangola.ao
+  language: pt
+  scope: domestic
+  kind: official
+  governing_body: Edições Novembro (state-owned)
+  state_affiliated: true
+  notes: State-owned Angolan national daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:jornaldeangola.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: expansao_ao
+  name: Expansão
+  homepage: https://expansao.co.ao
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Nova Vaga (independent Angolan economic weekly)
+  state_affiliated: false
+  notes: Leading Angolan economic, oil, banking, and public finance weekly.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:expansao.co.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: economics
+- id: opais_ao
+  name: O País (Angola)
+  homepage: https://opais.ao
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Media Nova
+  state_affiliated: false
+  notes: Major Luanda daily newspaper covering national politics and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:opais.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: clubk_ao
+  name: Club-K Angola
+  homepage: https://www.club-k.net
+  language: pt
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Angolan diaspora news portal
+  state_affiliated: false
+  notes: Independent Angolan political and security reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:club-k.net+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: valoreconomico_ao
+  name: Valor Económico (Angola)
+  homepage: https://valoreconomico.co.ao
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan financial weekly
+  state_affiliated: false
+  notes: Angolan financial, energy, and trade policy coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:valoreconomico.co.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: economics
+- id: mercado_ao
+  name: Jornal Mercado (Angola)
+  homepage: https://mercado.co.ao
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan business press
+  state_affiliated: false
+  notes: Luanda business, investment, and infrastructure weekly.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:mercado.co.ao+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: economics
+- id: forbes_lusofona_ao
+  name: Forbes África Lusófona
+  homepage: https://forbesafricalusofona.com
+  language: pt
+  scope: abroad_local
+  kind: media
+  governing_body: Forbes Africa Lusophone edition
+  state_affiliated: false
+  notes: Lusophone African business, infrastructure, and finance journalism.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:forbesafricalusofona.com+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: economics
+- id: imparcialpress_ao
+  name: Imparcial Press
+  homepage: https://imparcialpress.net
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan digital newsroom
+  state_affiliated: false
+  notes: Independent Luanda political and governance coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:imparcialpress.net+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: correiokianda_ao
+  name: Correio da Kianda
+  homepage: https://correiokianda.info
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan digital press
+  state_affiliated: false
+  notes: Angolan political, parliamentary, and provincial news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:correiokianda.info+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: folha8_ao
+  name: Folha 8
+  homepage: https://jornalf8.net
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Angolan opposition weekly
+  state_affiliated: false
+  notes: Independent Angolan political weekly and rights watchdog.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:jornalf8.net+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
 - id: gn_angola_en
   name: Google News (Angola EN)
   homepage: https://news.google.com

@@ -35,6 +35,114 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:cartamz.com+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
     category_hint: internal_politics
+- id: jornalnoticias_mz
+  name: Jornal Notícias (Moçambique)
+  homepage: https://www.jornalnoticias.co.mz
+  language: pt
+  scope: domestic
+  kind: official
+  governing_body: Sociedade do Notícias (state-affiliated)
+  state_affiliated: true
+  notes: Mozambique's oldest state-affiliated daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:jornalnoticias.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: opais_mz
+  name: O País (Moçambique)
+  homepage: https://opais.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Grupo SOICO (independent)
+  state_affiliated: false
+  notes: Leading independent Mozambican Portuguese-language daily.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:opais.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: diarioeconomico_mz
+  name: Diário Económico (Moçambique)
+  homepage: https://www.diarioeconomico.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican business press
+  state_affiliated: false
+  notes: Mozambican finance, LNG, mining, and macroeconomic coverage.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:diarioeconomico.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: economics
+- id: moz360_mz
+  name: 360° Moçambique
+  homepage: https://360mozambique.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican business portal
+  state_affiliated: false
+  notes: English and Portuguese reporting on Mozambican energy, trade, and finance.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:360mozambique.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: integrity_mz
+  name: Integrity Magazine
+  homepage: https://integritymagazine.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican investigative press
+  state_affiliated: false
+  notes: Independent Mozambican reporting on governance, security, and Cabo Delgado.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:integritymagazine.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: evidencias_mz
+  name: Evidências
+  homepage: https://evidencias.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican weekly
+  state_affiliated: false
+  notes: Investigative Mozambican political and anti-corruption weekly.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:evidencias.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: mznews_mz
+  name: MZNews
+  homepage: https://mznews.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican digital newsroom
+  state_affiliated: false
+  notes: Mozambican breaking news on politics, courts, and security.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:mznews.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: folhademaputo_mz
+  name: Folha de Maputo
+  homepage: https://www.folhademaputo.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican digital daily
+  state_affiliated: false
+  notes: Maputo daily covering national politics and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:folhademaputo.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: internal_politics
+- id: verdade_mz
+  name: A Verdade
+  homepage: https://verdade.co.mz
+  language: pt
+  scope: domestic
+  kind: media
+  governing_body: Independent Mozambican weekly
+  state_affiliated: false
+  notes: Independent Maputo weekly covering governance, public health, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:verdade.co.mz+when:7d&hl=pt-PT&gl=PT&ceid=PT:pt-150
+    category_hint: society
 - id: gn_mozambique_en
   name: Google News (Mozambique EN)
   homepage: https://news.google.com

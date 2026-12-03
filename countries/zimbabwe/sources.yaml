@@ -47,6 +47,102 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:newsday.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: economics
+- id: the_standard_zw
+  name: The Standard (Zimbabwe)
+  homepage: https://www.thestandard.co.zw
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Alpha Media Holdings
+  state_affiliated: false
+  notes: Independent Zimbabwean Sunday newspaper covering politics and investigations.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:thestandard.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: zim_independent_zw
+  name: Zimbabwe Independent
+  homepage: https://www.theindependent.co.zw
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Alpha Media Holdings
+  state_affiliated: false
+  notes: Independent Zimbabwean business and political economy weekly.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:theindependent.co.zw+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: economics
+- id: nehanda_radio_zw
+  name: Nehanda Radio
+  homepage: https://nehandaradio.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Zimbabwean diaspora broadcaster
+  state_affiliated: false
+  notes: Independent Zimbabwean political and diaspora news service.
+  feeds:
+  - url: https://nehandaradio.com/feed/
+    category_hint: internal_politics
+- id: pindula_zw
+  name: Pindula News
+  homepage: https://news.pindula.co.zw
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zimbabwean digital newsroom
+  state_affiliated: false
+  notes: High-volume Zimbabwean daily news covering economy, currency, and politics.
+  feeds:
+  - url: https://news.pindula.co.zw/feed/
+    category_hint: internal_politics
+- id: cite_zw
+  name: CITE Zimbabwe
+  homepage: https://cite.org.zw
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Centre for Innovation and Technology (Bulawayo)
+  state_affiliated: false
+  notes: Independent Bulawayo investigative journalism covering Matabeleland and rights.
+  feeds:
+  - url: https://cite.org.zw/feed/
+    category_hint: society
+- id: newzwire_zw
+  name: NewZWire
+  homepage: https://newzwire.live
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zimbabwean digital newsroom
+  state_affiliated: false
+  notes: Independent Zimbabwean business, mining, and policy journalism.
+  feeds:
+  - url: https://newzwire.live/feed/
+    category_hint: economics
+- id: bulawayo24_zw
+  name: Bulawayo24
+  homepage: https://bulawayo24.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Zimbabwean news portal
+  state_affiliated: false
+  notes: Zimbabwean political and regional breaking news.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:bulawayo24.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: zimbabwe_situation_zw
+  name: Zimbabwe Situation
+  homepage: https://www.zimbabwesituation.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Zimbabwean diaspora press
+  state_affiliated: false
+  notes: Long-running Zimbabwean political and economic news digest.
+  feeds:
+  - url: https://www.zimbabwesituation.com/feed/
+    category_hint: internal_politics
 - id: gn_zimbabwe_en
   name: Google News (Zimbabwe EN)
   homepage: https://news.google.com

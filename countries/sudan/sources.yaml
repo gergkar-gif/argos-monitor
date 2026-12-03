@@ -64,6 +64,78 @@ sources:
   feeds:
   - url: https://news.google.com/rss/search?q=site:altaghyeer.info+when:7d&hl=en-US&gl=US&ceid=US:en
     category_hint: internal_politics
+- id: darfur24_sd
+  name: Darfur24
+  homepage: https://www.darfur24.com
+  language: en
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Sudanese journalism network
+  state_affiliated: false
+  notes: Independent reporting on Darfur, civil war fronts, and humanitarian crisis.
+  feeds:
+  - url: https://www.darfur24.com/en/feed/
+    category_hint: defence_security
+- id: alnilin_sd
+  name: Al-Nilin
+  homepage: https://www.alnilin.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Sudanese Arabic digital press
+  state_affiliated: false
+  notes: High-volume Arabic-language Sudanese news portal covering politics and conflict.
+  feeds:
+  - url: https://www.alnilin.com/feed
+    category_hint: internal_politics
+- id: almashhad_sudani_sd
+  name: Al-Mashhad Al-Sudani
+  homepage: https://www.almashhadalsudani.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Sudanese Arabic digital press
+  state_affiliated: false
+  notes: Arabic-language Sudanese news covering conflict, economy, and diplomacy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:almashhadalsudani.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: alrakoba_sd
+  name: Al-Rakoba
+  homepage: https://www.alrakoba.net
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Sudanese Arabic news portal
+  state_affiliated: false
+  notes: Long-running independent Sudanese Arabic political and conflict portal.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:alrakoba.net+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: sudanakhbar_sd
+  name: Sudan Akhbar
+  homepage: https://www.sudanakhbar.com
+  language: ar
+  scope: domestic
+  kind: media
+  governing_body: Independent Sudanese Arabic digital press
+  state_affiliated: false
+  notes: Arabic-language Sudanese breaking news covering war fronts and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:sudanakhbar.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: internal_politics
+- id: medameek_sd
+  name: Medameek (Sudan)
+  homepage: https://medameek.com
+  language: ar
+  scope: abroad_local
+  kind: media
+  governing_body: Independent Sudanese democratic press
+  state_affiliated: false
+  notes: Independent Arabic-language Sudanese journalism on civil movements and conflict.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:medameek.com+when:7d&hl=ar&gl=EG&ceid=EG:ar
+    category_hint: defence_security
 - id: suna_sd
   name: Sudan News Agency (SUNA)
   homepage: https://suna-sd.net

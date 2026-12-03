@@ -35,6 +35,102 @@ sources:
   feeds:
   - url: https://www.mwebantu.com/feed/
     category_hint: society
+- id: zambian_observer_zm
+  name: Zambian Observer
+  homepage: https://zambianobserver.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital press
+  state_affiliated: false
+  notes: Independent Zambian political and national breaking news.
+  feeds:
+  - url: https://zambianobserver.com/feed/
+    category_hint: internal_politics
+- id: zambia_monitor_zm
+  name: Zambia Monitor
+  homepage: https://www.zambiamonitor.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital newsroom
+  state_affiliated: false
+  notes: Zambian politics, trade, and macroeconomic coverage.
+  feeds:
+  - url: https://www.zambiamonitor.com/feed/
+    category_hint: economics
+- id: zambian_business_times_zm
+  name: Zambian Business Times
+  homepage: https://zambianbusinesstimes.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian financial press
+  state_affiliated: false
+  notes: Specialist Zambian mining, finance, and economic policy news.
+  feeds:
+  - url: https://zambianbusinesstimes.com/feed/
+    category_hint: economics
+- id: daily_nation_zm
+  name: Daily Nation Zambia
+  homepage: https://dailynationzambia.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian daily newspaper
+  state_affiliated: false
+  notes: Lusaka independent daily covering parliament, courts, and economy.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:dailynationzambia.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: zambian_eye_zm
+  name: Zambian Eye
+  homepage: https://zambianeye.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital newspaper
+  state_affiliated: false
+  notes: Independent Zambian elections, governance, and national reporting.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:zambianeye.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: diamond_tv_zm
+  name: Diamond TV Zambia
+  homepage: https://diamondtvzambia.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian television broadcaster
+  state_affiliated: false
+  notes: Private Zambian television newsroom covering politics and society.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:diamondtvzambia.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: zambia24_zm
+  name: Zambia24
+  homepage: https://zambia24.com
+  language: en
+  scope: domestic
+  kind: media
+  governing_body: Independent Zambian digital press
+  state_affiliated: false
+  notes: Zambian national and business news portal.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:zambia24.com+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
+- id: zambia_daily_mail_zm
+  name: Zambia Daily Mail
+  homepage: https://www.daily-mail.co.zm
+  language: en
+  scope: domestic
+  kind: official
+  governing_body: Government of Zambia (state-owned)
+  state_affiliated: true
+  notes: State-owned Zambian daily newspaper.
+  feeds:
+  - url: https://news.google.com/rss/search?q=site:daily-mail.co.zm+when:7d&hl=en-US&gl=US&ceid=US:en
+    category_hint: internal_politics
 - id: gn_zambia_en
   name: Google News (Zambia EN)
   homepage: https://news.google.com
