@@ -2273,7 +2273,7 @@
           }, 'World Directory', h('span', { class: 'n', text: String(allDesks.length) }))),
         regionPickerEl),
       h('span', { class: 'home-deck-meta' },
-        `Updated ${fmtUpdated(hm.generated_at)}`,
+        `Past 24 hours · Updated ${fmtUpdated(hm.generated_at)}`,
         q && [' · ', h('button', { type: 'button', class: 'desk-link', text: 'Clear search', onclick: clearSearch })]));
 
     const crisisBlock = allAlerts.length > 0 && h('section', { class: 'crisis-strip crisis-inline', 'aria-labelledby': 'home-alerts-heading' },
@@ -2308,7 +2308,7 @@
             h('th', { text: '24h' }),
             h('th', { text: '7d' }),
             h('th', { text: 'Signals' }),
-            h('th', { text: 'Lead story (7d)' }))),
+            h('th', { text: 'Lead story (24h)' }))),
           h('tbody', null, desks.map((d) => {
             const sigs = [];
             if (d.nAlerts) sigs.push(h('span', { class: 'stamp red', text: `${d.nAlerts} alert${d.nAlerts > 1 ? 's' : ''}` }));

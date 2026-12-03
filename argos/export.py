@@ -688,8 +688,11 @@ def _home_themes(briefing_pool, pool):
 
 
 def _home(now, countries):
-    """Build a compact cross-country overview (site/data/home.json) so the front page stays fast at 100+ countries."""
-    pool, briefing_pool, desks = [], [], []
+    """Build a compact cross-country overview (site/data/home.json) so the front page stays fast at 100+ countries.
+    Today's Briefing (themes, story_bank, most_reported, growing, elections) uses strictly 24h stories so
+    old multi-day spikes cannot linger on the front page; Disasters/Violence monitor presets retain 7d stories
+    so their 7d window toggle stays populated."""
+    pool_24h, briefing_24h, pool_7d, desks = [], [], [], []
     for c in countries:
         cid = c["id"]
         reg = c.get("region", "Other")
@@ -700,8 +703,8 @@ def _home(now, countries):
         surging = 0
         elections_n = 0
         intl_pickups = 0
-        country_stories = []
-        for s in d7["stories"]:
+        country_24h = []
+        for s in d24["stories"]:
             if _is_low_sport_story(s):
                 continue
             d_type = _classify_disaster(s)
@@ -713,14 +716,25 @@ def _home(now, countries):
                 elections_n += 1
             if delta.get("scope_shift"):
                 intl_pickups += 1
-            country_stories.append({
+            country_24h.append({
                 **s, "country": cid, "country_name": c["name"], "region": reg,
                 "disaster_type": d_type, "violence_type": v_type,
                 "excerpts": s.get("excerpts", [])[:1], "sources": s.get("sources", [])[:3],
             })
-        pool.extend(country_stories)
-        briefing_pool.extend(_cluster_country_elections(country_stories))
-        top = _pick_desk_lead(d7["stories"])
+        pool_24h.extend(country_24h)
+        briefing_24h.extend(_cluster_country_elections(country_24h))
+        for s in d7["stories"]:
+            if _is_low_sport_story(s):
+                continue
+            d_type = _classify_disaster(s)
+            v_type = _classify_violence(s)
+            if d_type or v_type:
+                pool_7d.append({
+                    **s, "country": cid, "country_name": c["name"], "region": reg,
+                    "disaster_type": d_type, "violence_type": v_type,
+                    "excerpts": s.get("excerpts", [])[:1], "sources": s.get("sources", [])[:3],
+                })
+        top = _pick_desk_lead(d24["stories"]) or _pick_desk_lead(d7["stories"])
         desks.append({
             "id": cid, "name": c["name"], "region": reg,
             "stories_24h": sum(d24.get("totals", {}).values()) or len(d24["stories"]),
@@ -740,23 +754,24 @@ def _home(now, countries):
             } if top else None,
         })
     most = _top_global_and_regional(
-        briefing_pool, lambda s: (s.get("category") != "other", round(_norm_breadth(s), 4), s.get("score") or 0.0), 8, r_limit=3, c_limit=2)
+        briefing_24h, lambda s: (s.get("category") != "other", round(_norm_breadth(s), 4), s.get("score") or 0.0), 8, r_limit=3, c_limit=2)
     growing = _top_global_and_regional(
-        (s for s in briefing_pool if (s.get("last_24h") or 0) >= 2 and (s.get("independent_sources") or 0) >= 2),
+        (s for s in briefing_24h if (s.get("last_24h") or 0) >= 2 and (s.get("independent_sources") or 0) >= 2),
         lambda s: (s.get("category") != "other", round(_norm_velocity_24h(s), 4), round(_norm_breadth(s), 4), s.get("score") or 0.0), 6, r_limit=3, c_limit=2)
     elections = _top_global_and_regional(
-        (s for s in briefing_pool if _is_election(s)),
+        (s for s in briefing_24h if _is_election(s)),
         lambda s: (round(_norm_breadth(s), 4), s.get("score") or 0.0), 6, r_limit=3, c_limit=1)
+    event_pool = pool_7d or pool_24h
     disasters = _top_global_and_regional(
-        (s for s in pool if s.get("disaster_type")),
+        (s for s in event_pool if s.get("disaster_type")),
         lambda s: (round(_norm_breadth(s), 4), (s.get("last_24h") or 0) > 0, s.get("score") or 0.0), 12, r_limit=5, c_limit=2)
-    multi_viol = [s for s in pool if s.get("violence_type") and (s.get("independent_sources") or 0) >= 2]
-    viol_src = multi_viol if len(multi_viol) >= 3 else [s for s in pool if s.get("violence_type")]
+    multi_viol = [s for s in event_pool if s.get("violence_type") and (s.get("independent_sources") or 0) >= 2]
+    viol_src = multi_viol if len(multi_viol) >= 3 else [s for s in event_pool if s.get("violence_type")]
     violent = _top_global_and_regional(
         viol_src,
         lambda s: (round(_norm_breadth(s), 4), (s.get("last_24h") or 0) > 0, s.get("score") or 0.0), 12, r_limit=5, c_limit=2)
-    theme_sections, story_bank = _home_themes(briefing_pool, pool)
-    return {"generated_at": now, "desks": desks, "most_reported": most, "abroad_only": [],
+    theme_sections, story_bank = _home_themes(briefing_24h, pool_24h)
+    return {"generated_at": now, "window": "24h", "desks": desks, "most_reported": most, "abroad_only": [],
             "growing": growing, "elections": elections, "disasters": disasters, "violent_events": violent,
             "themes": theme_sections, "story_bank": story_bank}
 

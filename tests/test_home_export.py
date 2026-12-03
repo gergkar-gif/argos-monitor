@@ -130,9 +130,9 @@ class HomeExportTests(unittest.TestCase):
             s_spam["headline"]["source"] = "Universitat de Barcelona"
             s_sport = _story("sport1", category="society", score=20.0, outlets=8, last_24h=10, themes=["Sport and entertainment"])
             s_real = _story("real1", category="foreign_policy", score=15.0, outlets=5, last_24h=4)
-            d7 = {"totals": {"foreign_policy": 2, "society": 1}, "stories": [s_spam, s_sport, s_real]}
-            (data_dir / "turkey-7d.json").write_text(json.dumps(d7), encoding="utf8")
-            (data_dir / "turkey-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
+            d24 = {"totals": {"foreign_policy": 2, "society": 1}, "stories": [s_spam, s_sport, s_real]}
+            (data_dir / "turkey-7d.json").write_text(json.dumps(d24), encoding="utf8")
+            (data_dir / "turkey-24h.json").write_text(json.dumps(d24), encoding="utf8")
             with patch.object(export, "SITE_DATA", data_dir):
                 home = export._home("2026-11-16T00:00:00+00:00", [{"id": "turkey", "name": "Turkey", "region": "Mediterranean"}])
             self.assertEqual([s["id"] for s in home["most_reported"]], ["real1"])
@@ -151,16 +151,12 @@ class HomeExportTests(unittest.TestCase):
             spain_non_elec = _story("es_econ", category="economy", score=12.0, outlets=6, last_24h=4, themes=["Economy"])
             malaysia_elec = _story("my_e0", category="internal_politics", score=11.0, outlets=4, last_24h=3,
                                    themes=["Elections and political campaigns"])
-            (data_dir / "spain-7d.json").write_text(
-                json.dumps({"totals": {"internal_politics": 7, "economy": 1}, "stories": spain_elec + [spain_non_elec]}),
-                encoding="utf8",
-            )
-            (data_dir / "spain-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
-            (data_dir / "malaysia-7d.json").write_text(
-                json.dumps({"totals": {"internal_politics": 1}, "stories": [malaysia_elec]}),
-                encoding="utf8",
-            )
-            (data_dir / "malaysia-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
+            es_payload = json.dumps({"totals": {"internal_politics": 7, "economy": 1}, "stories": spain_elec + [spain_non_elec]})
+            my_payload = json.dumps({"totals": {"internal_politics": 1}, "stories": [malaysia_elec]})
+            (data_dir / "spain-7d.json").write_text(es_payload, encoding="utf8")
+            (data_dir / "spain-24h.json").write_text(es_payload, encoding="utf8")
+            (data_dir / "malaysia-7d.json").write_text(my_payload, encoding="utf8")
+            (data_dir / "malaysia-24h.json").write_text(my_payload, encoding="utf8")
 
             with patch.object(export, "SITE_DATA", data_dir), patch.object(export, "_desk_outlet_scale", return_value=20):
                 home = export._home("2026-11-16T00:00:00+00:00", [
@@ -196,10 +192,12 @@ class HomeExportTests(unittest.TestCase):
             my_real["articles"] = 12
             my_real["by_scope"] = {"domestic": 10, "abroad_local": 0, "international": 0}
 
-            (data_dir / "vietnam-7d.json").write_text(json.dumps({"totals": {"foreign_policy": 1}, "stories": [vn_spam]}), encoding="utf8")
-            (data_dir / "vietnam-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
-            (data_dir / "malaysia-7d.json").write_text(json.dumps({"totals": {"foreign_policy": 1}, "stories": [my_real]}), encoding="utf8")
-            (data_dir / "malaysia-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
+            vn_payload = json.dumps({"totals": {"foreign_policy": 1}, "stories": [vn_spam]})
+            my_payload = json.dumps({"totals": {"foreign_policy": 1}, "stories": [my_real]})
+            (data_dir / "vietnam-7d.json").write_text(vn_payload, encoding="utf8")
+            (data_dir / "vietnam-24h.json").write_text(vn_payload, encoding="utf8")
+            (data_dir / "malaysia-7d.json").write_text(my_payload, encoding="utf8")
+            (data_dir / "malaysia-24h.json").write_text(my_payload, encoding="utf8")
 
             with patch.object(export, "SITE_DATA", data_dir):
                 home = export._home("2026-11-17T00:00:00+00:00", [
@@ -398,11 +396,15 @@ class HomeExportTests(unittest.TestCase):
             ]
             stories[1]["headline"]["title"] = "Single outlet local murder trial day 39"
             stories[2]["headline"]["title"] = "Air strike hits insurgent base in border region"
-            (data_dir / "testland-7d.json").write_text(json.dumps({"totals": {}, "stories": stories}), encoding="utf8")
-            (data_dir / "testland-24h.json").write_text(json.dumps({"totals": {}, "stories": []}), encoding="utf8")
+            stale_elec = _story("el_stale_7d", category="internal_politics", score=149.0, outlets=87, last_24h=0, themes=["Elections and political campaigns"])
+            (data_dir / "testland-7d.json").write_text(json.dumps({"totals": {}, "stories": [stale_elec] + stories}), encoding="utf8")
+            (data_dir / "testland-24h.json").write_text(json.dumps({"totals": {}, "stories": stories}), encoding="utf8")
 
             with patch.object(export, "SITE_DATA", data_dir):
                 home = export._home("2026-11-26T00:00:00+00:00", [{"id": "testland", "name": "Testland", "region": "Europe"}])
+
+            self.assertEqual(home["window"], "24h")
+            self.assertNotIn("el_stale_7d", home["story_bank"])
 
             by_id = {sec["id"]: sec["ids"] for sec in home["themes"]}
             self.assertEqual(
